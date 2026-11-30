@@ -1144,7 +1144,7 @@ var sb = window.sb
         <!-- Başlangıç -->
         <div style="background:#fff;border:1.5px solid var(--border);border-radius:9px;padding:24px">
           <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Başlangıç</div>
-          <div id="ab-f-baslangic" style="font-size:32px;font-weight:600;color:var(--text)">₺1.500 <span style="font-size:13px;font-weight:400;color:var(--muted)">/ay</span></div>
+          <div id="ab-f-baslangic" style="font-size:32px;font-weight:600;color:var(--text)">₺1.500 <span style="font-size:13px;font-weight:400;color:var(--muted)">+ KDV /ay</span></div>
           <div id="ab-p-baslangic" style="font-size:11px;color:var(--hint);margin-bottom:14px">Aylık ödeme</div>
           <div style="background:#FBFCFE;border-radius:9px;padding:8px 12px;font-size:12px;margin-bottom:14px;display:flex;align-items:center;gap:6px"><i class="ti ti-users" style="color:#1B4FA8"></i> En fazla <strong>3 kullanıcı</strong></div>
           <ul style="list-style:none;margin-bottom:20px;font-size:12px;color:var(--muted)">
@@ -1160,7 +1160,7 @@ var sb = window.sb
         <div style="background:#fff;border:1.5px solid #2E6FD4;border-radius:9px;padding:24px;position:relative;box-shadow:0 0 0 1px #2E6FD4">
           <div style="position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#1B4FA8;color:#fff;font-size:11px;font-weight:600;padding:3px 14px;border-radius:9px;white-space:nowrap">⭐ En Popüler</div>
           <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Büyüme</div>
-          <div id="ab-f-buyume" style="font-size:32px;font-weight:600;color:var(--text)">₺3.500 <span style="font-size:13px;font-weight:400;color:var(--muted)">/ay</span></div>
+          <div id="ab-f-buyume" style="font-size:32px;font-weight:600;color:var(--text)">₺3.500 <span style="font-size:13px;font-weight:400;color:var(--muted)">+ KDV /ay</span></div>
           <div id="ab-p-buyume" style="font-size:11px;color:var(--hint);margin-bottom:14px">Aylık ödeme</div>
           <div style="background:#FBFCFE;border-radius:9px;padding:8px 12px;font-size:12px;margin-bottom:14px;display:flex;align-items:center;gap:6px"><i class="ti ti-users" style="color:#1B4FA8"></i> En fazla <strong>10 kullanıcı</strong></div>
           <ul style="list-style:none;margin-bottom:20px;font-size:12px;color:var(--muted)">
@@ -3176,16 +3176,16 @@ function abPeriyot(p) {
   if (p === 'aylik') {
     btnAylik.style.background = '#0C1B33'; btnAylik.style.color = '#2E6FD4'
     btnYillik.style.background = 'transparent'; btnYillik.style.color = 'var(--muted)'
-    document.getElementById('ab-f-baslangic').innerHTML = '₺1.500 <span style="font-size:13px;font-weight:400;color:var(--muted)">/ay</span>'
+    document.getElementById('ab-f-baslangic').innerHTML = '₺1.500 <span style="font-size:13px;font-weight:400;color:var(--muted)">+ KDV /ay</span>'
     document.getElementById('ab-p-baslangic').textContent = 'Aylık ödeme'
-    document.getElementById('ab-f-buyume').innerHTML = '₺3.500 <span style="font-size:13px;font-weight:400;color:var(--muted)">/ay</span>'
+    document.getElementById('ab-f-buyume').innerHTML = '₺3.500 <span style="font-size:13px;font-weight:400;color:var(--muted)">+ KDV /ay</span>'
     document.getElementById('ab-p-buyume').textContent = 'Aylık ödeme'
   } else {
     btnYillik.style.background = '#0C1B33'; btnYillik.style.color = '#2E6FD4'
     btnAylik.style.background = 'transparent'; btnAylik.style.color = 'var(--muted)'
-    document.getElementById('ab-f-baslangic').innerHTML = '₺13.500 <span style="font-size:13px;font-weight:400;color:var(--muted)">/yıl</span>'
+    document.getElementById('ab-f-baslangic').innerHTML = '₺13.500 <span style="font-size:13px;font-weight:400;color:var(--muted)">+ KDV /yıl</span>'
     document.getElementById('ab-p-baslangic').textContent = 'Yıllık ödeme (aylık ₺1.125)'
-    document.getElementById('ab-f-buyume').innerHTML = '₺28.000 <span style="font-size:13px;font-weight:400;color:var(--muted)">/yıl</span>'
+    document.getElementById('ab-f-buyume').innerHTML = '₺28.000 <span style="font-size:13px;font-weight:400;color:var(--muted)">+ KDV /yıl</span>'
     document.getElementById('ab-p-buyume').textContent = 'Yıllık ödeme (aylık ₺2.333)'
   }
 }

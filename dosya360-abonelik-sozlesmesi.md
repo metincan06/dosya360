@@ -15,6 +15,7 @@ Sözleşmenin tamamı aşağıdadır. Bu tablo yalnızca kolaylık içindir; çe
 | Ne satılıyor | Dosya360 bulut tabanlı hukuk bürosu yönetim yazılımına abonelik |
 | Kime | Avukatlara ve hukuk bürolarına (ticari/mesleki kullanım) |
 | Deneme | 14 gün ücretsiz, kredi kartı istenmez, otomatik ücretlendirme yok |
+| Ücret | EK-3'teki tutarlar KDV hariçtir; KDV faturaya ayrıca eklenir |
 | Süre | Aylık veya yıllık, kendiliğinden yenilenir |
 | Fesih | Aylık: dönem sonundan 7 gün önce bildirimle. Yıllık: madde 9 |
 | Veri kimin | Müvekkil ve dosya verisi tamamen ABONE'ye aittir |
@@ -115,7 +116,7 @@ Sözleşmenin tamamı aşağıdadır. Bu tablo yalnızca kolaylık içindir; çe
 
 ## 6. ÜCRET VE ÖDEME
 
-**6.1.** Abonelik ücretleri EK-3'te belirtilmiştir. Ücretler **[KDV dahil / KDV hariç]** olarak ifade edilmiştir.
+**6.1.** Abonelik ücretleri EK-3'te belirtilmiştir. Ücretler **KDV hariç** olarak ifade edilmiştir; yürürlükteki oranda katma değer vergisi faturaya ayrıca eklenir. Vergi oranlarında mevzuat değişikliği olması halinde yeni oran, değişikliğin yürürlüğe girdiği tarihten itibaren düzenlenecek faturalara uygulanır.
 
 **6.2.** Aylık abonelikte ücret, her fatura döneminin başında peşin olarak tahsil edilir.
 
@@ -294,7 +295,7 @@ Tarih: ____________                       Tarih: ____________
 
 **Depolama:** Başlangıç [__] GB, Büyüme [__] GB. Aşım halinde [__].
 
-**Ücretler [KDV dahil / KDV hariç]'dir.**
+**Ücretler KDV hariçtir. Yürürlükteki oranda KDV faturaya ayrıca eklenir.**
 
 ---
 

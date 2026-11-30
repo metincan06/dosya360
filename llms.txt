@@ -37,8 +37,8 @@ Dürüstlük adına, bugün desteklenmeyen özellikler:
 
 | Paket | Kullanıcı | Aylık | Yıllık |
 |---|---|---|---|
-| Başlangıç | 3'e kadar | 1.500 TL | 13.500 TL |
-| Büyüme | 10'a kadar | 3.500 TL | 28.000 TL |
+| Başlangıç | 3'e kadar | 1.500 TL + KDV | 13.500 TL + KDV |
+| Büyüme | 10'a kadar | 3.500 TL + KDV | 28.000 TL + KDV |
 | Kurumsal | 10 üzeri | Teklif usulü | Teklif usulü |
 
 Dosya, müvekkil, dava, görev ve belge sayısı tüm paketlerde sınırsızdır; paketler yalnızca kullanıcı sayısını belirler.

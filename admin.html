@@ -534,6 +534,16 @@ function ziyaretCiz(d, gun){
             pg < 30 ? 'veri az' : (po >= 0.08 ? 'iyi' : (po < 0.03 ? 'metni değiştir' : 'normal')))
     + '</div>'
 
+  // WhatsApp · pencereden ve sol alttaki sabit düğmeden
+  const wp = Number(d.popup_whatsapp) || 0
+  const ws = Number(d.whatsapp_sabit) || 0
+  const wt = Number(d.whatsapp_toplam) || (wp + ws)
+  h += '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">'
+    + zKutu('WhatsApp · toplam', wt, zOran(wt, toplam) + ' ziyaretin')
+    + zKutu('WhatsApp · pencereden', wp, pg ? zOran(wp, pg) + ' gösterimin' : '—')
+    + zKutu('WhatsApp · sabit düğme', ws, 'sayfanın sol altı')
+    + '</div>'
+
   // Kaynaklar
   const kay = Array.isArray(d.kaynaklar) ? d.kaynaklar : []
   h += '<div style="display:flex;gap:12px;flex-wrap:wrap">'
@@ -822,11 +832,11 @@ function abonelikOnayAc(id, ad){
   document.getElementById('modal-icerik').innerHTML = ''
     + '<div style="font-size:13px;color:var(--muted);margin-bottom:16px">Paket ve dönem seçin. Abonelik hemen etkinleşir.</div>'
     + '<div style="display:flex;flex-direction:column;gap:8px">'
-    + [['Baslangic','aylik','Başlangıç — Aylık','3 kullanıcı · ₺1.500/ay',0],
-       ['Baslangic','yillik','Başlangıç — Yıllık','3 kullanıcı · ₺13.500/yıl',0],
+    + [['Baslangic','aylik','Başlangıç — Aylık','3 kullanıcı · ₺1.500 + KDV/ay',0],
+       ['Baslangic','yillik','Başlangıç — Yıllık','3 kullanıcı · ₺13.500 + KDV/yıl',0],
        ['Baslangic','yillik','Başlangıç — Yıllık · KURUCU','3 kullanıcı · ₺11.900/yıl · fiyat kilidi',1],
-       ['Buyume','aylik','Büyüme — Aylık','10 kullanıcı · ₺3.500/ay',0],
-       ['Buyume','yillik','Büyüme — Yıllık','10 kullanıcı · ₺28.000/yıl',0],
+       ['Buyume','aylik','Büyüme — Aylık','10 kullanıcı · ₺3.500 + KDV/ay',0],
+       ['Buyume','yillik','Büyüme — Yıllık','10 kullanıcı · ₺28.000 + KDV/yıl',0],
        ['Buyume','yillik','Büyüme — Yıllık · KURUCU','10 kullanıcı · ₺23.900/yıl · fiyat kilidi',1],
        ['Kurumsal','yillik','Kurumsal — Yıllık','Sınırsız kullanıcı · özel fiyat',0]
       ].map(function(p){
