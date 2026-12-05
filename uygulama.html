@@ -1597,7 +1597,7 @@ var sb = window.sb
           <div class="field" style="margin:0;flex:1;min-width:190px">
             <label>ARA</label><input id="lg-ara" oninput="logCiz()" placeholder="Kullanıcı, dosya no, kayıt...">
           </div>
-          <button class="btn-ghost" onclick="logYukle()" style="height:38px">Yenile</button>
+          <button class="tbtn" onclick="logYukle()" style="height:38px">Yenile</button>
         </div>
         <div id="lg-sonuc" role="status" aria-live="polite"
              style="font-size:12px;color:var(--hint);margin-top:12px"></div>
@@ -2162,6 +2162,21 @@ var LOG_ISLEM = {
   SIL:    { ad:'Silme',       renk:'#A32020', zemin:'#FDECEC' }
 }
 
+// Türkçe İ tuzağı: 'İ'.toLowerCase() araya birleşik nokta koyuyor,
+// o yüzden önce değiştirip sonra küçültüyoruz.
+// Not: asıl sade() UYAP aktarım modülünün içinde tanımlı, yani
+// dışarıdan erişilemiyor. Global bir karşılığını burada veriyoruz.
+function logSade(s){
+  return String(s == null ? '' : s)
+    .replace(/İ/g,'i').replace(/I/g,'i').replace(/ı/g,'i')
+    .toLowerCase().replace(/̇/g,'')
+    .replace(/ş/g,'s').replace(/ğ/g,'g').replace(/ü/g,'u')
+    .replace(/ö/g,'o').replace(/ç/g,'c')
+    .replace(/\s+/g,' ').trim()
+}
+// Global karşılık: dışarıdaki kod sade() çağırırsa kırılmasın.
+if(typeof window.sade !== 'function') window.sade = logSade
+
 function logKisalt(s, n){
   s = String(s == null ? '' : s)
   return s.length > n ? s.slice(0, n-1) + '…' : s
@@ -2210,11 +2225,11 @@ function logCiz(){
   var bilgi = document.getElementById('lg-sonuc')
   if(!el) return
 
-  var ara = sade((document.getElementById('lg-ara')||{}).value || '')
+  var ara = logSade((document.getElementById('lg-ara')||{}).value || '')
   var veri = LOG_VERI
   if(ara){
     veri = veri.filter(function(k){
-      return sade([k.eposta, k.ozet, k.ip, LOG_TABLO[k.tablo]||k.tablo, LOG_TUR[k.tur]||'']
+      return logSade([k.eposta, k.ozet, k.ip, LOG_TABLO[k.tablo]||k.tablo, LOG_TUR[k.tur]||'']
         .join(' ')).indexOf(ara) > -1
     })
   }
