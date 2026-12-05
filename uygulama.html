@@ -2147,6 +2147,24 @@ function sp(id, el) {
   if(id==='loglar') logYukle()
 }
 
+// ── EKİP SOHBETİ ROZETİ ───────────────────────────────────────
+// Okunmamış mesaj sayısını menüdeki rozete yazar.
+// sohbet_okunmamis() RPC'si sohbet-toplanti.sql ile geliyor.
+async function sohbetRozet(){
+  var r = document.getElementById('sohbet-rozet')
+  if(!r) return
+  try{
+    var c = await sb.rpc('sohbet_okunmamis')
+    if(c.error) throw c.error
+    var n = parseInt(c.data, 10) || 0
+    if(n > 0){ r.textContent = n > 99 ? '99+' : n; r.style.display = '' }
+    else r.style.display = 'none'
+  }catch(e){
+    // Sohbet modülü kurulu değilse rozet görünmesin, giriş akışı bozulmasın
+    r.style.display = 'none'
+  }
+}
+
 // ── İŞLEM KAYITLARI ───────────────────────────────────────────
 var LOG_VERI = []
 var LOG_TABLO = {
