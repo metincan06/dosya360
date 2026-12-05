@@ -627,6 +627,7 @@ var sb = window.sb
     <a class="navitem" onclick="sp('ai-asistan',this)" data-modul="web"><i class="ti ti-robot"></i><span class="nav-label">Web Asistanı</span></a>
     <a class="navitem" onclick="sp('ai-basvuru',this)" data-modul="web"><i class="ti ti-inbox"></i><span class="nav-label">Başvurular</span><span class="nbadge" id="basvuru-rozet" style="display:none">0</span></a>
     <a class="navitem" onclick="sp('destek',this)" data-modul="core"><i class="ti ti-lifebuoy"></i><span class="nav-label">Destek</span></a>
+    <a class="navitem" onclick="sp('loglar',this)" data-modul="core"><i class="ti ti-history"></i><span class="nav-label">İşlem Kayıtları</span></a>
 
     <div class="navsec">HUKUKİ ARAÇLAR</div>
     <a class="navitem" onclick="sp('dilekce',this)" data-modul="dilekce"><i class="ti ti-file-text"></i><span class="nav-label">Dilekçe360</span></a>
@@ -1575,6 +1576,40 @@ var sb = window.sb
     </div>
 
     <!-- DESTEK -->
+    <!-- ══ İŞLEM KAYITLARI ══════════════════════════════════════ -->
+    <div class="panel" id="panel-loglar">
+      <div class="card" style="padding:18px 20px;margin-bottom:16px">
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+          <div class="field" style="margin:0;min-width:150px">
+            <label>BAŞLANGIÇ</label><input type="date" id="lg-bas" onchange="logYukle()">
+          </div>
+          <div class="field" style="margin:0;min-width:150px">
+            <label>BİTİŞ</label><input type="date" id="lg-bit" onchange="logYukle()">
+          </div>
+          <div class="field" style="margin:0;min-width:160px">
+            <label>İŞLEM</label><select id="lg-islem" onchange="logYukle()">
+              <option value="">Tümü</option>
+              <option value="EKLE">Ekleme</option>
+              <option value="GUNCELLE">Değiştirme</option>
+              <option value="SIL">Silme</option>
+            </select>
+          </div>
+          <div class="field" style="margin:0;flex:1;min-width:190px">
+            <label>ARA</label><input id="lg-ara" oninput="logCiz()" placeholder="Kullanıcı, dosya no, kayıt...">
+          </div>
+          <button class="btn-ghost" onclick="logYukle()" style="height:38px">Yenile</button>
+        </div>
+        <div id="lg-sonuc" role="status" aria-live="polite"
+             style="font-size:12px;color:var(--hint);margin-top:12px"></div>
+      </div>
+      <div id="lg-liste"></div>
+      <div style="font-size:11.5px;color:var(--hint);margin-top:14px;line-height:1.6">
+        Kayıtlar değiştirilemez ve silinemez. IP adresleri güvenlik amacıyla tutulur,
+        bir yıl sonra otomatik silinir. Büro sahibi tüm ekibin işlemlerini,
+        diğer kullanıcılar yalnızca kendi işlemlerini görür.
+      </div>
+    </div>
+
     <div class="panel" id="panel-destek">
       <div style="display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start" id="destek-duzen">
 
@@ -2061,7 +2096,7 @@ let gvFiltre = 'hepsi'
 let calDate = new Date(); let calSel = new Date()
 
 // ── PANEL GEÇİŞ ──────────────────────────────────────────────
-const TITLES = { anasayfa:'Anasayfa', muvekkiller:'Müvekkiller', davalar:'Davalar', takvim:'Takvim', gorevler:'Görevler', belgeler:'Belgeler', finans:'Finans', iletisim:'İletişim', 'yapay-zeka':'360 Asistan', ayarlar:'Ayarlar', abonelik:'Abonelik', 'kullanici-yonetimi':'Kullanıcı Yönetimi', 'ai-asistan':'Web Asistanı', 'ai-basvuru':'Başvurular', destek:'Destek', dilekce:'Dilekçe360', sure:'Süre Takibi', sohbet:'Ekip Sohbeti', toplanti:'Toplantılar' }
+const TITLES = { anasayfa:'Anasayfa', muvekkiller:'Müvekkiller', davalar:'Davalar', takvim:'Takvim', gorevler:'Görevler', belgeler:'Belgeler', finans:'Finans', iletisim:'İletişim', 'yapay-zeka':'360 Asistan', ayarlar:'Ayarlar', abonelik:'Abonelik', 'kullanici-yonetimi':'Kullanıcı Yönetimi', 'ai-asistan':'Web Asistanı', 'ai-basvuru':'Başvurular', destek:'Destek', dilekce:'Dilekçe360', sure:'Süre Takibi', sohbet:'Ekip Sohbeti', toplanti:'Toplantılar', loglar:'İşlem Kayıtları' }
 const FOOTER_HTML = '<div style="text-align:center;padding:24px 0 4px;font-size:12px;color:#8D99AE;border-top:0.5px solid #E3E9F2;margin-top:28px"><strong style=\"color:#53627A\">Dosya360</strong> — Bir <a href=\"https://otukenmedya.com\" target=\"_blank\" style=\"color:#1B4FA8;text-decoration:none;font-weight:500\">Ötüken Medya</a> yazılımıdır</div>';
 
 function addFooter(panelId){
@@ -2109,6 +2144,108 @@ function sp(id, el) {
   if(id==='ayarlar') googleYukle()
   if(id==='yapay-zeka') renderAI()
   if(id==='ayarlar') loadSettings()
+  if(id==='loglar') logYukle()
+}
+
+// ── İŞLEM KAYITLARI ───────────────────────────────────────────
+var LOG_VERI = []
+var LOG_TABLO = {
+  dosya_kayitlari:'Kayıt', sure_takibi:'Süre', tebligatlar:'Tebligat',
+  toplantilar:'Toplantı', dilekce_kayitlari:'Dilekçe', destek_talepleri:'Destek'
+}
+var LOG_TUR = {
+  dv:'Dava', mv:'Müvekkil', gv:'Görev', bl:'Belge', fn:'Finans', il:'İletişim', et:'Etkinlik'
+}
+var LOG_ISLEM = {
+  EKLE:   { ad:'Ekleme',      renk:'#0E7A4A', zemin:'#E8F6EF' },
+  GUNCELLE:{ ad:'Değiştirme', renk:'#8A5A0B', zemin:'#FFF6E5' },
+  SIL:    { ad:'Silme',       renk:'#A32020', zemin:'#FDECEC' }
+}
+
+function logKisalt(s, n){
+  s = String(s == null ? '' : s)
+  return s.length > n ? s.slice(0, n-1) + '…' : s
+}
+function logZaman(t){
+  var d = new Date(t)
+  if(isNaN(d)) return ''
+  var p = function(x){ return ('0'+x).slice(-2) }
+  return p(d.getDate())+'.'+p(d.getMonth()+1)+'.'+d.getFullYear()+' '+p(d.getHours())+':'+p(d.getMinutes())
+}
+
+async function logYukle(){
+  var el = document.getElementById('lg-liste')
+  var bilgi = document.getElementById('lg-sonuc')
+  if(!el) return
+  el.innerHTML = '<div class="card" style="padding:26px;text-align:center;color:var(--hint);font-size:13px">Yükleniyor…</div>'
+
+  try{
+    var q = sb.from('islem_loglari')
+      .select('created_at,eposta,islem,tablo,tur,ozet,ip,kayit_id')
+      .order('created_at', { ascending:false })
+      .limit(500)
+
+    var bas = (document.getElementById('lg-bas')||{}).value
+    var bit = (document.getElementById('lg-bit')||{}).value
+    var isl = (document.getElementById('lg-islem')||{}).value
+    if(bas) q = q.gte('created_at', bas + 'T00:00:00')
+    if(bit) q = q.lte('created_at', bit + 'T23:59:59')
+    if(isl) q = q.eq('islem', isl)
+
+    var r = await q
+    if(r.error) throw r.error
+    LOG_VERI = r.data || []
+    logCiz()
+  }catch(e){
+    var msg = (e && e.message) ? e.message : 'Bilinmeyen hata'
+    el.innerHTML = '<div class="card" style="padding:22px;font-size:13px;color:#A32020">'
+      + 'İşlem kayıtları okunamadı. islem-log.sql çalıştırıldı mı?<br>'
+      + '<span style="color:var(--hint);font-size:12px">' + msg + '</span></div>'
+    if(bilgi) bilgi.textContent = ''
+  }
+}
+
+function logCiz(){
+  var el = document.getElementById('lg-liste')
+  var bilgi = document.getElementById('lg-sonuc')
+  if(!el) return
+
+  var ara = sade((document.getElementById('lg-ara')||{}).value || '')
+  var veri = LOG_VERI
+  if(ara){
+    veri = veri.filter(function(k){
+      return sade([k.eposta, k.ozet, k.ip, LOG_TABLO[k.tablo]||k.tablo, LOG_TUR[k.tur]||'']
+        .join(' ')).indexOf(ara) > -1
+    })
+  }
+
+  if(bilgi) bilgi.textContent = veri.length
+    ? veri.length + ' işlem kaydı listeleniyor.'
+    : 'Kayıt bulunamadı.'
+
+  if(!veri.length){
+    el.innerHTML = '<div class="card" style="padding:30px;text-align:center;color:var(--hint);font-size:13px">'
+      + 'Bu aralıkta işlem kaydı yok.</div>'
+    return
+  }
+
+  var satirlar = veri.map(function(k){
+    var b = LOG_ISLEM[k.islem] || { ad:k.islem, renk:'#53627A', zemin:'#EEF2F7' }
+    var nesne = LOG_TUR[k.tur] || LOG_TABLO[k.tablo] || k.tablo
+    return '<tr>'
+      + '<td style="white-space:nowrap">' + logZaman(k.created_at) + '</td>'
+      + '<td>' + kacirHtml(logKisalt(k.eposta || '—', 34)) + '</td>'
+      + '<td><span style="display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;'
+      +   'font-weight:600;color:' + b.renk + ';background:' + b.zemin + '">' + b.ad + '</span></td>'
+      + '<td>' + kacirHtml(nesne) + '</td>'
+      + '<td>' + kacirHtml(logKisalt(k.ozet || '—', 52)) + '</td>'
+      + '<td style="white-space:nowrap;color:var(--hint);font-size:12px">' + kacirHtml(k.ip || '—') + '</td>'
+      + '</tr>'
+  }).join('')
+
+  el.innerHTML = '<div class="tbl-wrap"><table class="tbl"><thead><tr>'
+    + '<th>Tarih</th><th>Kullanıcı</th><th>İşlem</th><th>Nesne</th><th>Kayıt</th><th>IP</th>'
+    + '</tr></thead><tbody>' + satirlar + '</tbody></table></div>'
 }
 
 // ── SİDEBAR COLLAPSE ──────────────────────────────────────────
@@ -8166,6 +8303,223 @@ window.anaYenile = anaYenile
   }
 })()
 
+</script>
+
+
+<!-- ══ ERİŞİLEBİLİRLİK KATMANI ═══════════════════════════════════
+     Ekran okuyucu ve klavye desteği. Mevcut kodu değiştirmez,
+     sayfa yüklendikten sonra üzerine ekler. -->
+<style>
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* Klavyeyle gezinirken odak her yerde görünür olsun */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,
+textarea:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid #2E6FD4!important;outline-offset:2px!important;border-radius:4px}
+/* "İçeriğe geç" atlama bağlantısı */
+#er-atla{position:absolute;left:12px;top:-60px;z-index:99999;background:#0C1B33;
+  color:#fff;padding:12px 20px;border-radius:0 0 10px 10px;font-size:14px;
+  font-weight:600;text-decoration:none;transition:top .15s}
+#er-atla:focus{top:0}
+</style>
+
+<a href="#panel-anasayfa" id="er-atla">İçeriğe geç</a>
+<div id="er-duyuru" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<script>
+(function(){
+  'use strict'
+
+  /* ── 1. Ekran okuyucuya duyuru ─────────────────────────────── */
+  var kutu = document.getElementById('er-duyuru')
+  window.duyur = function(mesaj){
+    if(!kutu || !mesaj) return
+    kutu.textContent = ''                 // aynı metni tekrar okutabilmek için
+    setTimeout(function(){ kutu.textContent = String(mesaj) }, 60)
+  }
+
+  function hazir(fn){
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn)
+    else fn()
+  }
+
+  hazir(function(){
+
+    /* ── 2. Başlık hiyerarşisi ───────────────────────────────────
+       Sayfada 13 ayrı <h1> vardı; ekran okuyucuda başlıklara göre
+       gezinmeyi imkânsız kılıyordu. Etiketi değiştirmeden seviyeyi
+       düzeltiyoruz. */
+    var h1ler = document.querySelectorAll('h1')
+    for(var i=0;i<h1ler.length;i++){
+      h1ler[i].setAttribute('role','heading')
+      h1ler[i].setAttribute('aria-level','2')
+    }
+    var anaBaslik = document.createElement('h1')
+    anaBaslik.className = 'sr-only'
+    anaBaslik.textContent = 'Dosya360 — Hukuk Bürosu Yönetim Sistemi'
+    document.body.insertBefore(anaBaslik, document.body.firstChild)
+
+    /* ── 3. Etiket–alan bağlantısı ───────────────────────────────
+       <label> etiketleri for= taşımıyordu, yani ekran okuyucu
+       alanın ne olduğunu söylemiyordu. Hepsini bağlıyoruz. */
+    var sayac = 0
+    document.querySelectorAll('.field').forEach(function(alan){
+      var etiket = alan.querySelector(':scope > label')
+      if(!etiket || etiket.htmlFor) return
+      var girdi = alan.querySelector(':scope > input, :scope > select, :scope > textarea')
+      if(!girdi) return
+      if(!girdi.id) girdi.id = 'er-alan-' + (++sayac)
+      etiket.htmlFor = girdi.id
+      if(/\*/.test(etiket.textContent)) girdi.setAttribute('aria-required','true')
+    })
+
+    /* ── 4. Sadece ikon içeren butonlara isim ────────────────────
+       Bunlar ekran okuyucuda yalnızca "buton" diye okunuyordu. */
+    var IKON_AD = {
+      'ti-x':'Kapat', 'ti-trash':'Sil', 'ti-pencil':'Düzenle', 'ti-edit':'Düzenle',
+      'ti-send':'Gönder', 'ti-printer':'Yazdır', 'ti-menu-2':'Menüyü aç',
+      'ti-chevron-right':'Sonraki', 'ti-chevron-left':'Önceki',
+      'ti-brand-whatsapp':"WhatsApp'tan gönder", 'ti-star':'Hızlı butona ekle',
+      'ti-star-filled':'Hızlı butondan çıkar', 'ti-download':'İndir',
+      'ti-plus':'Ekle', 'ti-search':'Ara', 'ti-eye':'Görüntüle',
+      'ti-copy':'Kopyala', 'ti-check':'Onayla', 'ti-refresh':'Yenile'
+    }
+    function adlandir(dugme){
+      if(dugme.getAttribute('aria-label')) return
+      if((dugme.textContent||'').trim()) return      // zaten metni var
+      var baslik = dugme.getAttribute('title')
+      if(baslik){ dugme.setAttribute('aria-label', baslik); return }
+      var ikon = dugme.querySelector('i[class*="ti-"]')
+      if(!ikon) return
+      var ad = null
+      ikon.classList.forEach(function(sinif){ if(IKON_AD[sinif]) ad = IKON_AD[sinif] })
+      if(ad) dugme.setAttribute('aria-label', ad)
+    }
+    function tumButonlar(){ document.querySelectorAll('button, a[role="button"]').forEach(adlandir) }
+    tumButonlar()
+
+    // Listeler sonradan çiziliyor; yeni gelen butonları da adlandır
+    try{
+      new MutationObserver(function(kayitlar){
+        for(var k=0;k<kayitlar.length;k++){
+          var eklenen = kayitlar[k].addedNodes
+          for(var e=0;e<eklenen.length;e++){
+            var d = eklenen[e]
+            if(d.nodeType !== 1) continue
+            if(d.tagName === 'BUTTON') adlandir(d)
+            if(d.querySelectorAll) d.querySelectorAll('button').forEach(adlandir)
+          }
+        }
+      }).observe(document.body, { childList:true, subtree:true })
+    }catch(e){}
+
+    /* ── 5. Pencereler (modal) ───────────────────────────────────
+       Rol bilgisi, odak yönetimi ve Esc ile kapanma. */
+    var oncekiOdak = null
+
+    document.querySelectorAll('.overlay').forEach(function(ort){
+      ort.setAttribute('role','dialog')
+      ort.setAttribute('aria-modal','true')
+      var bas = ort.querySelector('.modal-head h3, .modal-head h2')
+      if(bas){
+        if(!bas.id) bas.id = 'er-baslik-' + (ort.id || Math.random().toString(36).slice(2))
+        ort.setAttribute('aria-labelledby', bas.id)
+      }
+    })
+
+    function odaklanabilir(kap){
+      return kap.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]),' +
+        'select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+    }
+    function acikPencere(){
+      var hepsi = document.querySelectorAll('.overlay.open')
+      return hepsi.length ? hepsi[hepsi.length-1] : null
+    }
+
+    // Açılıp kapanmayı sınıf değişiminden yakalıyoruz; böylece
+    // openModal/closeModal dışında açılan pencereler de kapsanıyor.
+    document.querySelectorAll('.overlay').forEach(function(ort){
+      var acikMiydi = ort.classList.contains('open')
+      try{
+        new MutationObserver(function(){
+          var acik = ort.classList.contains('open')
+          if(acik === acikMiydi) return
+          acikMiydi = acik
+          if(acik){
+            oncekiOdak = document.activeElement
+            var ogeler = odaklanabilir(ort)
+            var ilk = ort.querySelector('.modal-body input:not([type="hidden"]), .modal-body select, .modal-body textarea')
+            setTimeout(function(){ (ilk || ogeler[0] || ort).focus() }, 40)
+            var b = ort.getAttribute('aria-labelledby')
+            var ad = b ? (document.getElementById(b)||{}).textContent : ''
+            duyur((ad ? ad + ' penceresi açıldı.' : 'Pencere açıldı.') + ' Kapatmak için Escape.')
+          }else{
+            if(oncekiOdak && oncekiOdak.focus) { try{ oncekiOdak.focus() }catch(e){} }
+            duyur('Pencere kapatıldı.')
+          }
+        }).observe(ort, { attributes:true, attributeFilter:['class'] })
+      }catch(e){}
+    })
+
+    document.addEventListener('keydown', function(o){
+      var ort = acikPencere()
+      if(!ort) return
+      if(o.key === 'Escape'){
+        o.preventDefault()
+        var kapat = ort.querySelector('.modal-close')
+        if(kapat) kapat.click(); else ort.classList.remove('open')
+        return
+      }
+      if(o.key === 'Tab'){           // odağı pencere içinde tut
+        var oge = odaklanabilir(ort)
+        if(!oge.length) return
+        var ilk = oge[0], son = oge[oge.length-1]
+        if(o.shiftKey && document.activeElement === ilk){ o.preventDefault(); son.focus() }
+        else if(!o.shiftKey && document.activeElement === son){ o.preventDefault(); ilk.focus() }
+      }
+    }, true)
+
+    /* ── 6. Sayfa değişimini duyur ───────────────────────────── */
+    if(typeof window.sp === 'function'){
+      var spEski = window.sp
+      window.sp = function(id, el){
+        var sonuc = spEski.apply(this, arguments)
+        var bas = document.getElementById('page-title')
+        setTimeout(function(){ duyur((bas && bas.textContent ? bas.textContent : id) + ' sayfası açıldı.') }, 120)
+        return sonuc
+      }
+    }
+
+    /* ── 7. Kaydetme ve silme sonucunu duyur ─────────────────── */
+    var eskiAlert = window.alert
+    window.alert = function(m){ duyur(m); return eskiAlert.apply(window, arguments) }
+
+    ;['saveMuvekkil','saveDava','saveGorev','saveEtkinlik','saveFinans','saveBelge','saveIletisim']
+      .forEach(function(ad){
+        if(typeof window[ad] !== 'function') return
+        var eski = window[ad]
+        window[ad] = function(){
+          var s = eski.apply(this, arguments)
+          setTimeout(function(){ duyur('Kayıt tamamlandı.') }, 150)
+          return s
+        }
+      })
+
+    /* ── 8. Arama sonucu sayısını duyur ──────────────────────── */
+    ;['dv-sonuc','gv-sonuc','bl-sonuc','fn-sonuc','il-sonuc'].forEach(function(id){
+      var oge = document.getElementById(id)
+      if(!oge) return
+      oge.setAttribute('role','status')
+      oge.setAttribute('aria-live','polite')
+    })
+
+    /* ── 9. Ana bölge işaretlemesi ───────────────────────────── */
+    document.querySelectorAll('.panel').forEach(function(p){ p.setAttribute('role','region') })
+    var yan = document.getElementById('sidebar')
+    if(yan){ yan.setAttribute('role','navigation'); yan.setAttribute('aria-label','Ana menü') }
+  })
+})()
 </script>
 
 </body>
