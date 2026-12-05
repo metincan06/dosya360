@@ -45,6 +45,7 @@ Müvekkillerin kişisel verilerine ilişkin aydınlatma yükümlülüğü ilgili
 | Hesap verileri | Şifrelenmiş parola özeti, büro içindeki rol ve yetki, görünen ad |
 | Abonelik ve finansal veriler | Seçilen paket, abonelik durumu, ödeme bildirimi kayıtları, fatura bilgileri |
 | İşlem güvenliği verileri | Oturum açma kayıtları, erişim zamanları, IP adresi, tarayıcı ve cihaz bilgisi, kimlik doğrulama kayıtları |
+| İşlem kayıtları (denetim izi) | Hangi kullanıcının hangi kaydı hangi tarihte oluşturduğu, değiştirdiği veya sildiği; işlemin yapıldığı IP adresi ve tarayıcı bilgisi |
 | Destek verileri | Destek talepleri, hata bildirimleri, yazışmalar |
 | Pazarlama kaynağı verisi | Kayıt sırasında beyan edilen "Dosya360'ı nerede gördünüz?" cevabı |
 | Entegrasyon verisi | Kullanıcının bağladığı Google hesabının e-posta adresi ve oluşturulan klasör kimliği |
@@ -188,6 +189,7 @@ Yurt dışı aktarımın hukuki şartları sağlanmadan, yalnızca kullanıcı s
 | Hesap ve profil verileri | Abonelik süresince ve sona ermesinden itibaren 10 yıl (zamanaşımı) |
 | Fatura ve muhasebe kayıtları | Vergi mevzuatı uyarınca 10 yıl |
 | Oturum ve güvenlik kayıtları | 2 yıl |
+| İşlem kayıtları (denetim izi) | 2 yıl; süre sonunda otomatik olarak silinir |
 | Destek yazışmaları | Talebin kapanmasından itibaren 3 yıl |
 | Büro tarafından girilen dosya ve müvekkil verileri | Büronun talimatı doğrultusunda; abonelik sona erdiğinde aşağıdaki usule göre |
 | Büro içi mesajlar | Abonelik süresince |
@@ -207,12 +209,12 @@ Uygulanan teknik ve idari tedbirler:
 - **Rol bazlı yetkilendirme:** Büro sahibi, avukat ve diğer roller farklı yetkilere sahiptir.
 - **Aktarımda şifreleme:** Tüm bağlantılar HTTPS üzerinden kurulur.
 - **Parola güvenliği:** Parolalar geri döndürülemez biçimde özetlenerek saklanır.
-- **Erişim ve işlem kayıtları:** Kritik işlemler kayıt altına alınır.
+- **Erişim ve işlem kayıtları:** Kayıt oluşturma, değiştirme ve silme işlemleri; işlemi yapan kullanıcı, zaman, IP adresi ve tarayıcı bilgisiyle birlikte kayıt altına alınır. Bu kayıtlar veritabanı seviyesinde tutulur; kullanıcılar tarafından değiştirilemez veya silinemez. Büro sahibi kendi bürosunun tüm işlem kayıtlarını, diğer kullanıcılar yalnızca kendi işlemlerini görüntüleyebilir.
 - **Erişim anahtarı yönetimi:** Google erişim anahtarları veritabanında tutulmaz.
 - **Yedekleme:** Veritabanı düzenli olarak yedeklenir.
 - **Veri ihlali prosedürü:** İhlal tespit edildiğinde Kurul'a en kısa sürede ve her hâlükârda 72 saat içinde, ilgili kişilere ise makul en kısa sürede bildirim yapılır.
 
-> **Yayın öncesi kontrol:** Yedekleme sıklığı, log saklama süresi ve ihlal müdahale sürecinin yazılı prosedürü belgelenmelidir.
+> **Yayın öncesi kontrol:** Log saklama süresi belgelendi (2 yıl). Yedekleme sıklığı ve ihlal müdahale sürecinin yazılı prosedürü hâlâ belgelenmelidir.
 
 ---
 
