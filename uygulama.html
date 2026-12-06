@@ -30,7 +30,7 @@
   --derin:#0C1B33;      --derin2:#15294A;     --derin3:#1E3860;
   --mavi:#1B4FA8;       --mavi-ac:#2E6FD4;    --mavi-zem:#EDF3FD;  --mavi-ince:#D8E5F9;
   /* Metin */
-  --text:#0F1B2E;       --muted:#53627A;      --hint:#8D99AE;
+  --text:#0F1B2E;       --muted:#53627A;      --hint:#67717F;
   /* Çizgiler */
   --border:#E3E9F2;     --hairline:#EFF3F8;
   /* Durum */
@@ -115,7 +115,7 @@ input,select,textarea,button{font-family:inherit;font-size:inherit;color:inherit
 .tbtn:hover{border-color:#CBD6E6;box-shadow:var(--g1)}
 .tbtn:active{transform:scale(.97)}
 .tbtn i{font-size:16px}
-.tbtn.primary{background:#A8822E;border-color:#A8822E;color:#fff;
+.tbtn.primary{background:#8A6A20;border-color:#8A6A20;color:#fff;
               box-shadow:0 1px 2px rgba(168,130,46,.22),0 6px 16px -8px rgba(168,130,46,.5)}
 .tbtn.primary:hover{background:#8F6E25;border-color:#8F6E25;
                     box-shadow:0 2px 4px rgba(168,130,46,.26),0 10px 22px -10px rgba(168,130,46,.55)}
@@ -126,7 +126,7 @@ input,select,textarea,button{font-family:inherit;font-size:inherit;color:inherit
 .card-head{display:flex;align-items:center;justify-content:space-between;
            margin-bottom:16px;gap:14px}
 .card-title{font-size:15px;font-weight:700;letter-spacing:-.022em}
-.card-link{font-size:12.5px;color:#A8822E;cursor:pointer;font-weight:600}
+.card-link{font-size:12.5px;color:#8A6A20;cursor:pointer;font-weight:600}
 .card-link:hover{text-decoration:underline}
 
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
@@ -317,7 +317,7 @@ input,select,textarea,button{font-family:inherit;font-size:inherit;color:inherit
       background:var(--surface);font-size:12.5px;font-weight:600;color:var(--muted);
       cursor:pointer;transition:background .14s,border-color .14s,color .14s}
 .fbtn:hover{border-color:#CBD6E6;color:var(--text)}
-.fbtn.active{background:#A8822E;border-color:#A8822E;color:#fff}
+.fbtn.active{background:#8A6A20;border-color:#8A6A20;color:#fff}
 
 /* ═══ GÖREV İŞARETİ ══════════════════════════════ */
 .check{width:19px;height:19px;border:1.8px solid #C3CCDB;border-radius:6px;cursor:pointer;
@@ -335,7 +335,7 @@ input,select,textarea,button{font-family:inherit;font-size:inherit;color:inherit
 .msg.bot{justify-content:flex-start}
 .msg-bubble{max-width:80%;padding:11px 15px;border-radius:15px;font-size:13.5px;line-height:1.6;
             white-space:pre-wrap;word-break:break-word}
-.msg.user .msg-bubble{background:#A8822E;color:#fff;border-bottom-right-radius:5px}
+.msg.user .msg-bubble{background:#8A6A20;color:#fff;border-bottom-right-radius:5px}
 .msg.bot .msg-bubble{background:var(--zemin);color:var(--text);border-bottom-left-radius:5px}
 .ai-sugg{display:flex;flex-direction:column;gap:8px}
 .sg{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);
@@ -347,7 +347,7 @@ input,select,textarea,button{font-family:inherit;font-size:inherit;color:inherit
           background:var(--surface);font-size:13.5px;transition:border-color .14s,box-shadow .14s}
 .ai-input:focus{outline:none;border-color:var(--mavi-ac);
                 box-shadow:0 0 0 3.5px rgba(46,111,212,.13)}
-.send-btn{width:42px;height:42px;border-radius:50%;background:#A8822E;color:#fff;
+.send-btn{width:42px;height:42px;border-radius:50%;background:#8A6A20;color:#fff;
           border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
           font-size:18px;flex-shrink:0;transition:background .14s,transform .12s;
           box-shadow:0 2px 8px -2px rgba(168,130,46,.5)}
@@ -383,12 +383,12 @@ input,select,textarea,button{font-family:inherit;font-size:inherit;color:inherit
     font-size:13px;cursor:pointer;position:relative;font-variant-numeric:tabular-nums;
     transition:background .14s,color .14s}
 .cd:hover{background:var(--mavi-zem)}
-.cd.today{background:#A8822E;color:#fff;font-weight:700}
+.cd.today{background:#8A6A20;color:#fff;font-weight:700}
 .cd.has-ev::after{content:'';position:absolute;bottom:5px;left:50%;transform:translateX(-50%);
                   width:4px;height:4px;border-radius:50%;background:var(--gold)}
 .cd.today.has-ev::after{background:#fff}
 .cd.other-m{color:#C3CCDB}
-.cd.selected{background:var(--surface);box-shadow:inset 0 0 0 1.5px #A8822E}
+.cd.selected{background:var(--surface);box-shadow:inset 0 0 0 1.5px #8A6A20}
 
 /* ═══ MOBİL ══════════════════════════════════════ */
 .mobile-menu-btn{display:none;background:transparent;border:none;cursor:pointer;
@@ -425,8 +425,8 @@ input,select,textarea,button{font-family:inherit;font-size:inherit;color:inherit
 .auth-logo{text-align:center;margin-bottom:30px}
 .auth-logo-text{font-family:'Plus Jakarta Sans',sans-serif;font-size:27px;font-weight:800;
   color:#0F1B2E;letter-spacing:-.034em;display:inline-flex;align-items:center;gap:10px}
-.auth-logo-text i,.auth-logo-text svg{color:#A8822E}
-.auth-logo-sub{font-size:12.5px;color:#6B7A94;margin-top:7px;letter-spacing:-.004em}
+.auth-logo-text i,.auth-logo-text svg{color:#8A6A20}
+.auth-logo-sub{font-size:12.5px;color:#5E6B80;margin-top:7px;letter-spacing:-.004em}
 .auth-card{background:#fff;border-radius:20px;padding:34px 32px;
   border:1px solid #E6EBF3;box-shadow:0 1px 2px rgba(15,27,46,.05),0 10px 24px -12px rgba(15,27,46,.14),0 36px 70px -34px rgba(27,79,168,.3)}
 .auth-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:19px;font-weight:700;
@@ -441,7 +441,7 @@ input,select,textarea,button{font-family:inherit;font-size:inherit;color:inherit
 .auth-field input::placeholder{color:#A9B5C9}
 .auth-field input:focus{border-color:#2E6FD4;background:#fff;
   box-shadow:0 0 0 3.5px rgba(46,111,212,.14)}
-.auth-btn{width:100%;padding:13px;background:#A8822E;
+.auth-btn{width:100%;padding:13px;background:#8A6A20;
   color:#fff;border:none;border-radius:999px;font-weight:600;font-size:15px;cursor:pointer;
   margin-top:10px;font-family:inherit;letter-spacing:-.014em;
   box-shadow:0 1px 2px rgba(168,130,46,.22),0 8px 20px -10px rgba(168,130,46,.5);
@@ -589,7 +589,7 @@ var sb = window.sb
         <input type="password" id="giris-sifre" placeholder="••••••••" autocomplete="current-password" onkeydown="if(event.key==='Enter')girisYap()">
       </div>
       <button id="giris-btn" class="auth-btn" onclick="girisYap()">Giriş yap</button>
-      <div class="auth-switch">Hesabınız yok mu? <a href="index.html" style="color:#8FB6F0;font-weight:600">Ana sayfaya git</a></div>
+      <div class="auth-switch">Hesabınız yok mu? <a href="index.html" style="color:#5A739A;font-weight:600">Ana sayfaya git</a></div>
     </div>
   </div>
 </div>
@@ -648,7 +648,7 @@ var sb = window.sb
     <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')"><i class="ti ti-menu-2"></i></button>
     <div class="page-title" id="page-title">Anasayfa</div>
     <div style="display:flex;gap:8px;align-items:center">
-      <span id="senkron-rozet" style="font-size:11.5px;color:#8D99AE;display:flex;align-items:center;gap:5px;white-space:nowrap" title="Bulut senkronizasyon durumu"><i class="ti ti-cloud"></i></span>
+      <span id="senkron-rozet" style="font-size:11.5px;color:#67717F;display:flex;align-items:center;gap:5px;white-space:nowrap" title="Bulut senkronizasyon durumu"><i class="ti ti-cloud"></i></span>
       <button class="tbtn" onclick="showModal('muvekkil')"><i class="ti ti-user-plus"></i><span class="tbtn-ad">Müvekkil Ekle</span></button>
       <button class="tbtn primary" onclick="showModal('dava')"><i class="ti ti-plus"></i><span class="tbtn-ad">Yeni Dava</span></button>
       <button class="tbtn" id="cikis-btn" onclick="cikisOnayla()" title="Çıkış yap" aria-label="Çıkış yap"><i class="ti ti-logout"></i><span class="tbtn-ad">Çıkış</span></button>
@@ -1052,7 +1052,7 @@ var sb = window.sb
               <p style="font-size:11px;color:var(--hint);margin-top:5px">Başında sıfır olmadan yazın</p>
             </div>
             <div id="wa-test-wrap" style="display:none">
-              <a id="wa-test-link" href="#" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:#25D366;color:#fff;border-radius:9px;font-size:12.5px;font-weight:500;text-decoration:none">
+              <a id="wa-test-link" href="#" target="_blank" style="display:inline-flex;align-items:center;gap:6px;padding:8px 14px;background:#157E3C;color:#fff;border-radius:9px;font-size:12.5px;font-weight:500;text-decoration:none">
                 <i class="ti ti-brand-whatsapp"></i> Numarayı test et
               </a>
             </div>
@@ -1105,7 +1105,7 @@ var sb = window.sb
         <div class="card" style="padding:22px">
           <div style="font-size:14.5px;font-weight:600;margin-bottom:3px">Kurulum</div>
           <div style="font-size:12px;color:var(--muted);margin-bottom:18px">Bilgilerinizi kaydedip kuruluma başlayın.</div>
-          <button id="kurulum-kaydet-btn" onclick="kurulumKaydet()" style="width:100%;padding:12px;background:#0C1B33;color:#1B4FA8;border:none;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Bilgileri kaydet</button>
+          <button id="kurulum-kaydet-btn" onclick="kurulumKaydet()" style="width:100%;padding:12px;background:#0C1B33;color:#FFFFFF;border:none;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Bilgileri kaydet</button>
           <div id="kurulum-mesaj" style="display:none;font-size:12.5px;padding:10px 12px;border-radius:9px;margin-top:12px;line-height:1.55"></div>
         </div>
 
@@ -1134,7 +1134,7 @@ var sb = window.sb
       <!-- Periyot toggle -->
       <div style="display:flex;justify-content:center;margin-bottom:24px">
         <div style="display:inline-flex;background:#EFF3F8;border-radius:50px;padding:4px">
-          <button id="ab-btn-aylik" onclick="abPeriyot('aylik')" style="padding:8px 24px;border-radius:50px;font-size:13px;font-weight:500;cursor:pointer;border:none;font-family:inherit;background:#0C1B33;color:#1B4FA8;transition:all .2s">Aylık</button>
+          <button id="ab-btn-aylik" onclick="abPeriyot('aylik')" style="padding:8px 24px;border-radius:50px;font-size:13px;font-weight:500;cursor:pointer;border:none;font-family:inherit;background:#0C1B33;color:#FFFFFF;transition:all .2s">Aylık</button>
           <button id="ab-btn-yillik" onclick="abPeriyot('yillik')" style="padding:8px 24px;border-radius:50px;font-size:13px;font-weight:500;cursor:pointer;border:none;font-family:inherit;background:transparent;color:var(--muted);transition:all .2s">Yıllık — 2 ay bedava!</button>
         </div>
       </div>
@@ -1154,7 +1154,7 @@ var sb = window.sb
             <li style="padding:5px 0;border-bottom:1px solid #EFF3F8;display:flex;align-items:center;gap:6px"><i class="ti ti-check" style="color:#1B4FA8"></i>WhatsApp bildirimleri</li>
             <li style="padding:5px 0;display:flex;align-items:center;gap:6px"><i class="ti ti-check" style="color:#1B4FA8"></i>E-posta desteği</li>
           </ul>
-          <button onclick="abPaketSec('Başlangıç',3)" style="width:100%;padding:11px;background:#0C1B33;color:#1B4FA8;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Seç & Satın Al</button>
+          <button onclick="abPaketSec('Başlangıç',3)" style="width:100%;padding:11px;background:#0C1B33;color:#FFFFFF;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Seç & Satın Al</button>
         </div>
 
         <!-- Büyüme -->
@@ -1185,7 +1185,7 @@ var sb = window.sb
             <li style="padding:5px 0;border-bottom:1px solid #EFF3F8;display:flex;align-items:center;gap:6px"><i class="ti ti-check" style="color:#1B4FA8"></i>API erişimi</li>
             <li style="padding:5px 0;display:flex;align-items:center;gap:6px"><i class="ti ti-check" style="color:#1B4FA8"></i>7/24 destek</li>
           </ul>
-          <a href="https://wa.me/905477621710?text=Kurumsal%20paket%20hakkında%20bilgi%20almak%20istiyorum" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:11px;background:#0C1B33;color:#1B4FA8;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none"><i class="ti ti-brand-whatsapp"></i>WhatsApp İletişim</a>
+          <a href="https://wa.me/905477621710?text=Kurumsal%20paket%20hakkında%20bilgi%20almak%20istiyorum" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:11px;background:#0C1B33;color:#FFFFFF;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none"><i class="ti ti-brand-whatsapp"></i>WhatsApp İletişim</a>
         </div>
 
       </div>
@@ -1219,7 +1219,7 @@ var sb = window.sb
       <div id="ai-paket-uyari" style="display:none;background:#FFFBEB;border:1px solid #FDE68A;border-radius:11px;padding:16px 18px;margin-bottom:20px">
         <div style="font-size:14px;font-weight:600;color:#92400E;margin-bottom:4px">Bu özellik mevcut paketinizde bulunmuyor</div>
         <div style="font-size:13px;color:var(--muted);margin-bottom:12px">Web Asistanı, Büyüme ve Kurumsal paketlerde sunulmaktadır.</div>
-        <button onclick="sp('abonelik',null)" style="padding:8px 16px;background:#0C1B33;color:#1B4FA8;border:none;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit">Paketleri görüntüle</button>
+        <button onclick="sp('abonelik',null)" style="padding:8px 16px;background:#0C1B33;color:#FFFFFF;border:none;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit">Paketleri görüntüle</button>
       </div>
 
       <div id="ai-icerik" style="display:none">
@@ -1284,14 +1284,14 @@ var sb = window.sb
             <div class="field"><label>İZİNLİ ALAN ADLARI</label><input id="ai-alanlar" placeholder="ornekhukuk.com, www.ornekhukuk.com">
               <p style="font-size:11px;color:var(--hint);margin-top:5px">Asistan yalnızca bu adreslerde çalışır. Virgülle ayırın.</p></div>
             <div id="ai-mesaj" style="display:none;font-size:12.5px;padding:9px 12px;border-radius:9px;margin-bottom:12px"></div>
-            <button id="ai-kaydet-btn" onclick="aiAyarKaydet()" style="padding:10px 20px;background:#0C1B33;color:#1B4FA8;border:none;border-radius:9px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit">Ayarları kaydet</button>
+            <button id="ai-kaydet-btn" onclick="aiAyarKaydet()" style="padding:10px 20px;background:#0C1B33;color:#FFFFFF;border:none;border-radius:9px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit">Ayarları kaydet</button>
           </div>
         </div>
 
         <div id="ai-sekme-bilgi" style="display:none">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
             <div style="font-size:12.5px;color:var(--muted);max-width:520px">Asistan yalnızca buradaki bilgilerden yanıt verir. Ziyaretçi serbest yazdığında da bu kayıtlar taranır.<br><span id="hizli-sayi" style="color:var(--text)"></span> Yıldız işaretiyle en fazla <strong>3</strong> kaydı hızlı buton yapabilirsiniz.</div>
-            <button onclick="bilgiModalAc()" style="padding:8px 16px;background:#0C1B33;color:#1B4FA8;border:none;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap"><i class="ti ti-plus"></i> Bilgi ekle</button>
+            <button onclick="bilgiModalAc()" style="padding:8px 16px;background:#0C1B33;color:#FFFFFF;border:none;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap"><i class="ti ti-plus"></i> Bilgi ekle</button>
           </div>
           <div id="ai-bilgi-liste" style="display:flex;flex-direction:column;gap:8px"></div>
         </div>
@@ -1301,7 +1301,7 @@ var sb = window.sb
             <div style="font-size:12.5px;color:var(--muted);max-width:540px;line-height:1.6">
               Ziyaretçi randevu talebinde bulunurken hangi avukatla görüşmek istediğini seçer. Kart eklemezseniz seçim adımı atlanır.
             </div>
-            <button onclick="avukatModalAc()" style="padding:8px 16px;background:#0C1B33;color:#1B4FA8;border:none;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap"><i class="ti ti-plus"></i> Avukat ekle</button>
+            <button onclick="avukatModalAc()" style="padding:8px 16px;background:#0C1B33;color:#FFFFFF;border:none;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit;white-space:nowrap"><i class="ti ti-plus"></i> Avukat ekle</button>
           </div>
           <label style="display:flex;align-items:center;gap:9px;margin-bottom:16px;cursor:pointer">
             <input type="checkbox" id="ai-avukat-secimi" onchange="avukatSecimiDegistir()" style="width:auto" checked>
@@ -1370,7 +1370,7 @@ var sb = window.sb
           <div class="field"><label>NOT <span style="color:var(--hint);font-weight:400">— isteğe bağlı</span></label>
             <input id="sr-not" placeholder="Kısa açıklama"></div>
 
-          <button id="sr-btn" onclick="sureKaydet()" style="width:100%;padding:12px;background:#0C1B33;color:#1B4FA8;border:none;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-plus"></i> Süreyi kaydet</button>
+          <button id="sr-btn" onclick="sureKaydet()" style="width:100%;padding:12px;background:#0C1B33;color:#FFFFFF;border:none;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-plus"></i> Süreyi kaydet</button>
 
           <button onclick="sureKuralAc()" style="width:100%;margin-top:9px;padding:10px;background:var(--surface);border:1px solid var(--border);border-radius:9px;font-size:13px;color:var(--muted);cursor:pointer;font-family:inherit">Süre kurallarını düzenle</button>
         </div>
@@ -1476,7 +1476,7 @@ var sb = window.sb
 
           <div id="dl-mesaj" style="display:none;font-size:12.5px;padding:10px 13px;border-radius:9px;margin-bottom:12px;line-height:1.55"></div>
 
-          <button id="dl-btn" onclick="dilekceUret()" style="width:100%;padding:12px;background:#0C1B33;color:#1B4FA8;border:none;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-sparkles"></i> Taslağı oluştur</button>
+          <button id="dl-btn" onclick="dilekceUret()" style="width:100%;padding:12px;background:#0C1B33;color:#FFFFFF;border:none;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-sparkles"></i> Taslağı oluştur</button>
 
           <div style="margin-top:14px;padding:11px 13px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:9px;font-size:11.5px;color:#92400E;line-height:1.6">
             Üretilen metin bir taslaktır. Kanun maddelerini, tutarları ve tarihleri kontrol etmeden kullanmayın. Köşeli parantezli alanlar sizin doldurmanız içindir.
@@ -1525,8 +1525,8 @@ var sb = window.sb
           Mevcut verileriniz olduğu gibi kalır.
         </div>
         <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-          <button onclick="sp('abonelik',null)" style="padding:11px 22px;background:#0C1B33;color:#1B4FA8;border:none;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Paketleri görüntüle</button>
-          <a href="https://wa.me/905477621710?text=Paket%20y%C3%BCkseltmek%20istiyorum" target="_blank" style="padding:11px 22px;background:var(--surface);border:1px solid var(--border);border-radius:9px;font-size:14px;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:7px"><i class="ti ti-brand-whatsapp" style="color:#25D366"></i>Bize yazın</a>
+          <button onclick="sp('abonelik',null)" style="padding:11px 22px;background:#0C1B33;color:#FFFFFF;border:none;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit">Paketleri görüntüle</button>
+          <a href="https://wa.me/905477621710?text=Paket%20y%C3%BCkseltmek%20istiyorum" target="_blank" style="padding:11px 22px;background:var(--surface);border:1px solid var(--border);border-radius:9px;font-size:14px;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:7px"><i class="ti ti-brand-whatsapp" style="color:#157E3C"></i>Bize yazın</a>
         </div>
       </div>
     </div>
@@ -1646,8 +1646,8 @@ var sb = window.sb
             <div id="dk-mesaj-kutu" style="display:none;font-size:12.5px;padding:10px 13px;border-radius:9px;margin-bottom:12px;line-height:1.55"></div>
 
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-              <button id="dk-btn" onclick="destekGonder()" style="padding:11px 22px;background:#0C1B33;color:#1B4FA8;border:none;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-send"></i> Talebi gönder</button>
-              <a href="https://wa.me/905477621710?text=Dosya360%20destek" target="_blank" style="padding:11px 18px;background:var(--surface);border:1px solid var(--border);border-radius:9px;font-size:13.5px;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:7px"><i class="ti ti-brand-whatsapp" style="color:#25D366"></i>Acil ise WhatsApp</a>
+              <button id="dk-btn" onclick="destekGonder()" style="padding:11px 22px;background:#0C1B33;color:#FFFFFF;border:none;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit"><i class="ti ti-send"></i> Talebi gönder</button>
+              <a href="https://wa.me/905477621710?text=Dosya360%20destek" target="_blank" style="padding:11px 18px;background:var(--surface);border:1px solid var(--border);border-radius:9px;font-size:13.5px;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:7px"><i class="ti ti-brand-whatsapp" style="color:#157E3C"></i>Acil ise WhatsApp</a>
             </div>
           </div>
         </div>
@@ -1656,7 +1656,7 @@ var sb = window.sb
           <div class="card" style="padding:20px;margin-bottom:16px">
             <div style="font-size:13.5px;font-weight:600;margin-bottom:12px">Bize ulaşın</div>
             <a href="mailto:hello@dosya360.com" style="display:flex;align-items:center;gap:10px;padding:9px 0;font-size:13px;color:var(--text);text-decoration:none;border-bottom:1px solid var(--border)"><i class="ti ti-mail" style="color:var(--muted);font-size:17px"></i>hello@dosya360.com</a>
-            <a href="https://wa.me/905477621710" target="_blank" style="display:flex;align-items:center;gap:10px;padding:9px 0;font-size:13px;color:var(--text);text-decoration:none;border-bottom:1px solid var(--border)"><i class="ti ti-brand-whatsapp" style="color:#25D366;font-size:17px"></i>+90 547 762 17 10</a>
+            <a href="https://wa.me/905477621710" target="_blank" style="display:flex;align-items:center;gap:10px;padding:9px 0;font-size:13px;color:var(--text);text-decoration:none;border-bottom:1px solid var(--border)"><i class="ti ti-brand-whatsapp" style="color:#157E3C;font-size:17px"></i>+90 547 762 17 10</a>
             <div style="display:flex;align-items:center;gap:10px;padding:9px 0;font-size:13px;color:var(--muted)"><i class="ti ti-clock" style="font-size:17px"></i>Hafta içi 09:00 – 18:00</div>
           </div>
 
@@ -1734,7 +1734,7 @@ var sb = window.sb
       <div id="ku-abone-uyari" style="background:#FEF2F2;border:1px solid #FECACA;border-radius:9px;padding:14px;margin-bottom:16px;display:none">
         <div style="font-size:13px;color:#B91C1C;font-weight:500">Aktif abonelik gerekli</div>
         <div style="font-size:12px;color:#53627A;margin-top:4px">Kullanıcı eklemek için önce abonelik sayfasından bir paket seçmelisiniz.</div>
-        <button onclick="sp('abonelik',document.querySelector('[onclick*=abonelik]'))" style="margin-top:10px;padding:7px 14px;background:#0C1B33;color:#1B4FA8;border:none;border-radius:12px;font-size:12px;font-weight:500;cursor:pointer">Abonelik Sayfasına Git →</button>
+        <button onclick="sp('abonelik',document.querySelector('[onclick*=abonelik]'))" style="margin-top:10px;padding:7px 14px;background:#0C1B33;color:#FFFFFF;border:none;border-radius:12px;font-size:12px;font-weight:500;cursor:pointer">Abonelik Sayfasına Git →</button>
       </div>
 
       <div id="ku-aktif-wrap">
@@ -1743,7 +1743,7 @@ var sb = window.sb
             <div style="font-size:13px;font-weight:600" id="ku-paket-adi">—</div>
             <div style="font-size:11px;color:var(--muted);margin-top:2px" id="ku-kullanici-sayisi">— / — kullanıcı</div>
           </div>
-          <button id="ku-davet-btn" onclick="kuDavetAc()" style="display:flex;align-items:center;gap:6px;padding:9px 16px;background:#0C1B33;color:#1B4FA8;border:none;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit">
+          <button id="ku-davet-btn" onclick="kuDavetAc()" style="display:flex;align-items:center;gap:6px;padding:9px 16px;background:#0C1B33;color:#FFFFFF;border:none;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit">
             <i class="ti ti-user-plus"></i> Kullanıcı Davet Et
           </button>
         </div>
@@ -1773,7 +1773,7 @@ var sb = window.sb
             <div id="ku-link-text" style="font-size:11px;color:#374151;word-break:break-all;background:#fff;padding:8px;border-radius:11px;margin-bottom:6px"></div>
             <div style="display:flex;gap:8px">
               <button onclick="navigator.clipboard.writeText(document.getElementById('ku-link-text').textContent);alert('Kopyalandı!')" style="padding:5px 12px;background:#15803D;color:#fff;border:none;border-radius:9px;font-size:12px;cursor:pointer">Linki Kopyala</button>
-              <a id="ku-wa-link" href="#" target="_blank" style="display:flex;align-items:center;gap:4px;padding:5px 12px;background:#25D366;color:#fff;border:none;border-radius:9px;font-size:12px;text-decoration:none"><i class="ti ti-brand-whatsapp"></i>WhatsApp ile Gönder</a>
+              <a id="ku-wa-link" href="#" target="_blank" style="display:flex;align-items:center;gap:4px;padding:5px 12px;background:#157E3C;color:#fff;border:none;border-radius:9px;font-size:12px;text-decoration:none"><i class="ti ti-brand-whatsapp"></i>WhatsApp ile Gönder</a>
             </div>
             <p style="font-size:11px;color:var(--muted);margin-top:6px">Bu linki kişiye WhatsApp veya e-posta ile gönderin. 7 gün geçerlidir.</p>
           </div>
@@ -2016,7 +2016,7 @@ function senkronGoster(durum, mesaj){
   senkronDurum = durum
   const el = document.getElementById('senkron-rozet')
   if(!el) return
-  const renk = { kaydedildi:'#15803D', kaydediliyor:'#B45309', hata:'#B91C1C' }[durum] || '#8D99AE'
+  const renk = { kaydedildi:'#15803D', kaydediliyor:'#B45309', hata:'#B91C1C' }[durum] || '#67717F'
   const ikon = { kaydedildi:'ti-cloud-check', kaydediliyor:'ti-cloud-upload', hata:'ti-cloud-off' }[durum] || 'ti-cloud'
   el.style.color = renk
   el.innerHTML = '<i class="ti '+ikon+'"></i> '+(mesaj||'')
@@ -2101,7 +2101,7 @@ let calDate = new Date(); let calSel = new Date()
 
 // ── PANEL GEÇİŞ ──────────────────────────────────────────────
 const TITLES = { anasayfa:'Anasayfa', muvekkiller:'Müvekkiller', davalar:'Davalar', takvim:'Takvim', gorevler:'Görevler', belgeler:'Belgeler', finans:'Finans', iletisim:'İletişim', 'yapay-zeka':'360 Asistan', ayarlar:'Ayarlar', abonelik:'Abonelik', 'kullanici-yonetimi':'Kullanıcı Yönetimi', 'ai-asistan':'Web Asistanı', 'ai-basvuru':'Başvurular', destek:'Destek', dilekce:'Dilekçe360', sure:'Süre Takibi', sohbet:'Ekip Sohbeti', toplanti:'Toplantılar', loglar:'İşlem Kayıtları' }
-const FOOTER_HTML = '<div style="text-align:center;padding:24px 0 4px;font-size:12px;color:#8D99AE;border-top:0.5px solid #E3E9F2;margin-top:28px"><strong style=\"color:#53627A\">Dosya360</strong> — Bir <a href=\"https://otukenmedya.com\" target=\"_blank\" style=\"color:#1B4FA8;text-decoration:none;font-weight:500\">Ötüken Medya</a> yazılımıdır</div>';
+const FOOTER_HTML = '<div style="text-align:center;padding:24px 0 4px;font-size:12px;color:#67717F;border-top:0.5px solid #E3E9F2;margin-top:28px"><strong style=\"color:#53627A\">Dosya360</strong> — Bir <a href=\"https://otukenmedya.com\" target=\"_blank\" style=\"color:#1B4FA8;text-decoration:none;font-weight:500\">Ötüken Medya</a> yazılımıdır</div>';
 
 function addFooter(panelId){
   const p = document.getElementById('panel-'+panelId)
@@ -2110,8 +2110,8 @@ function addFooter(panelId){
   if(existing) return
   const div = document.createElement('div')
   div.className = 'ln-footer'
-  div.innerHTML = '<strong style="color:#53627A">Dosya360</strong> — Bir <a href="https://otukenmedya.com" target="_blank" style="color:#1B4FA8;text-decoration:none;font-weight:500">Ötüken Medya</a> yazılımıdır · <a href="mailto:hello@dosya360.com" style="color:#8D99AE">hello@dosya360.com</a>'
-  div.style.cssText = 'text-align:center;padding:24px 0 4px;font-size:12px;color:#8D99AE;border-top:0.5px solid #E3E9F2;margin-top:28px'
+  div.innerHTML = '<strong style="color:#53627A">Dosya360</strong> — Bir <a href="https://otukenmedya.com" target="_blank" style="color:#1B4FA8;text-decoration:none;font-weight:500">Ötüken Medya</a> yazılımıdır · <a href="mailto:hello@dosya360.com" style="color:#67717F">hello@dosya360.com</a>'
+  div.style.cssText = 'text-align:center;padding:24px 0 4px;font-size:12px;color:#67717F;border-top:0.5px solid #E3E9F2;margin-top:28px'
   p.appendChild(div)
 }
 
@@ -2528,7 +2528,7 @@ function renderMv(q=''){
       <div style="flex:1"><div class="li-name">${m.ad} ${m.soyad}</div><div class="li-meta">${m.tel||m.email||'İletişim yok'} · ${m.tur||'bireysel'}</div></div>
       ${badge(m.tur==='kurumsal'?'bb':'bp',m.tur==='kurumsal'?'Kurumsal':'Bireysel')}
       <button onclick="davaEkleMv(${m.id},event)" title="Bu müvekkile dava ekle" style="background:#0C1B33;border:none;border-radius:12px;height:32px;padding:0 11px;display:flex;align-items:center;gap:5px;cursor:pointer;flex-shrink:0;color:#1B4FA8;font-size:12px;font-weight:500;font-family:inherit"><i class="ti ti-plus" style="font-size:15px"></i>Dava</button>
-      ${m.tel ? `<button onclick="waAc('${m.tel}',event)" title="WhatsApp'ta aç" style="background:#25D366;border:none;border-radius:12px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0"><i class="ti ti-brand-whatsapp" style="color:#fff;font-size:17px"></i></button>` : ''}
+      ${m.tel ? `<button onclick="waAc('${m.tel}',event)" title="WhatsApp'ta aç" style="background:#157E3C;border:none;border-radius:12px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0"><i class="ti ti-brand-whatsapp" style="color:#fff;font-size:17px"></i></button>` : ''}
       <button class="del-btn" onclick="ciktiMuvekkil(${m.id},event)" title="Yazdır / PDF" style="color:var(--muted)"><i class="ti ti-printer"></i></button><button class="del-btn" onclick="duzenleMv(${m.id},event)" title="Düzenle" style="color:var(--muted)"><i class="ti ti-pencil"></i></button><button class="del-btn" onclick="delMv(${m.id},event)"><i class="ti ti-trash"></i></button>
     </div>`).join('')
 }
@@ -3561,7 +3561,7 @@ function renderUpgrade(abone) {
         <div style="font-size:12px;color:var(--text-secondary);margin-bottom:6px">${upgrade.sonraki} — Aylık</div>
         <div style="font-size:26px;font-weight:500;color:var(--text-primary);margin-bottom:4px">₺${upgrade.fiyatAylik.toLocaleString('tr-TR')} <span style="font-size:13px;font-weight:400;color:var(--text-secondary)">/ay</span></div>
         <div style="font-size:12px;color:var(--text-secondary);margin-bottom:14px">Max ${upgrade.maxKullanici} kullanıcı</div>
-        <button onclick="abPaketSec('${upgrade.sonraki}',${upgrade.maxKullanici})" style="width:100%;padding:10px;background:#0C1B33;color:#1B4FA8;border:none;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit">Yükselt</button>
+        <button onclick="abPaketSec('${upgrade.sonraki}',${upgrade.maxKullanici})" style="width:100%;padding:10px;background:#0C1B33;color:#FFFFFF;border:none;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;font-family:inherit">Yükselt</button>
       </div>` : ''}
       ${upgrade.fiyatYillik ? `
       <div style="background:var(--surface-1);border:1.5px solid #2E6FD4;border-radius:11px;padding:20px;position:relative">
@@ -3575,7 +3575,7 @@ function renderUpgrade(abone) {
         <div style="font-size:12px;color:var(--text-secondary);margin-bottom:6px">Kurumsal</div>
         <div style="font-size:22px;font-weight:500;color:var(--text-primary);margin-bottom:4px">Özel teklif</div>
         <div style="font-size:12px;color:var(--text-secondary);margin-bottom:14px">Sınırsız kullanıcı, özel destek</div>
-        <a href="https://wa.me/905477621710?text=Kurumsal%20paket%20için%20teklif%20almak%20istiyorum" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px;background:#0C1B33;color:#1B4FA8;border:none;border-radius:9px;font-size:13px;font-weight:500;text-decoration:none">WhatsApp ile İletişim</a>
+        <a href="https://wa.me/905477621710?text=Kurumsal%20paket%20için%20teklif%20almak%20istiyorum" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px;background:#0C1B33;color:#FFFFFF;border:none;border-radius:9px;font-size:13px;font-weight:500;text-decoration:none">WhatsApp ile İletişim</a>
       </div>`}
     </div>` : `
     <div style="background:var(--bg-success);border:0.5px solid var(--border-success);border-radius:11px;padding:16px;text-align:center">
@@ -4059,7 +4059,7 @@ function basvuruRender(){
       +     Object.keys(BS_DURUM).map(function(k){
               return '<option value="'+k+'"'+(b.durum===k?' selected':'')+'>'+BS_DURUM[k].ad+'</option>' }).join('')
       +   '</select>'
-      +   '<button onclick="basvuruMuvekkil(\'' + b.id + '\')" style="padding:6px 14px;background:#0C1B33;color:#1B4FA8;border:none;border-radius:12px;font-size:12.5px;font-weight:500;cursor:pointer;font-family:inherit">Müvekkile dönüştür</button>'
+      +   '<button onclick="basvuruMuvekkil(\'' + b.id + '\')" style="padding:6px 14px;background:#0C1B33;color:#FFFFFF;border:none;border-radius:12px;font-size:12.5px;font-weight:500;cursor:pointer;font-family:inherit">Müvekkile dönüştür</button>'
       + '</div></div>'
   }).join('')
 }
@@ -6360,7 +6360,7 @@ function avukatListe(){
   }
   el.innerHTML = aiAvukatlar.map(function(a){
     return '<div style="background:#fff;border:1px solid var(--border);border-radius:11px;padding:14px 16px;display:flex;align-items:flex-start;gap:13px">'
-      + '<div style="width:44px;height:44px;border-radius:50%;background:#0C1B33;color:#1B4FA8;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;flex-shrink:0">'
+      + '<div style="width:44px;height:44px;border-radius:50%;background:#0C1B33;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;flex-shrink:0">'
       +   (a.ad || '?').trim().charAt(0).toUpperCase() + '</div>'
       + '<div style="flex:1;min-width:0">'
       +   '<div style="font-size:14px;font-weight:600;color:var(--text)">' + a.ad + '</div>'
@@ -6577,7 +6577,7 @@ function renderAll(){
   document.getElementById('s-mv').textContent=mv.length
   document.getElementById('s-dv').textContent=dv.filter(d=>d.durum!=='sonuclandi').length
   document.getElementById('s-gv').textContent=gv.filter(g=>g.durum!=='tamamlandi').length
-  renderMv(); renderDv(); renderGv(); renderDash(); uyariKontrol(); anaYenile(); setTimeout(()=>{ document.querySelectorAll('.panel').forEach(p=>{ if(!p.querySelector('.ln-footer')){ const d=document.createElement('div'); d.className='ln-footer'; d.innerHTML='<strong style="color:#53627A">Dosya360</strong> — Bir <a href="https://otukenmedya.com" target="_blank" style="color:#1B4FA8;text-decoration:none;font-weight:500">Ötüken Medya</a> yazılımıdır'; d.style.cssText='text-align:center;padding:24px 0 4px;font-size:12px;color:#8D99AE;border-top:0.5px solid #E3E9F2;margin-top:28px'; p.appendChild(d) } }) },200)
+  renderMv(); renderDv(); renderGv(); renderDash(); uyariKontrol(); anaYenile(); setTimeout(()=>{ document.querySelectorAll('.panel').forEach(p=>{ if(!p.querySelector('.ln-footer')){ const d=document.createElement('div'); d.className='ln-footer'; d.innerHTML='<strong style="color:#53627A">Dosya360</strong> — Bir <a href="https://otukenmedya.com" target="_blank" style="color:#1B4FA8;text-decoration:none;font-weight:500">Ötüken Medya</a> yazılımıdır'; d.style.cssText='text-align:center;padding:24px 0 4px;font-size:12px;color:#67717F;border-top:0.5px solid #E3E9F2;margin-top:28px'; p.appendChild(d) } }) },200)
 }
 
 // ── UYARI SİSTEMİ ─────────────────────────────────────────────
@@ -6617,7 +6617,7 @@ function uyariKontrol(){
       <div style="flex:1"><strong style="color:${renk}">${d.dosyaNo} — ${d.muvekkil}</strong> · ${d.mahkeme||'Mahkeme belirtilmemiş'}</div>
       <div style="font-size:12px;color:${renk};font-weight:600">${kalan===0?'BUGÜN':kalan===1?'YARIN':kalan+' gün kaldı'}</div>
       <div style="font-size:12px;color:#374151">${t.toLocaleDateString('tr-TR')}${d.durusmaSaati?' '+d.durusmaSaati:''}</div>
-      ${d.muvekkılTel ? `<button onclick="waBildir('${d.muvekkılTel}','${d.muvekkil}','${t.toLocaleDateString('tr-TR')}','${d.durusmaSaati||''}','${d.mahkeme||''}')" title="WhatsApp hatırlatma gönder" style="background:#25D366;border:none;border-radius:11px;padding:5px 10px;color:#fff;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:4px"><i class="ti ti-brand-whatsapp"></i> Hatırlat</button>` : ''}
+      ${d.muvekkılTel ? `<button onclick="waBildir('${d.muvekkılTel}','${d.muvekkil}','${t.toLocaleDateString('tr-TR')}','${d.durusmaSaati||''}','${d.mahkeme||''}')" title="WhatsApp hatırlatma gönder" style="background:#157E3C;border:none;border-radius:11px;padding:5px 10px;color:#fff;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:4px"><i class="ti ti-brand-whatsapp"></i> Hatırlat</button>` : ''}
     </div>`
   }).join('')
 
@@ -6921,21 +6921,21 @@ sb.auth.getSession().then(async ({ data: { session } }) => {
 #ka-kutu{max-width:560px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;
          box-shadow:0 24px 60px rgba(10,18,32,.3);border:1px solid rgba(10,18,32,.08)}
 #ka-ust{display:flex;align-items:center;gap:11px;padding:15px 18px;border-bottom:1px solid #EBEEF2}
-#ka-ust i{font-size:19px;color:#98A2B3}
+#ka-ust i{font-size:19px;color:#6B7280}
 #ka-gir{flex:1;border:none;outline:none;font-size:15.5px;font-family:inherit;color:#0C111D;background:none}
-#ka-gir::placeholder{color:#98A2B3}
-#ka-esc{font-size:10.5px;color:#98A2B3;border:1px solid #E4E7EC;border-radius:5px;padding:2px 6px}
+#ka-gir::placeholder{color:#6B7280}
+#ka-esc{font-size:10.5px;color:#6B7280;border:1px solid #E4E7EC;border-radius:5px;padding:2px 6px}
 #ka-liste{max-height:380px;overflow-y:auto;padding:7px}
-.ka-bas{font-size:10px;font-weight:600;color:#98A2B3;letter-spacing:.07em;padding:10px 11px 5px}
+.ka-bas{font-size:10px;font-weight:600;color:#6B7280;letter-spacing:.07em;padding:10px 11px 5px}
 .ka-sat{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:9px;cursor:pointer}
 .ka-sat i{font-size:17px;color:#667085;width:17px;text-align:center;flex-shrink:0}
 .ka-ad{font-size:13.5px;color:#1D2939;font-weight:500}
-.ka-alt{font-size:11.5px;color:#98A2B3;margin-left:auto;white-space:nowrap}
+.ka-alt{font-size:11.5px;color:#6B7280;margin-left:auto;white-space:nowrap}
 .ka-sat.sec{background:rgba(201,168,76,.13)}
 .ka-sat.sec i,.ka-sat.sec .ka-ad{color:#0C111D}
-.ka-yok{padding:26px 14px;text-align:center;color:#98A2B3;font-size:13px}
+.ka-yok{padding:26px 14px;text-align:center;color:#6B7280;font-size:13px}
 #ka-dip{display:flex;gap:14px;padding:9px 16px;border-top:1px solid #EBEEF2;
-        font-size:11px;color:#98A2B3;background:#FBFCFD}
+        font-size:11px;color:#6B7280;background:#FBFCFD}
 #ka-ac{display:flex;align-items:center;gap:7px;width:100%;margin:0 0 4px;padding:8px 11px;
        background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:9px;
        color:rgba(255,255,255,.5);font-size:12.5px;font-family:inherit;cursor:pointer;
@@ -8440,11 +8440,41 @@ textarea:focus-visible,[tabindex]:focus-visible{
     document.querySelectorAll('.field').forEach(function(alan){
       var etiket = alan.querySelector(':scope > label')
       if(!etiket || etiket.htmlFor) return
-      var girdi = alan.querySelector(':scope > input, :scope > select, :scope > textarea')
+      // Kontrol doğrudan altta olmayabilir, alanın tamamında ara
+      var girdi = alan.querySelector('input:not([type="hidden"]), select, textarea')
       if(!girdi) return
       if(!girdi.id) girdi.id = 'er-alan-' + (++sayac)
       etiket.htmlFor = girdi.id
       if(/\*/.test(etiket.textContent)) girdi.setAttribute('aria-required','true')
+    })
+
+    /* Etiketi olmayan kontroller: arama kutuları, filtreler, açılır
+       listeler. Ekran okuyucuda yalnızca "metin kutusu" diye
+       okunuyorlardı. */
+    var EL_ADI = {
+      'dv-f-tur':'Dava türüne göre filtrele',
+      'dv-f-mv':'Müvekkile göre filtrele',
+      'dv-f-durusma':'Duruşma durumuna göre filtrele',
+      'tkv-adres':'Takvim abonelik adresi',
+      'dl-dava':'Dilekçe için dava seçin',
+      'dl-muvekkil':'Dilekçe için müvekkil seçin',
+      'dl-cikti':'Oluşturulan dilekçe taslağı',
+      'sifre-yeni':'Yeni şifre',
+      'sifre-yeni2':'Yeni şifre tekrar',
+      'set-wa':'WhatsApp numarası',
+      'tp-url':'Görüşme bağlantısı',
+      'sohbet-girdi':'Mesajınız',
+      'ai-inp':'Asistana sorunuz',
+      'ka-gir':'Hızlı arama'
+    }
+    document.querySelectorAll('input:not([type="hidden"]), select, textarea').forEach(function(g){
+      if(g.getAttribute('aria-label') || g.getAttribute('aria-labelledby')) return
+      if(g.id && document.querySelector('label[for="' + g.id + '"]')) return
+      if(g.closest('label')) return
+      var ad = EL_ADI[g.id]
+        || (g.getAttribute('title') || '').trim()
+        || (g.placeholder || '').replace(/\.\.\.$/, '').trim()
+      if(ad) g.setAttribute('aria-label', ad.charAt(0).toUpperCase() + ad.slice(1))
     })
 
     /* ── 4. Sadece ikon içeren butonlara isim ────────────────────
@@ -8467,10 +8497,71 @@ textarea:focus-visible,[tabindex]:focus-visible{
       if(!ikon) return
       var ad = null
       ikon.classList.forEach(function(sinif){ if(IKON_AD[sinif]) ad = IKON_AD[sinif] })
-      if(ad) dugme.setAttribute('aria-label', ad)
+      if(!ad) return
+      // Tablo satırındaysa hangi kayıt olduğunu da söyle:
+      // "Sil" değil, "2026/157 — Ahmet Yılmaz kaydını sil"
+      var satir = dugme.closest('tr')
+      if(satir){
+        var ilk = satir.querySelector('td')
+        var kimlik = ilk ? ilk.textContent.trim().replace(/\s+/g,' ').slice(0,48) : ''
+        if(kimlik) ad = kimlik + ' kaydını ' + ad.toLowerCase()
+      }
+      dugme.setAttribute('aria-label', ad)
     }
     function tumButonlar(){ document.querySelectorAll('button, a[role="button"]').forEach(adlandir) }
     tumButonlar()
+
+    /* ── 4b. Tıklanabilir ama klavyeyle ulaşılamayan öğeler ──────
+       Menü bağlantıları href taşımıyor, kart bağlantıları ve filtre
+       düğmeleri div. Fareyle çalışıyor, klavyeyle hiç ulaşılamıyordu. */
+    function klavyeyeAc(el){
+      if(!el || el.dataset.erKlavye) return
+      var t = el.tagName
+      if(t === 'BUTTON' || t === 'INPUT' || t === 'SELECT' || t === 'TEXTAREA') return
+      if(t === 'A' && el.hasAttribute('href')) return
+      el.dataset.erKlavye = '1'
+      if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','0')
+      if(!el.getAttribute('role'))
+        el.setAttribute('role', el.classList.contains('navitem') ? 'link' : 'button')
+      el.addEventListener('keydown', function(o){
+        if(o.key === 'Enter' || o.key === ' ' || o.key === 'Spacebar'){
+          o.preventDefault()
+          el.click()
+        }
+      })
+    }
+    function tumTiklanabilir(){ document.querySelectorAll('[onclick]').forEach(klavyeyeAc) }
+    tumTiklanabilir()
+
+    /* Açık olan menü öğesini ekran okuyucuya bildir ve rozet
+       rakamının isme yapışmasını önle: "Süre Takibi0" yerine
+       "Süre Takibi, 3 bekleyen" diye okunsun. */
+    function menuImleci(){
+      document.querySelectorAll('.navitem').forEach(function(a){
+        if(a.classList.contains('active')) a.setAttribute('aria-current','page')
+        else a.removeAttribute('aria-current')
+
+        var etiket = a.querySelector('.nav-label')
+        if(!etiket) return
+        var ad = etiket.textContent.trim()
+        var rozet = a.querySelector('.nbadge')
+        var sayi = 0
+        if(rozet){
+          rozet.setAttribute('aria-hidden','true')
+          if(rozet.style.display !== 'none') sayi = parseInt(rozet.textContent, 10) || 0
+        }
+        a.setAttribute('aria-label', sayi > 0 ? ad + ', ' + sayi + ' bekleyen' : ad)
+      })
+    }
+    menuImleci()
+
+    // Rozet rakamı sonradan değişiyor; menü etiketini güncel tut
+    try{
+      var yan0 = document.getElementById('sidebar')
+      if(yan0) new MutationObserver(function(){ menuImleci() })
+        .observe(yan0, { subtree:true, childList:true, characterData:true,
+                         attributes:true, attributeFilter:['style','class'] })
+    }catch(e){}
 
     // Listeler sonradan çiziliyor; yeni gelen butonları da adlandır
     try{
@@ -8481,7 +8572,13 @@ textarea:focus-visible,[tabindex]:focus-visible{
             var d = eklenen[e]
             if(d.nodeType !== 1) continue
             if(d.tagName === 'BUTTON') adlandir(d)
-            if(d.querySelectorAll) d.querySelectorAll('button').forEach(adlandir)
+            if(d.hasAttribute && d.hasAttribute('onclick')) klavyeyeAc(d)
+            if(d.tagName === 'TABLE') tabloDuzelt(d)
+            if(d.querySelectorAll){
+              d.querySelectorAll('button').forEach(adlandir)
+              d.querySelectorAll('[onclick]').forEach(klavyeyeAc)
+              d.querySelectorAll('table').forEach(tabloDuzelt)
+            }
           }
         }
       }).observe(document.body, { childList:true, subtree:true })
@@ -8560,7 +8657,10 @@ textarea:focus-visible,[tabindex]:focus-visible{
       window.sp = function(id, el){
         var sonuc = spEski.apply(this, arguments)
         var bas = document.getElementById('page-title')
-        setTimeout(function(){ duyur((bas && bas.textContent ? bas.textContent : id) + ' sayfası açıldı.') }, 120)
+        setTimeout(function(){
+          menuImleci()
+          duyur((bas && bas.textContent ? bas.textContent : id) + ' sayfası açıldı.')
+        }, 120)
         return sonuc
       }
     }
@@ -8586,6 +8686,115 @@ textarea:focus-visible,[tabindex]:focus-visible{
       if(!oge) return
       oge.setAttribute('role','status')
       oge.setAttribute('aria-live','polite')
+    })
+
+    /* ── 8b. Tablolar ────────────────────────────────────────────
+       Ekran okuyucu "sütun başlığı hangisi" bilgisini scope ile alır.
+       Olmadan uzun listelerde hangi hücrenin ne olduğu kaybolur. */
+    function tabloDuzelt(t){
+      if(!t || t.dataset.erTablo) return
+      t.dataset.erTablo = '1'
+      t.querySelectorAll('thead th').forEach(function(h){
+        if(!h.getAttribute('scope')) h.setAttribute('scope','col')
+      })
+      t.querySelectorAll('tbody th').forEach(function(h){
+        if(!h.getAttribute('scope')) h.setAttribute('scope','row')
+      })
+      // Tablonun ne listelediğini söyle
+      if(!t.querySelector('caption') && !t.getAttribute('aria-label')){
+        var p = t.closest('.panel')
+        var ad = p ? (TITLES[p.id.replace('panel-','')] || '') : ''
+        if(ad) t.setAttribute('aria-label', ad + ' listesi')
+      }
+    }
+    function tumTablolar(){ document.querySelectorAll('table').forEach(tabloDuzelt) }
+    tumTablolar()
+
+    /* ── 8c. Klavye kısayolları ──────────────────────────────────
+       Yalnızca ekran okuyucu kullananlar için değil; fareye uzanmadan
+       çalışmak herkesi hızlandırıyor. ? tuşu listeyi gösterir. */
+    var KISAYOL = {
+      a:['anasayfa','Anasayfa'],   m:['muvekkiller','Müvekkiller'],
+      d:['davalar','Davalar'],     t:['takvim','Takvim'],
+      g:['gorevler','Görevler'],   b:['belgeler','Belgeler'],
+      f:['finans','Finans'],       s:['sure','Süre Takibi'],
+      l:['dilekce','Dilekçe360'],  i:['iletisim','İletişim'],
+      k:['loglar','İşlem Kayıtları'], e:['sohbet','Ekip Sohbeti'],
+      o:['toplanti','Toplantılar'], y:['ayarlar','Ayarlar']
+    }
+    var gBekliyor = false, gZaman = 0
+
+    function yazmaAlani(h){
+      if(!h) return false
+      var t = h.tagName
+      return t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT' || h.isContentEditable
+    }
+
+    function kisayolYardim(){
+      var v = document.getElementById('er-kisayol')
+      if(v){ v.remove(); return }
+      var satir = Object.keys(KISAYOL).map(function(h){
+        return '<tr><td style="padding:3px 14px 3px 0"><kbd style="background:#EFF3F8;'
+          + 'border:1px solid #D8DFEA;border-radius:4px;padding:1px 7px;font-size:12px">g'
+          + '</kbd> <kbd style="background:#EFF3F8;border:1px solid #D8DFEA;border-radius:4px;'
+          + 'padding:1px 7px;font-size:12px">' + h + '</kbd></td><td>' + KISAYOL[h][1] + '</td></tr>'
+      }).join('')
+      var d = document.createElement('div')
+      d.id = 'er-kisayol'
+      d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true')
+      d.setAttribute('aria-label','Klavye kısayolları')
+      d.tabIndex = -1
+      d.style.cssText = 'position:fixed;inset:0;background:rgba(12,27,51,.55);z-index:99998;'
+        + 'display:flex;align-items:center;justify-content:center;padding:20px'
+      d.innerHTML = '<div style="background:#fff;border-radius:14px;padding:26px 30px;max-width:460px;'
+        + 'width:100%;box-shadow:0 20px 60px -20px rgba(15,27,46,.4)">'
+        + '<h2 style="font-size:17px;font-weight:700;margin-bottom:4px">Klavye kısayolları</h2>'
+        + '<p style="font-size:12.5px;color:#67717F;margin-bottom:16px">Kapatmak için Escape.</p>'
+        + '<table style="font-size:13.5px;border-collapse:collapse"><tbody>' + satir
+        + '<tr><td style="padding:3px 14px 3px 0"><kbd style="background:#EFF3F8;border:1px solid #D8DFEA;'
+        + 'border-radius:4px;padding:1px 7px;font-size:12px">/</kbd></td><td>Aramaya git</td></tr>'
+        + '<tr><td style="padding:3px 14px 3px 0"><kbd style="background:#EFF3F8;border:1px solid #D8DFEA;'
+        + 'border-radius:4px;padding:1px 7px;font-size:12px">Esc</kbd></td><td>Pencereyi kapat</td></tr>'
+        + '<tr><td style="padding:3px 14px 3px 0"><kbd style="background:#EFF3F8;border:1px solid #D8DFEA;'
+        + 'border-radius:4px;padding:1px 7px;font-size:12px">?</kbd></td><td>Bu listeyi aç ve kapat</td></tr>'
+        + '</tbody></table></div>'
+      d.addEventListener('click', function(o){ if(o.target === d) d.remove() })
+      document.body.appendChild(d)
+      d.focus()
+      duyur('Klavye kısayolları açıldı. Kapatmak için Escape.')
+    }
+
+    document.addEventListener('keydown', function(o){
+      if(o.ctrlKey || o.metaKey || o.altKey) return
+      var yardim = document.getElementById('er-kisayol')
+      if(o.key === 'Escape' && yardim){ o.preventDefault(); yardim.remove(); return }
+      if(document.querySelector('.overlay.open')) return     // pencere açıkken karışmasın
+      if(yazmaAlani(document.activeElement)) return
+
+      if(o.key === '?'){ o.preventDefault(); kisayolYardim(); return }
+
+      if(o.key === '/'){
+        var p = document.querySelector('.panel.active')
+        var ara = p && p.querySelector('input[type="text"], input[type="search"], input:not([type])')
+        if(ara){ o.preventDefault(); ara.focus(); ara.select && ara.select()
+                 duyur('Arama alanına geçildi.') }
+        return
+      }
+
+      // Önce bekleyen g çözülsün, yoksa g+g (Görevler) çalışmaz
+      if(!gBekliyor && o.key === 'g'){ gBekliyor = true; gZaman = Date.now(); return }
+
+      if(gBekliyor){
+        gBekliyor = false
+        if(Date.now() - gZaman > 1500) return
+        var k = KISAYOL[o.key.toLowerCase()]
+        if(k && typeof sp === 'function'){
+          o.preventDefault()
+          var bag = [].slice.call(document.querySelectorAll('.navitem')).filter(function(a){
+            return (a.getAttribute('onclick') || '').indexOf("'" + k[0] + "'") > -1 })[0]
+          sp(k[0], bag || null)
+        }
+      }
     })
 
     /* ── 9. Ana bölge işaretlemesi ───────────────────────────── */
