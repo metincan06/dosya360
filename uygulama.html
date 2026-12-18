@@ -458,6 +458,93 @@ input,select,textarea,button{font-family:inherit;font-size:inherit;color:inherit
 .auth-switch span,.auth-switch a{color:#1B4FA8;font-weight:600;cursor:pointer}
 .auth-switch span:hover,.auth-switch a:hover{text-decoration:underline}
 
+
+/* ── KURGUSAL DURUŞMA ────────────────────────────────────────────── */
+#panel-prova .pv-uyari{background:#FFF8E8;border:1px solid #F0DFB4;border-radius:10px;
+  padding:10px 13px;font-size:12.5px;color:var(--amber);line-height:1.6;
+  display:flex;gap:9px;align-items:flex-start;margin-bottom:16px}
+#panel-prova .pv-uyari i{font-size:15px;flex-shrink:0;margin-top:1px}
+
+.pv-grup{margin-bottom:18px}
+.pv-bas{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--mavi);
+  font-weight:700;margin-bottom:9px}
+.pv-kutular{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:9px}
+.pv-kut{text-align:left;background:#fff;border:1px solid var(--border);border-radius:11px;
+  padding:12px 14px;cursor:pointer;font-family:inherit;transition:border-color .14s,background .14s}
+.pv-kut:hover:not(:disabled){border-color:var(--mavi-ac);background:var(--mavi-zem)}
+.pv-kut.sec{border-color:var(--mavi);background:var(--mavi-zem);box-shadow:inset 0 0 0 1px var(--mavi)}
+.pv-kut:disabled{opacity:.5;cursor:not-allowed;background:var(--bg)}
+.pv-kut b{display:block;font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
+.pv-kut span{font-size:12px;color:var(--muted)}
+
+.pv-tutanak{max-height:min(58vh,560px);overflow-y:auto;padding:4px 2px 2px;
+  display:flex;flex-direction:column;gap:13px}
+.pv-satir{display:flex;gap:11px;max-width:100%}
+.pv-ava{width:33px;height:33px;border-radius:9px;flex-shrink:0;display:flex;align-items:center;
+  justify-content:center;font-size:11px;font-weight:700;color:#fff}
+.pv-ava.hakim{background:var(--derin)}
+.pv-ava.karsi{background:var(--red)}
+.pv-ava.siz{background:var(--mavi)}
+.pv-govde{min-width:0;flex:1}
+.pv-ad{font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.pv-balon{padding:11px 14px;border-radius:12px;font-size:14px;line-height:1.65;
+  border:1px solid var(--border);background:var(--bg);color:var(--text)}
+.pv-satir.hakim .pv-balon{background:#F4F7FC;border-color:#DFE7F2}
+.pv-satir.karsi .pv-balon{background:#FDF4F4;border-color:#F3DADA}
+.pv-satir.siz{flex-direction:row-reverse}
+.pv-satir.siz .pv-govde{display:flex;flex-direction:column;align-items:flex-end}
+.pv-satir.siz .pv-balon{background:var(--mavi);border-color:var(--mavi);color:#fff;max-width:78%}
+.pv-satir.siz .pv-ad{text-align:right}
+.pv-sistem{align-self:center;font-size:11.5px;color:var(--hint);background:var(--hairline);
+  border-radius:20px;padding:5px 14px;text-align:center}
+.pv-israr{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;
+  color:var(--amber);background:#FFF6E3;border:1px solid #F0DFB4;border-radius:20px;
+  padding:2px 9px;margin-left:8px}
+
+.pv-bekleyen{background:var(--mavi-zem);border:1px solid var(--mavi-ince);border-radius:10px;
+  padding:10px 13px;font-size:12.5px;color:var(--mavi);margin-top:14px}
+.pv-ipucu{background:#FFFBF0;border:1px dashed #E8D8A8;border-radius:10px;padding:10px 13px;
+  font-size:12.5px;color:var(--amber);line-height:1.6;margin-top:8px;display:none}
+.pv-ipucu.acik{display:block}
+
+.pv-sec{width:100%;text-align:left;display:flex;gap:10px;align-items:flex-start;background:#fff;
+  border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-bottom:7px;
+  cursor:pointer;font-family:inherit;font-size:13px;line-height:1.6;color:var(--muted);
+  transition:border-color .14s,background .14s}
+.pv-sec:hover{border-color:var(--mavi-ac);background:var(--mavi-zem)}
+.pv-sec.sec{border-color:var(--mavi);background:var(--mavi-zem);color:var(--text)}
+.pv-sec .h{width:21px;height:21px;border-radius:6px;background:var(--mavi-zem);
+  border:1px solid var(--mavi-ince);color:var(--mavi);font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.pv-sec.sec .h{background:var(--mavi);border-color:var(--mavi);color:#fff}
+.pv-ayirac{display:flex;align-items:center;gap:10px;margin:13px 0 7px;color:var(--hint);font-size:11px}
+.pv-ayirac:before,.pv-ayirac:after{content:'';flex:1;height:1px;background:var(--hairline)}
+
+.pv-skor{background:var(--derin);border-radius:13px;padding:20px;color:#fff;margin-bottom:16px}
+.pv-skor .b{font-size:42px;font-weight:800;line-height:1}
+.pv-skor .b span{font-size:19px;color:rgba(255,255,255,.5);font-weight:600}
+.pv-skor .a{font-size:13px;color:rgba(255,255,255,.72);margin-top:7px;line-height:1.6}
+.pv-nokta{display:flex;gap:11px;padding:13px 0;border-bottom:0.5px solid var(--hairline)}
+.pv-nokta:last-child{border-bottom:none}
+.pv-isaret{width:21px;height:21px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;
+  justify-content:center;margin-top:1px;font-size:12px;font-weight:700}
+.pv-isaret.v{background:#E3F4EC;color:var(--green)}
+.pv-isaret.x{background:#FBE9E9;color:var(--red)}
+.pv-nokta .n{font-size:13.5px;font-weight:600;color:var(--text);margin-bottom:3px}
+.pv-nokta .k{font-size:12.5px;color:var(--muted);line-height:1.65}
+
+.pv-onizleme{background:var(--bg);border:1px solid var(--border);border-radius:10px;
+  padding:11px 13px;font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:10px}
+.pv-onizleme b{color:var(--text)}
+.pv-ilerleme{display:flex;align-items:center;gap:9px}
+.pv-cubuk{width:92px;height:5px;border-radius:3px;background:var(--mavi-ince);overflow:hidden}
+.pv-cubuk i{display:block;height:100%;background:var(--mavi-ac);width:0;transition:width .35s ease}
+.pv-alan.eksik input,.pv-alan.eksik textarea{border-color:var(--red)!important;background:#FDF4F4}
+@media(max-width:640px){
+  .pv-satir.siz .pv-balon{max-width:90%}
+  .pv-tutanak{max-height:52vh}
+}
+
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -632,6 +719,7 @@ var sb = window.sb
     <div class="navsec">HUKUKİ ARAÇLAR</div>
     <a class="navitem" onclick="sp('dilekce',this)" data-modul="dilekce"><i class="ti ti-file-text"></i><span class="nav-label">Dilekçe360</span></a>
     <a class="navitem" onclick="sp('sure',this)" data-modul="sure"><i class="ti ti-hourglass"></i><span class="nav-label">Süre Takibi</span><span class="nbadge" id="sure-rozet" style="display:none">0</span></a>
+    <a class="navitem" onclick="sp('prova',this)" data-modul="core"><i class="ti ti-gavel"></i><span class="nav-label">Kurgusal Duruşma</span></a>
     <div class="navsec" id="ns5">UYAP</div>
     <a class="navitem" href="https://avukat.uyap.gov.tr" target="_blank"><i class="ti ti-scale"></i><span class="nav-label">Avukat UYAP</span></a>
     <a class="navitem" href="https://vatandas.uyap.gov.tr" target="_blank"><i class="ti ti-user-check"></i><span class="nav-label">Vatandaş UYAP</span></a>
@@ -1581,6 +1669,123 @@ var sb = window.sb
 
     <!-- DESTEK -->
     <!-- ══ İŞLEM KAYITLARI ══════════════════════════════════════ -->
+    <!-- ══ KURGUSAL DURUŞMA ══════════════════════════════════════ -->
+    <div class="panel" id="panel-prova">
+
+      <div class="pv-uyari">
+        <i class="ti ti-info-circle"></i>
+        <span><strong>Bu bir prova aracıdır.</strong> Hukuki görüş veya tavsiye niteliği taşımaz,
+        dosyanıza ilişkin bir değerlendirme yerine geçmez. Kararların sorumluluğu size aittir.
+        Prova tamamen bu cihazda çalışır; girdiğiniz hiçbir metin dışarı gönderilmez,
+        yalnızca sonuç puanı kaydedilir.</span>
+      </div>
+
+      <!-- ── KURULUM ── -->
+      <div id="pv-kurulum">
+        <div class="card" style="padding:20px 22px">
+          <h3 style="margin:0 0 4px;font-size:17px">Provayı kurun</h3>
+          <p style="margin:0 0 18px;font-size:13px;color:var(--muted);line-height:1.7">
+            Hazır senaryolardan biriyle çalışabilir, sistemdeki bir dosyanızdan prova kurabilir
+            veya dosya bilgilerini elle girebilirsiniz.</p>
+
+          <div class="pv-grup">
+            <div class="pv-bas">Prova kaynağı</div>
+            <div class="pv-kutular" id="pv-kaynaklar"></div>
+          </div>
+
+          <!-- hazır senaryo -->
+          <div id="pv-hazir">
+            <div class="pv-grup"><div class="pv-bas">Mahkeme</div>
+              <div class="pv-kutular" id="pv-mahkemeler"></div></div>
+            <div class="pv-grup"><div class="pv-bas">Sıfatınız</div>
+              <div class="pv-kutular" id="pv-taraflar"></div></div>
+            <div class="pv-grup"><div class="pv-bas">Duruşma</div>
+              <div class="pv-kutular" id="pv-durusmalar"></div></div>
+          </div>
+
+          <!-- sistemdeki dosya -->
+          <div id="pv-dosya" style="display:none">
+            <div class="pv-grup">
+              <div class="pv-bas">Dosya seçin</div>
+              <div class="field" style="margin:0">
+                <label for="pv-dv">Davalarınız</label>
+                <select id="pv-dv" onchange="pvDosyaSecildi()"></select>
+              </div>
+              <div class="pv-onizleme" id="pv-dv-onizleme">Bir dosya seçin.</div>
+            </div>
+          </div>
+
+          <!-- form alanları (ozel + dosya ortak) -->
+          <div id="pv-form" style="display:none">
+            <div class="pv-grup">
+              <div class="pv-bas">Dosya bilgileri</div>
+              <div id="pv-alanlar"></div>
+            </div>
+          </div>
+
+          <div id="pv-limit" style="font-size:12px;color:var(--hint);margin:4px 0 14px"></div>
+          <button class="btn" id="pv-baslat" onclick="pvBaslat()" style="width:100%">
+            Duruşmayı başlat</button>
+        </div>
+
+        <div class="card" style="padding:18px 20px;margin-top:16px" id="pv-gecmis-kart">
+          <h3 style="margin:0 0 12px;font-size:15px">Son provalar</h3>
+          <div id="pv-gecmis" style="font-size:13px;color:var(--muted)">Yükleniyor…</div>
+        </div>
+      </div>
+
+      <!-- ── DURUŞMA ── -->
+      <div id="pv-durusma" style="display:none">
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="padding:14px 18px;border-bottom:0.5px solid var(--hairline);
+                      display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+            <div style="flex:1;min-width:160px">
+              <div style="font-size:15px;font-weight:700" id="pv-baslik">—</div>
+              <div style="font-size:12px;color:var(--muted)" id="pv-altbaslik">—</div>
+            </div>
+            <div class="pv-ilerleme">
+              <div class="pv-cubuk"><i id="pv-cubuk"></i></div>
+              <span style="font-size:11.5px;color:var(--muted)" id="pv-asama">—</span>
+            </div>
+            <button class="tbtn" onclick="pvVazgec()" style="height:32px">Çık</button>
+          </div>
+
+          <div style="padding:16px 18px">
+            <div class="pv-tutanak" id="pv-tutanak" role="log" aria-live="polite"
+                 aria-label="Duruşma tutanağı"></div>
+
+            <div class="pv-bekleyen" id="pv-bekleyen"><span id="pv-bekleyen-y">—</span></div>
+            <div class="pv-ipucu" id="pv-ipucu"></div>
+
+            <div id="pv-secenekler" style="margin-top:14px">
+              <div class="pv-bas">Hazır beyanlardan seçin</div>
+              <div id="pv-sikler"></div>
+              <div class="pv-ayirac">ya da kendiniz yazın</div>
+            </div>
+
+            <div class="field" style="margin:0">
+              <label for="pv-giris" class="sr-only">Beyanınız</label>
+              <textarea id="pv-giris" rows="3"
+                placeholder="Beyanınızı yazın ya da yukarıdan bir şık seçip üzerinde değişiklik yapın…"
+                oninput="pvSayac()"></textarea>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap">
+              <button class="tbtn" onclick="pvIpucu()" id="pv-ipucu-btn" style="height:34px">
+                İpucu göster</button>
+              <span style="font-size:11.5px;color:var(--hint)" id="pv-sayac">0 kelime</span>
+              <button class="btn" onclick="pvGonder()" id="pv-gonder"
+                      style="margin-left:auto;height:38px">Beyanda bulun</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── RAPOR ── -->
+      <div id="pv-rapor" style="display:none"></div>
+
+    </div>
+
+
     <div class="panel" id="panel-loglar">
       <div class="card" style="padding:18px 20px;margin-bottom:16px">
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
@@ -2100,7 +2305,7 @@ let gvFiltre = 'hepsi'
 let calDate = new Date(); let calSel = new Date()
 
 // ── PANEL GEÇİŞ ──────────────────────────────────────────────
-const TITLES = { anasayfa:'Anasayfa', muvekkiller:'Müvekkiller', davalar:'Davalar', takvim:'Takvim', gorevler:'Görevler', belgeler:'Belgeler', finans:'Finans', iletisim:'İletişim', 'yapay-zeka':'360 Asistan', ayarlar:'Ayarlar', abonelik:'Abonelik', 'kullanici-yonetimi':'Kullanıcı Yönetimi', 'ai-asistan':'Web Asistanı', 'ai-basvuru':'Başvurular', destek:'Destek', dilekce:'Dilekçe360', sure:'Süre Takibi', sohbet:'Ekip Sohbeti', toplanti:'Toplantılar', loglar:'İşlem Kayıtları' }
+const TITLES = { anasayfa:'Anasayfa', muvekkiller:'Müvekkiller', davalar:'Davalar', takvim:'Takvim', gorevler:'Görevler', belgeler:'Belgeler', finans:'Finans', iletisim:'İletişim', 'yapay-zeka':'360 Asistan', ayarlar:'Ayarlar', abonelik:'Abonelik', 'kullanici-yonetimi':'Kullanıcı Yönetimi', 'ai-asistan':'Web Asistanı', 'ai-basvuru':'Başvurular', destek:'Destek', dilekce:'Dilekçe360', sure:'Süre Takibi', sohbet:'Ekip Sohbeti', toplanti:'Toplantılar', loglar:'İşlem Kayıtları', prova:'Kurgusal Duruşma' }
 const FOOTER_HTML = '<div style="text-align:center;padding:24px 0 4px;font-size:12px;color:#67717F;border-top:0.5px solid #E3E9F2;margin-top:28px"><strong style=\"color:#53627A\">Dosya360</strong> — Bir <a href=\"https://otukenmedya.com\" target=\"_blank\" style=\"color:#1B4FA8;text-decoration:none;font-weight:500\">Ötüken Medya</a> yazılımıdır</div>';
 
 function addFooter(panelId){
@@ -2149,6 +2354,7 @@ function sp(id, el) {
   if(id==='yapay-zeka') renderAI()
   if(id==='ayarlar') loadSettings()
   if(id==='loglar') logYukle()
+  if(id==='prova') provaAc()
 }
 
 // ── SOHBETİ TEMİZLE ───────────────────────────────────────────
@@ -8720,7 +8926,8 @@ textarea:focus-visible,[tabindex]:focus-visible{
       f:['finans','Finans'],       s:['sure','Süre Takibi'],
       l:['dilekce','Dilekçe360'],  i:['iletisim','İletişim'],
       k:['loglar','İşlem Kayıtları'], e:['sohbet','Ekip Sohbeti'],
-      o:['toplanti','Toplantılar'], y:['ayarlar','Ayarlar']
+      o:['toplanti','Toplantılar'], y:['ayarlar','Ayarlar'],
+      p:['prova','Kurgusal Duruşma']
     }
     var gBekliyor = false, gZaman = 0
 
@@ -8805,5 +9012,1223 @@ textarea:focus-visible,[tabindex]:focus-visible{
 })()
 </script>
 
+
+<script>
+/* ══════════════════════════════════════════════════════════
+   KURGUSAL DURUŞMA — senaryo verisi ve motor
+   ══════════════════════════════════════════════════════════ */
+/* Dosya360 — Kurgusal Duruşma, Faz 1
+   Dört yargı kolu + kendi dosyanızdan prova.
+
+   MOTOR NOTU
+   Hazır senaryolardaki cevaplar önceden yazılmıştır; demo canlı bir dil
+   modeline bağlı değildir. Faz 2'de yalnızca degerlendir() gerçek uç
+   noktaya bağlanacak, akışın geri kalanı aynı kalacaktır.
+*/
+
+var PV_SEN = {
+
+  mahkemeler: [
+    { id: 'is',    ad: 'İş Mahkemesi',    alt: 'İşe iade davası' },
+    { id: 'sulh',  ad: 'Sulh Hukuk',      alt: 'Kira bedelinin tespiti' },
+    { id: 'ceza',  ad: 'Asliye Ceza',     alt: 'Kasten yaralama, müdafilik' },
+    { id: 'idare', ad: 'İdare Mahkemesi', alt: 'Disiplin cezasının iptali' },
+  ],
+
+  taraflar: [
+    { id: 'davaci', ad: 'Davacı tarafı' },
+    { id: 'davali', ad: 'Davalı tarafı' },
+  ],
+
+  /* Zayıf cevapta hâkimin ısrar ettiği cümleler — puan kimliğine göre */
+  baski: {
+    /* iş — davacı */
+    arabulucu: 'Davacı vekili, işe iade talebinde arabuluculuk dava şartıdır. Bu şartın yerine getirildiğini dosyadaki hangi belgeye dayanarak söylüyorsunuz?',
+    sure: 'Vekil, tarih vermediniz. Hangi tarihten itibaren hangi süre işlemiştir, somut olarak söyleyin.',
+    kapsam: 'Davacı vekili, müvekkilinizin iş güvencesi hükümlerinden yararlandığını somut olarak ortaya koymadınız. İşyerinde kaç işçi çalışıyor, kıdemi nedir?',
+    ispat: 'Vekil, karşı taraf belge sundu. Bu belgelerin ispat gücünü ve ispat yükünün kimde olduğunu tartışmadınız.',
+    savunma: 'Davacı vekili, az önce yönelttiğim soruyu değerlendirmediniz. Fesih öncesi savunma alınıp alınmaması bu dosyada ne ifade ediyor?',
+    somut: 'Vekil, fesih bildiriminin içeriğine dair somut bir itirazınız var mı? Sebebin nasıl belirtildiğini tartışmadınız.',
+    sendika: 'Davacı vekili, dosyaya girmiş bir vakıa var ve siz bunu değerlendirmediniz. Sendika üyeliği konusundaki beyanınız nedir?',
+    zaman: 'Vekil, gelen cevabi yazıdaki tarihler önünüzde duruyor. Bu tarihlerden ne sonuç çıkarıyorsunuz?',
+    belge: 'Davacı vekili, davalıdan istenen belge dosyaya sunulmadı. Bunun bu dosya bakımından sonucu nedir?',
+    tanik: 'Vekil, tanığın sıfatı konusunda bir beyanda bulunacak mısınız?',
+    irade: 'Vekil, sulh teklifi karşısındaki tutumunuzu müvekkilinizin iradesine dayandırmanız gerekir. Bu konuda ne diyorsunuz?',
+    tazminat: 'Davacı vekili, talebinizi netleştirmediniz. Sendikal nedene bağlı bir tazminat talebiniz var mı?',
+    esas: 'Vekil, esas hakkındaki beyan dosyanın özetidir. Talebinizi ve dayanaklarınızı toparlayın.',
+    /* iş — davalı */
+    itiraz: 'Davalı vekili, usule ilişkin bir itirazınız varsa bu aşamada ileri sürmeniz gerekir. Beyanınız nedir?',
+    sart: 'Davalı vekili, dava şartları bakımından incelenmesini istediğiniz bir husus var mı?',
+    gecerli: 'Davalı vekili, feshin geçerli sebebe dayandığını siz ispatlayacaksınız. Dayanaklarınızı açıklayın.',
+    isletmesel: 'Vekil, feshin gerekçesini somutlaştırmadınız. İşletmesel karar mı, verim mi, davranış mı?',
+    sendikacevap: 'Davalı vekili, sendikal neden iddiası dosyaya girdi. Buna karşı beyanınız nedir?',
+    /* sulh hukuk */
+    talep: 'Davacı vekili, talebinizi rakamla ifade etmediniz. Mevcut bedel nedir, hangi bedelin tespitini istiyorsunuz?',
+    kiraarabulucu: 'Davacı vekili, kira ilişkisinden kaynaklanan uyuşmazlıklarda arabuluculuk dava şartıdır. Bu konuda beyanınız nedir?',
+    ihtar: 'Vekil, tespit hükmünün hangi dönemden itibaren sonuç doğuracağı tarihe bağlıdır. İhtar ve dava tarihlerini açıklayın.',
+    besyil: 'Davacı vekili, karşı taraf bir artış sınırına dayanıyor. Bu sınırın bu sözleşme bakımından uygulanıp uygulanmayacağını tartışmadınız.',
+    emsal: 'Vekil, tespit talebinizi hangi delillerle ispat edeceksiniz? Delil talebinizi açıklayın.',
+    /* ceza */
+    haklar: 'Müdafi, sanığın hakları bakımından bir talebiniz veya beyanınız var mı?',
+    uzlasma: 'Müdafi, bu suç bakımından bir kovuşturma şartı gündeme geliyor mu? Beyanınızı bekliyorum.',
+    rapor: 'Müdafi, adli raporun içeriğine ilişkin bir değerlendirmeniz var mı?',
+    tahrik: 'Müdafi, savunmanızı hukuki bir temele oturtmadınız. Olayın oluş biçimi bakımından ileri sürdüğünüz bir husus var mı?',
+    cezatanik: 'Müdafi, tanığın beyanına veya sıfatına ilişkin bir itirazınız var mı?',
+    cezaesas: 'Müdafi, esas hakkındaki savunmanızı toparlayın. Talebiniz nedir?',
+    /* idare */
+    unsur: 'Davacı vekili, idari işlemin hangi unsurları bakımından hukuka aykırı olduğunu belirtmediniz.',
+    idaresure: 'Davacı vekili, süre itirazına karşı dayanağınızı açıklamadınız. Başvuru ve dava tarihlerini söyleyin.',
+    idaresavunma: 'Davacı vekili, disiplin soruşturmasında savunma usulüne ilişkin bir iddianız var mı?',
+    zamanasimi: 'Vekil, disiplin hukukunda süreler önemlidir. Soruşturma ve ceza tarihleri bakımından bir iddianız var mı?',
+    idareesas: 'Vekil, esas hakkındaki talebinizi ve varsa yürütmeye ilişkin talebinizi açıklayın.',
+    /* kendi dosyam */
+    oTalep: 'Vekil, talebinizi net ve somut biçimde ifade etmediniz. Ne istiyorsunuz, açıkça söyleyin.',
+    oUsul: 'Vekil, usule ilişkin bir değerlendirme yapmadınız. Dava şartları, süre veya yetki bakımından söyleyecekleriniz var mı?',
+    oKarsi: 'Vekil, karşı tarafın iddiasına doğrudan cevap vermediniz. O iddiayı karşılayın.',
+    oDelil: 'Vekil, iddianızı hangi delillerle ispat edeceksiniz? Delil ve talepleriniz nelerdir?',
+    oZayif: 'Vekil, karşı tarafın değindiği husus dosyanızın zayıf noktası. Bunu geçiştiremezsiniz, cevap verin.',
+    oEsas: 'Vekil, esas hakkındaki beyan dosyanın özetidir. Talebinizi ve dayanaklarınızı toparlayın.',
+  },
+
+  pes: 'Bu hususta başka beyanınız olmadığını tutanağa geçiyorum. Devam ediyoruz.',
+
+  dosyalar: {
+    is: {
+      baslik: 'İşe iade davası',
+      mahkeme: 'Ankara 5. İş Mahkemesi',
+      ozet: 'Davacı işçi, 82 çalışanı bulunan bir metal fabrikasında 3 yıl 4 ay vardiya amiri olarak çalışmış. 14.10.2026 tarihli yazılı bildirimle "performans yetersizliği" gerekçesiyle iş sözleşmesi feshedilmiş. Arabuluculuk görüşmesi anlaşmazlıkla sonuçlanmış, son tutanak 21.11.2026 tarihli. Dava 02.12.2026 tarihinde açılmış.',
+      davaci: { ad: 'Müvekkil (işçi)', profil: '38 yaşında, vardiya amiri. Üç yıl dört ay kıdemli, belirsiz süreli sözleşme. İşe geri dönmek istiyor; tazminatla yetinmeye sıcak bakmıyor.', sakli: 'Fesihten on iki gün önce sendikaya üye oldu ve bunu size söylemedi. Karşı taraf bu konuyu açtığında ortaya çıkacak.' },
+      davali: { ad: 'Müvekkil (işveren şirket)', profil: 'Metal sektöründe faaliyet gösteren, 82 çalışanlı aile şirketi. İnsan kaynakları müdürü dosyayı takip ediyor. Şirket işçiyi geri almak istemiyor, tazminatla kapatmaya açık.', sakli: 'Fesih kararı alınırken işçinin sendikaya üye olduğu insan kaynakları tarafından biliniyordu ve bu bilgi size verilmedi.' },
+    },
+    sulh: {
+      baslik: 'Kira bedelinin tespiti',
+      mahkeme: 'Ankara 12. Sulh Hukuk Mahkemesi',
+      ozet: 'Müvekkiliniz, Çankaya\'da bulunan iş yerini 2018 yılından beri aynı kiracıya kiralamaktadır. Sözleşme her yıl yenilenerek sekizinci yılına girmiştir. Mevcut aylık kira 18.000 TL olup emsallerin çok altındadır. Yeni kira döneminin başlangıcı 01.03.2027\'dir. Müvekkil 15.01.2027 tarihinde ihtarname göndermiş, taraflar anlaşamamıştır. Arabuluculuk görüşmesi anlaşmazlıkla sonuçlanmış, son tutanak 05.02.2027 tarihlidir. Dava 12.02.2027 tarihinde açılmıştır.',
+      davaci: { ad: 'Müvekkil (kiraya veren)', profil: 'Emekli, tek gelir kaynağı bu iş yerinin kirası. Kiracıyla husumeti yok, yalnızca bedelin emsale çekilmesini istiyor.', sakli: 'İki yıl önce kiracıyla sözlü olarak "bedeli düşük tutalım, uzun süre kalırsın" şeklinde bir konuşma yapmış ve bunu size söylememiş.' },
+    },
+    ceza: {
+      baslik: 'Kasten yaralama',
+      mahkeme: 'Ankara 9. Asliye Ceza Mahkemesi',
+      ozet: 'Müvekkiliniz hakkında kasten yaralama suçundan kamu davası açılmıştır. Olay, bir otoparkta park yeri tartışmasının büyümesi sonucu meydana gelmiştir. Mağdur hakkındaki adli raporda yaralanmanın basit tıbbi müdahale ile giderilebilecek nitelikte olduğu belirtilmiştir. Olay yerinde güvenlik kamerası bulunmaktadır ancak kayıtlar dosyaya getirtilmemiştir. Müvekkil ilk kez yargılanmaktadır.',
+      davali: { ad: 'Müvekkil (sanık)', profil: '45 yaşında, esnaf. Olayda kendisinin önce itildiğini, karşılık verdiğini söylüyor. Sabıkası yok, ceza almak istemiyor.', sakli: 'Tartışma sırasında mağdurun ailesine yönelik ağır sözler sarf ettiğini size söylemedi; kamera kaydında ses yok ama tanık bunu beyan edecek.' },
+    },
+    idare: {
+      baslik: 'Disiplin cezasının iptali',
+      mahkeme: 'Ankara 4. İdare Mahkemesi',
+      ozet: 'Müvekkiliniz bir kamu kurumunda memur olarak görev yapmaktadır. Hakkında yürütülen disiplin soruşturması sonucunda kınama cezası verilmiştir. Ceza 10.09.2026 tarihinde tebliğ edilmiş, müvekkil 16.09.2026 tarihinde itiraz etmiş, itiraz 22.10.2026 tarihinde reddedilmiş ve bu karar 28.10.2026 tarihinde tebliğ edilmiştir. Dava 15.11.2026 tarihinde açılmıştır. Soruşturma dosyasında müvekkilin savunmasının alındığına dair bir belge bulunmamaktadır. Duruşma, davacının talebi üzerine yapılmaktadır.',
+      davaci: { ad: 'Müvekkil (memur)', profil: '12 yıllık memur, daha önce disiplin cezası almamış. Cezanın özlük dosyasından kaldırılmasını istiyor; sicili onun için maddi kayıptan önemli.', sakli: 'Soruşturmayı başlatan şikâyetin, aynı birimde görev yaptığı bir meslektaşından geldiğini biliyor ama size söylemedi.' },
+    },
+  },
+};
+
+/* Duruşmalar — mahkeme ve taraf kimliğine göre filtrelenir */
+PV_SEN.durusmalar = [
+
+/* ============================================ İŞ · DAVACI · ÖN İNCELEME */
+{
+  id: 'is-davaci-on', mahkeme: 'is', taraf: 'davaci',
+  ad: 'Ön inceleme duruşması', alt: 'Dava şartları, ilk itirazlar ve usul',
+  sifat: 'Davacı vekili', giris: 'Ön inceleme duruşması · Ankara 5. İş Mahkemesi',
+  puanlar: [
+    { id: 'arabulucu', ad: 'Arabuluculuk dava şartının karşılandığını ortaya koymak' },
+    { id: 'sure',      ad: 'İki haftalık dava açma süresine uyulduğunu göstermek' },
+    { id: 'kapsam',    ad: 'İş güvencesi kapsamını (otuz işçi, altı ay kıdem) kurmak' },
+    { id: 'ispat',     ad: 'Geçerli sebebi ispat yükünün işverende olduğunu hatırlatmak' },
+    { id: 'savunma',   ad: 'Fesihten önce yazılı savunma alınmadığını öne sürmek' },
+    { id: 'somut',     ad: 'Fesih bildiriminde sebebin açık ve kesin belirtilmediğini söylemek' },
+    { id: 'sendika',   ad: 'Sendikal nedeni fark edip usulüne uygun biçimde ileri sürmek' },
+  ],
+  notlar: {
+    arabulucu: 'İşe iade talebinde arabulucuya başvuru dava şartıdır. Süre itirazı geldiğinde ilk dayanağınız son tutanak olmalıydı.',
+    sure: 'Arabuluculuk son tutanağının düzenlendiği tarihten itibaren iki hafta içinde dava açılmıştır. Tutanak 21.11.2026, dava 02.12.2026: süre korunmuş. Tarih vererek söylemek itirazı tek hamlede bitirirdi.',
+    kapsam: 'İş güvencesi hükümleri için işyerinde otuz veya daha fazla işçi çalışması ve işçinin en az altı aylık kıdeminin bulunması gerekir. Dosyada 82 işçi ve 3 yıl 4 ay kıdem var; bunu açılışta kurmak gerekiyordu.',
+    ispat: 'Feshin geçerli bir sebebe dayandığını ispat yükü işverendedir. Karşı taraf belge sunduğunda bu kuralı hatırlatmak tartışmanın yönünü değiştirir.',
+    savunma: 'Hâkim savunma sorusunu sorduğunda size kapı açıyordu. Verim veya davranıştan kaynaklanan fesihte işçinin savunması alınmadan sözleşme feshedilemez.',
+    somut: 'Fesih bildiriminde sebebin açık ve kesin şekilde belirtilmesi gerekir. "Performans yetersizliği" ifadesinin somut verilerle desteklenip desteklenmediğini sorgulamak gerekiyordu.',
+    sendika: 'Müvekkilinizin saklı tuttuğu bilgi karşı taraftan geldi. Müvekkil görüşmesinde sendika üyeliği, disiplin geçmişi ve önceki uyuşmazlıklar doğrudan sorulmalıdır.',
+  },
+  asamalar: [
+    { rol:'hakim', metin:'Duruşmayı açıyorum. Davacı vekili, davalı vekili hazır. Taraf teşhisi yapıldı. Davacı vekili, dava dilekçenizi tekrar eder misiniz, kısaca talebinizi alalım.',
+      bekleyen:'Açılış beyanınızı yapın: müvekkilin sıfatı, feshin tarihi ve talebiniz.',
+      ipucu:'Kıdem, işyerindeki işçi sayısı ve feshin geçersizliği talebini tek cümlede toparlayın.',
+      anahtar:[{id:'kapsam',kelimeler:['otuz','30 ','seksen','82','işçi sayısı','iş güvencesi','altı ay','6 ay','kıdem']}],
+      secenekler:[
+        {metin:'Sayın Hâkim, müvekkilim 82 işçinin çalıştığı işyerinde 3 yıl 4 ay kıdemle vardiya amiri olarak çalışmıştır; iş güvencesi kapsamındadır. 14.10.2026 tarihli feshin geçersizliğinin tespiti ile müvekkilin işe iadesini talep ediyoruz.',puanlar:['kapsam']},
+        {metin:'Müvekkilimizin iş sözleşmesi haksız şekilde feshedilmiştir. Feshin geçersizliğinin tespitini ve müvekkilin işe iadesini talep ediyoruz.',puanlar:[]},
+        {metin:'Dava dilekçemizi aynen tekrar ederiz Sayın Hâkim.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, dilekçeyi tekrar etmek beyan değildir. Talebinizi ve dayanağınızı sözlü olarak açıklamanızı istiyorum.'}},
+      ],
+      tam:'Beyanınız alındı. Talebiniz feshin geçersizliğinin tespiti ve müvekkilin işe iadesi olarak zapta geçirildi.' },
+    { rol:'karsi', metin:'Sayın Hâkim, öncelikle usule ilişkin itirazımız var. Davanın süresinde açılmadığı kanaatindeyiz. Fesih 14 Ekim tarihli, dava ise Aralık ayında açılmış. Davanın usulden reddini talep ediyoruz.',
+      bekleyen:'Süre itirazına cevap verin.',
+      ipucu:'İşe iade davasında süre, arabuluculuk son tutanağından itibaren işler. Tutanak 21.11.2026, dava 02.12.2026.',
+      anahtar:[{id:'sure',kelimeler:['iki hafta','2 hafta','son tutanak','tutanak tarihi','21.11','21 kasım']},{id:'arabulucu',kelimeler:['arabulucu','arabuluculuk','dava şartı']}],
+      secenekler:[
+        {metin:'İtiraz yerinde değildir. İşe iade talebinde süre, arabuluculuk son tutanağının düzenlendiği tarihten itibaren işler. Son tutanak 21.11.2026 tarihli, dava 02.12.2026 tarihinde açılmıştır; iki haftalık süre içindedir.',puanlar:['sure','arabulucu']},
+        {metin:'Dava süresinde açılmıştır Sayın Hâkim, usule ilişkin itirazı kabul etmiyoruz.',puanlar:[]},
+        {metin:'Fesih bildiriminin tebliğinden itibaren bir aylık süre içinde dava açılmıştır, itiraz dayanaksızdır.',puanlar:[],yanlis:{rol:'karsi',metin:'Sayın Hâkim, davacı vekili süreleri karıştırmaktadır. Bir aylık süre arabulucuya başvuru süresidir, dava açma süresi değildir. Beyanları itirazımızı karşılamamaktadır.'}},
+      ],
+      tam:'Beyanınız dikkate alındı. Davalı vekilinin usule ilişkin itirazı zapta geçirildi.' },
+    { rol:'hakim', metin:'Dosyada arabuluculuk son tutanağı mevcut, tarihi 21.11.2026. Dava 02.12.2026 tarihinde açılmış. Davacı vekili, süre itirazına karşı dayanağınızı tutanakla birlikte açıklayın. Arabuluculuk sürecinin işe iade talebini kapsadığını da teyit edelim.',
+      bekleyen:'Arabuluculuk tutanağına ve süreye dayanarak itirazı karşılayın.',
+      ipucu:'İşe iade talebinde arabuluculuk dava şartıdır; tutanakta talebin yer aldığını belirtin.',
+      anahtar:[{id:'arabulucu',kelimeler:['arabulucu','arabuluculuk','dava şartı','son tutanak']},{id:'sure',kelimeler:['iki hafta','2 hafta','süresinde','21.11','21 kasım','02.12']}],
+      secenekler:[
+        {metin:'Arabuluculuk, işe iade talebinde dava şartıdır. Görüşme anlaşmazlıkla sonuçlanmış, son tutanak 21.11.2026 tarihinde düzenlenmiştir. Dava bu tarihten itibaren iki hafta içinde, 02.12.2026 tarihinde açılmıştır. Tutanakta işe iade talebi açıkça yer almaktadır.',puanlar:['arabulucu','sure']},
+        {metin:'Arabuluculuk görüşmesi yapılmış, taraflar anlaşamamıştır. Son tutanak dosyamızda mevcuttur.',puanlar:['arabulucu']},
+        {metin:'Tutanak dosyadadır Sayın Hâkim, takdirlerinize sunarız.',puanlar:[],yanlis:{rol:'hakim',metin:'Takdire bırakmak beyan değildir vekil. Tutanağın tarihi ile dava tarihini karşılaştırarak açıklamanızı istiyorum.'}},
+      ],
+      tam:'Süre itirazı bu aşamada yerinde görülmedi, esasa geçiyoruz. Ara kararla zapta geçirildi.' },
+    { rol:'karsi', metin:'Esasa gelince: müvekkil şirket, davacının son altı aydaki verim düşüklüğünü tutanaklarla tespit etmiştir. Dosyaya sunduğumuz üç adet performans değerlendirme formu ve iki adet uyarı yazısı mevcuttur. Fesih geçerli sebebe dayanmaktadır.',
+      bekleyen:'Karşı tarafın performans savunmasına cevap verin.',
+      ipucu:'Belgelerin tek taraflı düzenlenmesi, imza bulunmaması ve ispat yükünün kimde olduğu üç ayrı sorudur.',
+      anahtar:[{id:'ispat',kelimeler:['ispat yükü','ispat külfeti','ispatla yükümlü','ispat etmek zorunda','işveren ispat']},{id:'somut',kelimeler:['tek taraflı','imza','somut','soyut','objektif']}],
+      secenekler:[
+        {metin:'Sunulan belgeler işverence tek taraflı düzenlenmiş olup müvekkilin imzasını taşımamaktadır. Kaldı ki feshin geçerli bir sebebe dayandığını ispat yükü işverendedir; soyut performans iddiası bu yükü karşılamaz.',puanlar:['ispat','somut']},
+        {metin:'Belgeler tek taraflı düzenlenmiştir, müvekkilin imzası bulunmamaktadır. İçeriğini kabul etmiyoruz.',puanlar:['somut']},
+        {metin:'Sunulan belgeleri kabul etmiyoruz Sayın Hâkim.',puanlar:[],yanlis:{rol:'karsi',metin:'Sayın Hâkim, "kabul etmiyoruz" beyanı belgelerin ispat gücünü ortadan kaldırmaz. Davacı vekili somut bir itiraz ileri sürmemiştir.'}},
+      ],
+      tam:'Beyanınız zapta geçirildi. Belgelerin ispat gücü tahkikat aşamasında değerlendirilecektir.' },
+    { rol:'hakim', metin:'Davalı vekili, feshe konu performans değerlendirmesi öncesinde işçiden yazılı savunma alındı mı? Dosyada bu yönde bir belge göremedim.',
+      bekleyen:'Hâkimin açtığı bu kapıyı değerlendirin.',
+      ipucu:'Davranış veya verimden kaynaklanan fesihte, işçinin savunması alınmadan sözleşme feshedilemez.',
+      anahtar:[{id:'savunma',kelimeler:['savunma']},{id:'somut',kelimeler:['açık ve kesin','sebep belirtilmemiş','soyut','somut']}],
+      secenekler:[
+        {metin:'Sayın Hâkim, bu belirleyici bir husustur. Müvekkilden fesihten önce yazılı savunma alınmamıştır. Ayrıca fesih bildiriminde sebep açık ve kesin biçimde belirtilmemiş, yalnızca soyut bir performans ifadesi kullanılmıştır.',puanlar:['savunma','somut']},
+        {metin:'Müvekkilden yazılı savunma alınmamıştır Sayın Hâkim.',puanlar:['savunma']},
+        {metin:'Bu hususu davalı vekilinin açıklamasını bekliyoruz.',puanlar:[],yanlis:{rol:'hakim',metin:'Soruyu davalıya ben yönelttim vekil. Sizden de bu husustaki beyanınızı bekliyorum.'}},
+      ],
+      tam:'Beyanınız zapta geçirildi. Davalı vekilinden savunma tutanağını sunması istenecektir.' },
+    { rol:'karsi', metin:'Sayın Hâkim, savunma sözlü olarak alınmıştır. Ayrıca belirtmek isteriz ki davacı, fesihten kısa süre önce sendikaya üye olmuş ve işyerinde örgütlenme faaliyeti yürütmüştür. Fesih ile bu durumun hiçbir ilgisi yoktur, performans esastır.',
+      bekleyen:'Müvekkilinizin size söylemediği bilgi duruşmada ortaya çıktı. Buna nasıl cevap vereceksiniz?',
+      ipucu:'Bu bilgiyi aleyhinize değil lehinize çevirebilirsiniz. Önce vakıayı sahiplenin.',
+      anahtar:[{id:'sendika',kelimeler:['sendika','sendikal','örgütlenme','üyelik']}],
+      secenekler:[
+        {metin:'Karşı tarafın beyanı dikkat çekicidir. Müvekkilin sendika üyeliği ile fesih arasındaki zamansal yakınlık, feshin sendikal nedene dayandığı şüphesini doğurmaktadır. Bu hususta beyanda bulunmak istiyoruz.',puanlar:['sendika']},
+        {metin:'Müvekkilin sendika üyeliği feshe gerekçe yapılamaz, bu beyanı reddediyoruz.',puanlar:['sendika']},
+        {metin:'Bu beyan dosyayla ilgisizdir, dikkate alınmamasını talep ederiz.',puanlar:[],yanlis:{rol:'hakim',metin:'Davacı vekili, davalı vekilinin beyanı dosyaya girmiştir ve ilgisiz sayılamaz. Bu vakıayı değerlendirmemeniz hâlinde husus tutanağa bu şekilde geçecektir.'}},
+      ],
+      tam:'Beyanınız alındı. Sendika üyeliği vakıası tutanağa geçirildi.' },
+    { rol:'hakim', metin:'Davalı vekilinin beyanıyla sendika üyeliği dosyaya girmiş oldu. Davacı vekili, feshin sendikal nedene dayandığı iddianız var mı? Varsa dayanaklarınızı ve bu iddiayı hangi usulle ileri sürdüğünüzü açıklayın.',
+      bekleyen:'Sendikal neden iddianızı usulüne uygun biçimde ortaya koyun.',
+      ipucu:'Üyelik tarihi ile fesih tarihi arasındaki yakınlığa dayanabilir, sendika kayıtlarının celbini talep edebilirsiniz.',
+      anahtar:[{id:'sendika',kelimeler:['sendika','sendikal','üyelik tarihi','celb','celp','kayıtlar']},{id:'ispat',kelimeler:['ispat yükü','ispat külfeti','ispatla yükümlü','işveren ispat']}],
+      secenekler:[
+        {metin:'Feshin sendikal nedene dayandığını ileri sürüyoruz. Üyelik tarihi ile fesih tarihi arasında yalnızca on iki gün bulunmaktadır. Sendika kayıtlarının ve işyerindeki üyelik hareketlerinin celbini talep ediyoruz. Bu iddia bakımından da ispat yükü işverendedir.',puanlar:['sendika','ispat']},
+        {metin:'Feshin sendikal nedene dayandığı iddiamızı ileri sürüyoruz Sayın Hâkim.',puanlar:['sendika']},
+        {metin:'Bu konuda şu aşamada beyanda bulunmuyoruz, esas hakkındaki beyanlarımızı sonra sunacağız.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, ön inceleme aşamasındayız. İddianızı bu aşamada ileri sürmemeniz, sonradan ileri sürmeniz bakımından usul sorunu doğurabilir. Tekrar düşünmenizi öneririm.'}},
+      ],
+      tam:'Beyanınız ve celp talebiniz zapta geçirildi.' },
+    { rol:'hakim', metin:'Başka beyanı olan? Davacı vekili, son sözünüzü alıyorum. Taleplerinizi ve bu duruşmada verilmesini istediğiniz ara kararları özetleyin.',
+      bekleyen:'Kapanış beyanınızı yapın ve ara karar taleplerinizi sıralayın.',
+      ipucu:'İşe iade talebinizi, ispat yükünü ve delil taleplerinizi tek beyanda toparlayın.',
+      anahtar:[{id:'ispat',kelimeler:['ispat yükü','ispat külfeti','ispatla yükümlü','işveren ispat']},{id:'sendika',kelimeler:['sendika','celb','celp']},{id:'savunma',kelimeler:['savunma']}],
+      secenekler:[
+        {metin:'Feshin geçersizliğinin tespitini ve müvekkilin işe iadesini talep ediyoruz. Ara karar olarak sendika kayıtlarının celbini, fesihten önce savunma alındığına dair belgenin davalıdan istenmesini ve işveren özlük kayıtlarının incelenmesini talep ediyoruz. Feshin geçerli sebebe dayandığını ispat yükü işverendedir.',puanlar:['ispat','sendika','savunma']},
+        {metin:'Feshin geçersizliği ve müvekkilin işe iadesi yönündeki talebimizi yineliyoruz.',puanlar:[]},
+        {metin:'Taleplerimiz dilekçemizde mevcuttur Sayın Hâkim.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, duruşmada sözlü beyan esastır. Ara karar taleplerinizi burada açıklamanızı bekliyorum.'}},
+      ],
+      tam:'Beyanlarınız alındı. Ara kararlar tesis edilmek üzere duruşma bitirilmiştir. Tahkikat için gün verilecektir.' },
+  ],
+},
+
+/* ============================================== İŞ · DAVACI · TAHKİKAT */
+{
+  id: 'is-davaci-tah', mahkeme: 'is', taraf: 'davaci',
+  ad: 'Tahkikat duruşması', alt: 'Deliller, tanık ve esas hakkında beyan',
+  sifat: 'Davacı vekili', giris: 'Tahkikat duruşması · Ankara 5. İş Mahkemesi · İkinci celse',
+  puanlar: [
+    { id:'zaman',    ad:'Üyelik ile fesih arasındaki on iki günlük yakınlığı delil olarak kullanmak' },
+    { id:'belge',    ad:'Davalının savunma tutanağını sunamamasının sonucunu belirtmek' },
+    { id:'tanik',    ad:'Davalı tanığının işverene bağlı çalıştığını vurgulamak' },
+    { id:'irade',    ad:'Sulh teklifinde müvekkilin iradesine başvurmadan beyanda bulunmamak' },
+    { id:'tazminat', ad:'Sendikal tazminat talebini açıkça gündeme getirmek' },
+    { id:'esas',     ad:'Esas hakkındaki beyanı derli toplu toparlamak' },
+  ],
+  notlar: {
+    zaman:'Sendikadan gelen cevapta üyelik 02.10.2026, fesih ise 14.10.2026 tarihli. Aradaki on iki gün, sendikal neden iddiasının en somut dayanağı.',
+    belge:'Davalı, mahkemece istenen savunma tutanağını sunamadı. Bir belgenin istenmesine rağmen sunulmaması, o vakıa bakımından aleyhe değerlendirilebilir.',
+    tanik:'Davalı tanığı insan kaynakları müdürü, yani işverene bağlı çalışan biri. Beyanının bu bağ çerçevesinde değerlendirilmesini tutanağa geçirtmek gerekir.',
+    irade:'Sulh ve feragat, müvekkilin iradesine bağlı işlemlerdir; vekilin bunlar için özel yetkisi olması gerekir. Müvekkile danışmadan beyan vermek ciddi bir hatadır.',
+    tazminat:'Feshin sendikal nedene dayandığı kabul edilirse, iş güvencesi tazminatından ayrı olarak sendikal tazminat talep edilebilir ve bu tazminat işçinin bir yıllık ücretinden az olamaz.',
+    esas:'Esas hakkındaki beyan dosyanın özetidir. Talebi, dayanakları ve ispat yükünü tek beyanda toparlamak hâkimin karar yazarken elini kolaylaştırır.',
+  },
+  asamalar: [
+    { rol:'hakim', metin:'Geçen celse verilen ara kararlar yerine getirildi. Sendikadan gelen cevabi yazıya göre davacı 02.10.2026 tarihinde üye olmuştur; fesih 14.10.2026 tarihlidir. Davalı vekilinden istenen, fesih öncesi savunma alındığına dair tutanak dosyaya sunulmamıştır. Davacı vekili, beyanınız nedir?',
+      bekleyen:'Gelen delilleri lehinize değerlendirin.',
+      ipucu:'İki tarih arasında on iki gün var. Ayrıca davalı istenen belgeyi sunamadı; bunun sonucunu söylemek size düşer.',
+      anahtar:[{id:'zaman',kelimeler:['on iki','12 gün','02.10','üyelik tarihi','zamansal','kısa süre']},{id:'belge',kelimeler:['sunulmamış','sunamamış','sunmamış','ibraz','aleyh','savunma tutanağı']}],
+      secenekler:[
+        {metin:'Sayın Hâkim, sendikadan gelen cevap iddiamızı doğrulamaktadır: üyelik 02.10.2026, fesih 14.10.2026 tarihlidir, arada yalnızca on iki gün vardır. Ayrıca davalı, mahkemenizce istenen savunma tutanağını sunamamıştır; bu hususun davalı aleyhine değerlendirilmesini talep ediyoruz.',puanlar:['zaman','belge']},
+        {metin:'Sendikadan gelen cevap iddiamızı desteklemektedir Sayın Hâkim, üyelik fesihten kısa süre önce gerçekleşmiştir.',puanlar:['zaman']},
+        {metin:'Gelen belgeleri inceledik, beyanlarımız dilekçemizde mevcuttur.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, önünüzde lehinize iki delil var ve ikisini de kullanmıyorsunuz. Beyanınızı yeniden alıyorum.'}},
+      ],
+      tam:'Beyanınız zapta geçirildi. Davalının belge sunmamış olması tutanağa işlendi.' },
+    { rol:'karsi', metin:'Sayın Hâkim, tanığımız şirketin insan kaynakları müdürüdür ve davacının son dönem performansındaki düşüşü bizzat gözlemlemiştir. Beyanının dinlenmesini talep ediyoruz.',
+      bekleyen:'Tanığın dinlenmesi konusundaki tutumunuzu açıklayın.',
+      ipucu:'Tanık işverene bağlı çalışan biri. Dinlenmesine itiraz etmeseniz bile, bu bağın tutanağa geçmesini isteyebilirsiniz.',
+      anahtar:[{id:'tanik',kelimeler:['bağlı','işveren nezdinde','çalışan','menfaat','taraflı','müdür','ücret alan','işçisi']}],
+      secenekler:[
+        {metin:'Tanığın dinlenmesine itirazımız yoktur. Ancak tanığın hâlen davalı şirkette insan kaynakları müdürü olarak çalıştığını, yani işverene bağlı ve ücret alan bir kişi olduğunu, beyanlarının bu çerçevede değerlendirilmesi gerektiğini tutanağa geçirtmek isteriz.',puanlar:['tanik']},
+        {metin:'Tanığın dinlenmesine itiraz ediyoruz Sayın Hâkim, beyanı taraflı olacaktır.',puanlar:['tanik']},
+        {metin:'Bir diyeceğimiz yoktur, tanık dinlenebilir.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, tanığın sıfatı dosyada önem taşıyor. Bu konuda bir beyanda bulunmak ister misiniz? Tekrar soruyorum.'}},
+      ],
+      tam:'Beyanınız zapta geçirildi. Tanığın sıfatı tutanağa işlendi, dinlenmesine karar verildi.' },
+    { rol:'karsi', metin:'Sayın Hâkim, müvekkil şirket uyuşmazlığın sulhen çözümüne açıktır. Davacıya dört aylık ücreti tutarında tazminat ödenmesi karşılığında davadan feragat edilmesini teklif ediyoruz.',
+      bekleyen:'Sulh teklifine cevap verin.',
+      ipucu:'Müvekkiliniz işe dönmek istiyor. Ayrıca sulh ve feragat, müvekkilin iradesine bağlı işlemlerdir.',
+      anahtar:[{id:'irade',kelimeler:['müvekkil','danış','talimat','görüş','süre talep','özel yetki','yetkim']}],
+      secenekler:[
+        {metin:'Teklif tarafımıza bildirilmiştir. Ancak sulh müvekkilin iradesine bağlıdır; müvekkilimle görüşmeden bu konuda beyanda bulunamam. Bu hususta süre talep ediyoruz.',puanlar:['irade']},
+        {metin:'Müvekkilimiz işe iade talebinde ısrarlıdır, teklifi kabul etmiyoruz.',puanlar:[]},
+        {metin:'Teklifi kabul ediyoruz Sayın Hâkim, davadan feragat ediyoruz.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, davadan feragat sonuç doğuran bir işlemdir ve vekâletnamenizde bu konuda özel yetki bulunması gerekir. Beyanınızı bu hâliyle tutanağa geçirmiyorum; yeniden ifade edin.'}},
+      ],
+      tam:'Beyanınız zapta geçirildi. Müvekkille görüşmeniz için süre talebiniz değerlendirilecektir.' },
+    { rol:'hakim', metin:'Davacı vekili, dosyada sendikal neden iddiası var. Bu kapsamda talep ettiğiniz bir tazminat bulunuyor mu? Talebinizi netleştirin.',
+      bekleyen:'Sendikal nedene bağlı tazminat talebinizi açıklayın.',
+      ipucu:'Sendikal nedenle fesihte, iş güvencesi tazminatından ayrı bir tazminat gündeme gelir ve alt sınırı vardır.',
+      anahtar:[{id:'tazminat',kelimeler:['sendikal tazminat','bir yıllık','1 yıllık','yıllık ücret','ayrı tazminat']}],
+      secenekler:[
+        {metin:'Feshin sendikal nedene dayandığının kabulü hâlinde, iş güvencesi tazminatından ayrı olarak sendikal tazminat talep ediyoruz. Bu tazminatın müvekkilin bir yıllık ücretinden az olamayacağını beyan ederiz.',puanlar:['tazminat']},
+        {metin:'Sendikal nedene ilişkin tazminat taleplerimizi saklı tutuyoruz.',puanlar:[]},
+        {metin:'Ayrıca bir tazminat talebimiz bulunmamaktadır Sayın Hâkim.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, dosyada sendikal neden iddiası sizin tarafınızdan ileri sürüldü. Buna bağlı bir talebinizin olmadığını mı beyan ediyorsunuz? Tekrar düşünün.'}},
+      ],
+      tam:'Talebiniz zapta geçirildi.' },
+    { rol:'hakim', metin:'Tahkikat aşaması tamamlanmıştır. Davacı vekili, esas hakkındaki beyanınızı alıyorum.',
+      bekleyen:'Esas hakkındaki beyanınızı yapın.',
+      ipucu:'Talep, dayanaklar ve ispat yükü. Üçünü tek beyanda toparlayın.',
+      anahtar:[{id:'esas',kelimeler:['işe iade','geçersizliğin tespiti','kabulüne','esas hakkında']},{id:'tazminat',kelimeler:['sendikal tazminat','bir yıllık','1 yıllık']}],
+      secenekler:[
+        {metin:'Feshin geçerli bir sebebe dayandığı davalı tarafça ispat edilememiştir. Savunma alındığına dair belge sunulmamış, sendika üyeliği ile fesih arasında on iki günlük bir süre bulunduğu sabit olmuştur. Feshin geçersizliğinin tespiti ile müvekkilin işe iadesine ve sendikal tazminata hükmedilmesini talep ediyoruz.',puanlar:['esas','tazminat']},
+        {metin:'Feshin geçersizliği ve müvekkilin işe iadesine karar verilmesini talep ediyoruz.',puanlar:['esas']},
+        {metin:'Önceki beyanlarımızı tekrar ederiz.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, esas hakkındaki beyan karar yazılırken esas alınır. Toparlamanızı istiyorum.'}},
+      ],
+      tam:'Beyanınız alındı. Dosya karara bırakılmıştır.' },
+  ],
+},
+
+/* ============================================= İŞ · DAVALI · ÖN İNCELEME */
+{
+  id: 'is-davali-on', mahkeme: 'is', taraf: 'davali',
+  ad: 'Ön inceleme duruşması', alt: 'Aynı dosya, işveren tarafından',
+  sifat: 'Davalı vekili', giris: 'Ön inceleme duruşması · Ankara 5. İş Mahkemesi · İşveren tarafı',
+  puanlar: [
+    { id:'itiraz',       ad:'Süre itirazını bu aşamada ileri sürmek' },
+    { id:'sart',         ad:'Dava şartlarının incelenmesini talep etmek' },
+    { id:'gecerli',      ad:'Feshin geçerli sebebe dayandığını somut dayanaklarla ortaya koymak' },
+    { id:'isletmesel',   ad:'Fesih gerekçesini hukuki kategorisine oturtmak' },
+    { id:'sendikacevap', ad:'Sendikal neden iddiasını karşılayacak objektif ölçüt sunmak' },
+    { id:'esas',         ad:'Esas hakkındaki beyanı toparlamak' },
+  ],
+  notlar: {
+    itiraz:'Usule ilişkin itirazların ön inceleme aşamasında ileri sürülmesi gerekir. Süre itirazınız varsa burada söylemelisiniz; sonraya bırakmak hak kaybı doğurabilir.',
+    sart:'Dava şartları hâkim tarafından re\'sen gözetilir, ancak arabuluculuk tutanağının kapsamı gibi noktaları incelettirmek davalının işine yarar.',
+    gecerli:'Feshin geçerli sebebe dayandığını ispat yükü işverendedir. Bu yükü taşıyan taraf olarak dayanaklarınızı siz ortaya koymak zorundasınız; "davacı ispat etsin" demek işinize yaramaz.',
+    isletmesel:'Fesih verimden mi, davranıştan mı, işletme gereklerinden mi kaynaklanıyor? Kategori, hangi usulün uygulanacağını belirler. Verim ve davranış kaynaklı fesihte işçinin savunmasının alınması gerekir.',
+    sendikacevap:'Sendikal neden iddiasını karşılamanın en güçlü yolu, aynı dönemde sendikaya üye olup çalışmaya devam eden işçilerin bulunduğunu ve fesih ölçütünün objektif olduğunu ortaya koymaktır.',
+    esas:'Esas hakkındaki beyanda talebinizi net söyleyin: davanın reddi. Dayanaklarınızı da toparlayın.',
+  },
+  asamalar: [
+    { rol:'hakim', metin:'Duruşmayı açıyorum. Taraf teşhisi yapıldı. Davacı vekili dava dilekçesini tekrar etti; feshin geçersizliği ve işe iade talep ediliyor. Davalı vekili, cevap dilekçenizdeki beyanlarınızı özetleyin ve varsa usule ilişkin itirazlarınızı bu aşamada bildirin.',
+      bekleyen:'Açılış beyanınızı yapın ve usule ilişkin itirazlarınızı ileri sürün.',
+      ipucu:'Fesih 14.10.2026, dava 02.12.2026. Süre bakımından ileri sürebileceğiniz bir itiraz var mı? Ön inceleme, itirazların yeri.',
+      anahtar:[{id:'itiraz',kelimeler:['süre','usul','itiraz','reddini','süresinde açılmadığı','zamanaşımı','hak düşürücü']}],
+      secenekler:[
+        {metin:'Sayın Hâkim, öncelikle usule ilişkin itirazımızı sunuyoruz: fesih 14.10.2026 tarihli, dava ise 02.12.2026 tarihinde açılmıştır. Davanın süresinde açılıp açılmadığının öncelikle incelenmesini, aksi hâlde usulden reddini talep ediyoruz. Esasa ilişkin olarak fesih geçerli sebebe dayanmaktadır.',puanlar:['itiraz']},
+        {metin:'Davanın reddini talep ediyoruz Sayın Hâkim, fesih geçerli sebebe dayanmaktadır.',puanlar:[]},
+        {metin:'Cevap dilekçemizi tekrar ederiz.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, usule ilişkin itirazların bu aşamada ileri sürülmesi gerekir. Bir itirazınız var mı, yok mu? Açıkça beyan edin.'}},
+      ],
+      tam:'İtirazınız zapta geçirildi. Davacı vekilinden bu konuda beyan alınacaktır.' },
+    { rol:'karsi', metin:'Sayın Hâkim, itiraz yerinde değildir. İşe iade talebinde süre arabuluculuk son tutanağından işler. Tutanak 21.11.2026 tarihli, dava 02.12.2026 tarihinde açılmıştır; iki haftalık süre içindedir.',
+      bekleyen:'Davacının cevabı karşısında tutumunuzu belirleyin.',
+      ipucu:'Karşı taraf haklı olabilir. Burada ısrar etmek yerine, arabuluculuk sürecinin kapsamını incelettirmek daha verimli olabilir.',
+      anahtar:[{id:'sart',kelimeler:['dava şartı','tutanak','kapsam','incelenmesini','arabuluculuk','şartlar bakımından']}],
+      secenekler:[
+        {metin:'Sayın Hâkim, tutanağın tarihi bakımından beyanı kabul ediyoruz. Ancak arabuluculuk sürecinin işe iade talebini gerçekten kapsayıp kapsamadığının, dava şartı bakımından tutanak içeriği üzerinden incelenmesini talep ediyoruz.',puanlar:['sart']},
+        {metin:'İtirazımızı yineliyoruz Sayın Hâkim, dava süresinde açılmamıştır.',puanlar:[]},
+        {metin:'Takdiri mahkemenize bırakıyoruz.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, az önce itiraz eden taraf sizsiniz. İtirazınızı sürdürüyor musunuz, geri mi alıyorsunuz? Tutanağa geçirmem için açık beyan gerekiyor.'}},
+      ],
+      tam:'Beyanınız zapta geçirildi. Tutanak içeriği mahkememizce incelenecektir.' },
+    { rol:'hakim', metin:'Esasa geçiyorum. Davalı vekili, feshin geçerli bir sebebe dayandığını siz ispat edeceksiniz. Dayanaklarınızı açıklayın ve bu feshin hangi nedene dayandığını belirtin.',
+      bekleyen:'Feshin geçerli sebebini ortaya koyun.',
+      ipucu:'Verim, davranış ve işletme gerekleri farklı hukuki kategorilerdir. Hangisine dayandığınızı söylemeniz gerekir.',
+      anahtar:[{id:'gecerli',kelimeler:['performans','verim','tutanak','değerlendirme','uyarı','belge','somut']},{id:'isletmesel',kelimeler:['verim','işletme gereği','işletmesel','davranış','yetersizlik','işçinin yeterliliği']}],
+      secenekler:[
+        {metin:'Fesih, işçinin verimliliğinden kaynaklanan geçerli bir sebebe dayanmaktadır. Son altı aya ilişkin üç performans değerlendirme formu ve iki uyarı yazısı dosyaya sunulmuştur. Değerlendirmeler işyerinde uygulanan ve tüm vardiya amirlerine uygulanan ölçütlere göre yapılmıştır.',puanlar:['gecerli','isletmesel']},
+        {metin:'Dosyaya sunduğumuz performans belgeleri feshin geçerli sebebe dayandığını göstermektedir.',puanlar:['gecerli']},
+        {metin:'Davacı, feshin geçersiz olduğunu ispat etmek zorundadır.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, feshin geçerli sebebe dayandığını ispat yükü işverendedir. İspat yükünü karşı tarafa yükleyemezsiniz. Dayanaklarınızı açıklayın.'}},
+      ],
+      tam:'Beyanınız zapta geçirildi. Belgelerin ispat gücü tahkikatta değerlendirilecektir.' },
+    { rol:'hakim', metin:'Davalı vekili, feshe konu değerlendirme öncesinde işçiden yazılı savunma alındı mı? Dosyada bu yönde bir belge göremedim.',
+      bekleyen:'Savunma sorusuna cevap verin.',
+      ipucu:'Verim veya davranıştan kaynaklanan fesihte işçinin savunması alınmadan sözleşme feshedilemez. Elinizde belge yoksa dürüst olmak ve süre istemek, uydurmaktan iyidir.',
+      anahtar:[{id:'isletmesel',kelimeler:['savunma','görüşme','tutanak','süre talep','sunacağız','ibraz','araştır']}],
+      secenekler:[
+        {metin:'Sayın Hâkim, işçiyle fesih öncesinde görüşme yapılmıştır. Bu görüşmeye ilişkin kaydın bulunup bulunmadığını müvekkil nezdinde araştırıp dosyaya sunmak üzere süre talep ediyoruz.',puanlar:['isletmesel']},
+        {metin:'Savunma sözlü olarak alınmıştır Sayın Hâkim.',puanlar:[]},
+        {metin:'Bu konuda bir belge bulunmamakla birlikte, savunma alınması feshin geçerliliği bakımından zorunlu değildir.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, verim ve davranıştan kaynaklanan fesihte işçinin savunmasının alınması aranır. Beyanınızı bu çerçevede yeniden değerlendirin.'}},
+      ],
+      tam:'Beyanınız zapta geçirildi, süre talebiniz değerlendirilecektir.' },
+    { rol:'karsi', metin:'Sayın Hâkim, önemli bir husus var: müvekkil fesihten yalnızca on iki gün önce sendikaya üye olmuştur. Feshin sendikal nedene dayandığını ileri sürüyor, sendika kayıtlarının celbini talep ediyoruz.',
+      bekleyen:'Sendikal neden iddiasını karşılayın.',
+      ipucu:'En güçlü cevap inkâr değil, objektif ölçüt göstermektir: aynı dönemde üye olup çalışmaya devam edenler var mı?',
+      anahtar:[{id:'sendikacevap',kelimeler:['objektif','aynı dönemde','çalışmaya devam','diğer üyeler','ölçüt','ayrım yapılmamış','üye olan işçiler']}],
+      secenekler:[
+        {metin:'İddiayı kabul etmiyoruz. İşyerinde aynı dönemde sendikaya üye olan ve hâlen çalışmaya devam eden işçiler bulunmaktadır. Fesih, tüm vardiya amirlerine uygulanan objektif performans ölçütüne göre yapılmıştır. Bu hususun tespiti için işyeri üye listesinin ve performans ölçütlerinin incelenmesini talep ediyoruz.',puanlar:['sendikacevap']},
+        {metin:'Feshin sendika üyeliğiyle hiçbir ilgisi yoktur, bu iddiayı reddediyoruz.',puanlar:[]},
+        {metin:'Müvekkil şirketin sendika üyeliğinden haberi yoktu.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, bu beyan sonradan aksi ortaya çıkarsa müvekkiliniz aleyhine döner. Daha dikkatli bir beyanda bulunmanızı öneririm.'}},
+      ],
+      tam:'Beyanınız ve inceleme talebiniz zapta geçirildi.' },
+    { rol:'hakim', metin:'Davalı vekili, son sözünüzü alıyorum. Talebinizi ve bu duruşmada istediğiniz ara kararları özetleyin.',
+      bekleyen:'Kapanış beyanınızı yapın.',
+      ipucu:'Talebiniz davanın reddi. Delil ve inceleme taleplerinizi de burada sıralayın.',
+      anahtar:[{id:'esas',kelimeler:['reddini','davanın reddi','talep ediyoruz','celb','inceleme','tanık']}],
+      secenekler:[
+        {metin:'Davanın reddini talep ediyoruz. Ara karar olarak işyeri sendika üye listesinin ve performans değerlendirme ölçütlerinin dosyaya kazandırılmasını, insan kaynakları müdürünün tanık olarak dinlenmesini ve fesih öncesi görüşme kaydının sunulması için tarafımıza süre verilmesini talep ediyoruz.',puanlar:['esas']},
+        {metin:'Davanın reddini talep ediyoruz Sayın Hâkim.',puanlar:['esas']},
+        {metin:'Beyanlarımız dilekçemizde mevcuttur.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, duruşmada sözlü beyan esastır. Talebinizi burada açıklamanızı bekliyorum.'}},
+      ],
+      tam:'Beyanlarınız alındı. Ara kararlar tesis edilmek üzere duruşma bitirilmiştir.' },
+  ],
+},
+];
+
+/* Sulh Hukuk, Asliye Ceza ve İdare duruşmaları */
+PV_SEN.durusmalar.push(
+
+/* ======================================== SULH HUKUK · DAVACI · ÖN İNCELEME */
+{
+  id: 'sulh-davaci-on', mahkeme: 'sulh', taraf: 'davaci',
+  ad: 'Ön inceleme duruşması', alt: 'Kira bedelinin tespiti',
+  sifat: 'Davacı vekili (kiraya veren)', giris: 'Ön inceleme duruşması · Ankara 12. Sulh Hukuk Mahkemesi',
+  puanlar: [
+    { id:'talep',          ad:'Mevcut ve talep edilen bedeli rakamla ortaya koymak' },
+    { id:'kiraarabulucu',  ad:'Arabuluculuk dava şartının karşılandığını göstermek' },
+    { id:'ihtar',          ad:'İhtar ve dava tarihleriyle hükmün hangi dönemden geçerli olacağını kurmak' },
+    { id:'besyil',         ad:'Beş yılı aşan kira ilişkisinde artış sınırının uygulanmayacağını açıklamak' },
+    { id:'emsal',          ad:'Emsal araştırması, keşif ve bilirkişi talebini somutlaştırmak' },
+    { id:'esas',           ad:'Esas hakkındaki beyanı toparlamak' },
+  ],
+  notlar: {
+    talep:'Tespit davasında talebin rakamla ifade edilmesi gerekir. "Emsale uygun bedel" demek yetmez; mevcut bedeli, talep ettiğiniz bedeli ve dayanağınızı söylemelisiniz.',
+    kiraarabulucu:'Kira ilişkisinden kaynaklanan uyuşmazlıklarda arabuluculuk dava şartıdır. Son tutanak 05.02.2027, dava 12.02.2027 tarihli; şart karşılanmış. Bunu kendiniz söylemek, karşı tarafın itirazını önceden kesmek demektir.',
+    ihtar:'Tespit hükmünün yeni kira döneminden itibaren sonuç doğurabilmesi, dönemin başlangıcından en az otuz gün önce ihtar gönderilmiş veya dava açılmış olmasına bağlıdır. İhtar 15.01.2027, yeni dönem 01.03.2027: süre korunmuş. Tarihleri söylemek gerekiyordu.',
+    besyil:'Karşı taraf TÜFE sınırına dayanıyor. Beş yıldan uzun süreli veya beş yıldan sonra yenilenen kira sözleşmelerinde hâkim, emsal kira bedelleri ve kiralananın durumunu gözeterek hakkaniyete uygun bedeli belirler; artış sınırıyla bağlı değildir. Sözleşme sekizinci yılında.',
+    emsal:'Tespit davası delille kazanılır. Çevredeki emsal kira bedellerinin ilgili kurumlardan sorulması, mahallinde keşif ve bilirkişi incelemesi talep edilmelidir.',
+    esas:'Esas hakkındaki beyanda talebinizi ve hükmün hangi dönemden itibaren uygulanmasını istediğinizi birlikte söyleyin.',
+  },
+  asamalar: [
+    { rol:'hakim', metin:'Duruşmayı açıyorum. Taraf teşhisi yapıldı. Davacı vekili, talebinizi alıyorum. Hangi taşınmaz, mevcut kira bedeli ne, ne talep ediyorsunuz?',
+      bekleyen:'Talebinizi rakamla ortaya koyun.',
+      ipucu:'Mevcut bedel 18.000 TL, sözleşme sekizinci yılında, yeni dönem 01.03.2027\'de başlıyor.',
+      anahtar:[{id:'talep',kelimeler:['18.000','18000','tespit','aylık kira','bedelin tespiti','emsal','tl']}],
+      secenekler:[
+        {metin:'Sayın Hâkim, müvekkilin Çankaya\'daki iş yeri 2018 yılından beri davalıya kiralanmaktadır, sözleşme sekizinci yılındadır. Mevcut aylık kira 18.000 TL olup emsallerin çok altındadır. 01.03.2027 tarihinde başlayacak yeni kira dönemi için bedelin emsallere uygun biçimde tespitini talep ediyoruz.',puanlar:['talep']},
+        {metin:'Mevcut kira bedeli emsallerin çok altında kalmıştır, yeni dönem için bedelin tespitini talep ediyoruz.',puanlar:[]},
+        {metin:'Dava dilekçemizdeki taleplerimizi tekrar ederiz Sayın Hâkim.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, tespit davasında rakam konuşulur. Mevcut bedeli ve talebinizi söyleyin.'}},
+      ],
+      tam:'Talebiniz zapta geçirildi.' },
+    { rol:'karsi', metin:'Sayın Hâkim, öncelikle dava şartı yönünden itirazımız var. Kira ilişkisinden kaynaklanan uyuşmazlıklarda arabuluculuğa başvuru dava şartıdır. Bu şartın yerine getirildiğine dair dosyada usulüne uygun bir belge bulunmadığı kanaatindeyiz; davanın usulden reddini talep ediyoruz.',
+      bekleyen:'Dava şartı itirazını karşılayın.',
+      ipucu:'Arabuluculuk son tutanağı 05.02.2027, dava 12.02.2027 tarihinde açılmış.',
+      anahtar:[{id:'kiraarabulucu',kelimeler:['arabulucu','arabuluculuk','dava şartı','son tutanak','05.02','anlaşmazlık']}],
+      secenekler:[
+        {metin:'İtiraz yerinde değildir. Kira ilişkisinden kaynaklanan uyuşmazlıklarda arabuluculuk dava şartı olup bu şart yerine getirilmiştir. Görüşme anlaşmazlıkla sonuçlanmış, son tutanak 05.02.2027 tarihinde düzenlenmiş ve dava 12.02.2027 tarihinde açılmıştır. Tutanak dosyadadır.',puanlar:['kiraarabulucu']},
+        {metin:'Arabuluculuk görüşmesi yapılmıştır Sayın Hâkim, tutanak dosyamızdadır.',puanlar:['kiraarabulucu']},
+        {metin:'Dava şartı bakımından bir eksiklik bulunmamaktadır.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, iddia karşısında belgeye dayanmanız gerekir. Hangi tarihli tutanağa dayanıyorsunuz?'}},
+      ],
+      tam:'Dava şartı yönünden eksiklik görülmedi, esasa geçiyoruz.' },
+    { rol:'hakim', metin:'Davacı vekili, tespit hükmünün hangi kira döneminden itibaren uygulanmasını istiyorsunuz? Bu talebinizin dayanağını tarihlerle açıklayın.',
+      bekleyen:'Hükmün hangi dönemden geçerli olacağını tarihlerle kurun.',
+      ipucu:'Yeni dönem 01.03.2027\'de başlıyor, ihtar 15.01.2027 tarihinde gönderilmiş. Aradaki süreye dikkat edin.',
+      anahtar:[{id:'ihtar',kelimeler:['ihtar','15.01','otuz gün','30 gün','01.03','yeni dönem','dönem başlangıcı']}],
+      secenekler:[
+        {metin:'Hükmün 01.03.2027 tarihinde başlayacak yeni kira döneminden itibaren uygulanmasını talep ediyoruz. Müvekkil, dönem başlangıcından otuz günden fazla bir süre önce, 15.01.2027 tarihinde ihtarname göndermiştir; bu nedenle tespit edilecek bedel yeni dönemden itibaren geçerli olacaktır.',puanlar:['ihtar']},
+        {metin:'Hükmün yeni kira döneminden itibaren uygulanmasını talep ediyoruz Sayın Hâkim.',puanlar:[]},
+        {metin:'Bu hususu mahkemenizin takdirine bırakıyoruz.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, bu takdire bırakılacak bir husus değil, tarihe bağlı bir sonuç. İhtar ve dönem tarihlerini açıklayın.'}},
+      ],
+      tam:'Beyanınız zapta geçirildi.' },
+    { rol:'karsi', metin:'Sayın Hâkim, kira artışı tüketici fiyat endeksi oranını aşamaz. Müvekkilimiz yasal artışı düzenli olarak ödemiştir. Davacının emsal iddiası bu sınırı aşmanın gerekçesi olamaz.',
+      bekleyen:'Artış sınırı savunmasına cevap verin.',
+      ipucu:'Sözleşme sekizinci yılında. Beş yılı aşan kira ilişkilerinde tespit davasında uygulanan ölçüt farklıdır.',
+      anahtar:[{id:'besyil',kelimeler:['beş yıl','5 yıl','sekizinci','hakkaniyet','emsal kira','endeksle bağlı değil','tüfe sınırı uygulanmaz']}],
+      secenekler:[
+        {metin:'Karşı tarafın dayandığı sınır, beş yılı aşan kira ilişkilerinde açılan tespit davalarında uygulanmaz. Taraflar arasındaki sözleşme sekizinci yılındadır. Bu durumda hâkim, emsal kira bedellerini ve kiralananın durumunu gözeterek hakkaniyete uygun bedeli belirler; endeks oranıyla bağlı değildir.',puanlar:['besyil']},
+        {metin:'Emsal kira bedelleri mevcut kiranın çok üzerindedir, artış sınırı bu dosyada uygulanamaz.',puanlar:['besyil']},
+        {metin:'Bu savunmayı kabul etmiyoruz Sayın Hâkim.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, karşı taraf bir hukuki dayanak ileri sürdü. Siz de hukuki dayanağınızı açıklamalısınız.'}},
+      ],
+      tam:'Beyanınız zapta geçirildi. Uygulanacak ölçüt karar aşamasında değerlendirilecektir.' },
+    { rol:'hakim', metin:'Davacı vekili, tespit talebinizi hangi delillerle ispat edeceksiniz? Delil ve ara karar taleplerinizi bildirin.',
+      bekleyen:'Delil taleplerinizi somutlaştırın.',
+      ipucu:'Emsal kira araştırması, mahallinde keşif ve bilirkişi incelemesi tespit davalarının üç ayağıdır.',
+      anahtar:[{id:'emsal',kelimeler:['emsal','keşif','bilirkişi','araştır','belediye','ticaret odası','emlak']}],
+      secenekler:[
+        {metin:'Taşınmazın bulunduğu bölgedeki emsal kira bedellerinin ilgili kurumlardan sorulmasını, mahallinde keşif yapılarak taşınmazın konumu ve niteliklerinin tespitini ve bilirkişi incelemesi yaptırılmasını talep ediyoruz.',puanlar:['emsal']},
+        {metin:'Bilirkişi incelemesi yapılmasını talep ediyoruz Sayın Hâkim.',puanlar:['emsal']},
+        {metin:'Delillerimiz dilekçemizde bildirilmiştir.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, ara karar kurabilmem için talebinizi burada açıkça bildirmeniz gerekiyor.'}},
+      ],
+      tam:'Delil talepleriniz zapta geçirildi, ara kararlar tesis edilecektir.' },
+    { rol:'hakim', metin:'Davacı vekili, son sözünüzü alıyorum.',
+      bekleyen:'Kapanış beyanınızı yapın.',
+      ipucu:'Talebinizi ve hükmün uygulanacağı dönemi birlikte söyleyin.',
+      anahtar:[{id:'esas',kelimeler:['tespit','talep ediyoruz','yeni dönem','01.03','hakkaniyet','emsal']}],
+      secenekler:[
+        {metin:'Keşif ve bilirkişi incelemesi sonucunda belirlenecek emsal bedel üzerinden, 01.03.2027 tarihinde başlayacak dönemden itibaren geçerli olmak üzere kira bedelinin hakkaniyete uygun biçimde tespitine karar verilmesini talep ediyoruz.',puanlar:['esas']},
+        {metin:'Kira bedelinin emsallere uygun olarak tespitini talep ediyoruz.',puanlar:['esas']},
+        {metin:'Beyanlarımız dilekçemizdedir.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, son sözü sözlü olarak alıyorum.'}},
+      ],
+      tam:'Beyanınız alındı, duruşma bitirilmiştir.' },
+  ],
+},
+
+/* ============================================= ASLİYE CEZA · SANIK MÜDAFİİ */
+{
+  id: 'ceza-davali-durusma', mahkeme: 'ceza', taraf: 'davali',
+  ad: 'Duruşma', alt: 'Sorgu, savunma ve esas hakkında beyan',
+  sifat: 'Sanık müdafii', giris: 'Duruşma · Ankara 9. Asliye Ceza Mahkemesi',
+  puanlar: [
+    { id:'haklar',     ad:'Sanığın haklarını ve lehe delillerin toplanmasını talep etmek' },
+    { id:'uzlasma',    ad:'Uzlaştırma usulünün işletilip işletilmediğini gündeme getirmek' },
+    { id:'rapor',      ad:'Adli raporun niteliğini ve sonucunu değerlendirmek' },
+    { id:'tahrik',     ad:'Savunmayı hukuki bir temele oturtmak' },
+    { id:'cezatanik',  ad:'Tanığın mağdurla ilişkisini tutanağa geçirtmek' },
+    { id:'cezaesas',   ad:'Esas hakkındaki savunmayı toparlamak' },
+  ],
+  notlar: {
+    haklar:'Duruşmanın başında, olay yerindeki güvenlik kamerası kayıtlarının getirtilmesini talep etmek gerekiyordu. Lehe delillerin toplanmasını istemek sanığın hakkıdır ve bu dosyada kayıtlar henüz getirtilmemiş.',
+    uzlasma:'Kasten yaralama uzlaştırma kapsamındaki suçlardandır ve uzlaştırma bir kovuşturma şartıdır. Dosyanın uzlaştırma bürosuna gönderilip gönderilmediğini sormak müdafinin ilk işlerinden biridir.',
+    rapor:'Adli raporda yaralanmanın basit tıbbi müdahale ile giderilebilecek nitelikte olduğu belirtilmiş. Bu tespit, suçun takibini şikâyete bağlı hâle getirir; şikâyetten vazgeçme ihtimalini de gündeme getirir.',
+    tahrik:'Müvekkiliniz önce itildiğini söylüyor. Bu beyanı hukuki bir temele oturtmadan savunma yapmak, sadece olayı anlatmak olur. Haksız tahrik ve meşru savunma ayrı kurumlardır, hangisine dayandığınızı söylemelisiniz.',
+    cezatanik:'Tanığın mağdurla yakınlığı beyanının değerlendirilmesinde önem taşır. İtiraz etmeseniz bile bu ilişkinin tutanağa geçmesini istemek gerekir.',
+    cezaesas:'Esas hakkındaki savunmada talebinizi net söyleyin. Hükmün açıklanmasının geri bırakılması kurumu Anayasa Mahkemesi kararıyla iptal edilmiştir; bu yönde bir talep artık yerinde değildir.',
+  },
+  asamalar: [
+    { rol:'hakim', metin:'Duruşmayı açıyorum. Sanık ve müdafii hazır, katılan ve vekili hazır. Sanığın kimlik tespiti yapıldı. Müdafi, sorguya geçmeden önce bir talebiniz var mı?',
+      bekleyen:'Sorgu öncesi taleplerinizi bildirin.',
+      ipucu:'Olay yerinde güvenlik kamerası var ama kayıtlar dosyaya getirtilmemiş. Lehe delillerin toplanmasını istemek hakkınız.',
+      anahtar:[{id:'haklar',kelimeler:['kamera','kayıt','celb','getirtil','lehe delil','görüntü','talep ediyoruz']}],
+      secenekler:[
+        {metin:'Sayın Hâkim, olay yerinde güvenlik kamerası bulunmakta ancak kayıtlar dosyaya getirtilmemiştir. Müvekkilin lehine olan bu delilin ilgili yerden celbini talep ediyoruz. Ayrıca müvekkile hakları hatırlatılarak sorgusunun yapılmasını talep ederiz.',puanlar:['haklar']},
+        {metin:'Kamera kayıtlarının getirtilmesini talep ediyoruz Sayın Hâkim.',puanlar:['haklar']},
+        {metin:'Bir talebimiz yoktur Sayın Hâkim, sorguya geçilebilir.',puanlar:[],yanlis:{rol:'hakim',metin:'Müdafi, dosyada toplanmamış delil olduğunu görüyorum. Bu konuda bir talebiniz gerçekten yok mu? Tekrar soruyorum.'}},
+      ],
+      tam:'Talebiniz zapta geçirildi, kayıtların celbine karar verilecektir.' },
+    { rol:'hakim', metin:'Müdafi, bu dosyada izlenmesi gereken bir usul bakımından söyleyeceğiniz var mı? Soruşturma evrakını inceledim.',
+      bekleyen:'Kovuşturma şartı bakımından beyanda bulunun.',
+      ipucu:'Kasten yaralama, uzlaştırma kapsamındaki suçlardandır ve uzlaştırma bir kovuşturma şartıdır.',
+      anahtar:[{id:'uzlasma',kelimeler:['uzlaş','uzlaştırma','kovuşturma şartı','uzlaştırma bürosu','uzlaştırmacı']}],
+      secenekler:[
+        {metin:'Sayın Hâkim, isnat edilen suç uzlaştırma kapsamındadır ve uzlaştırma bir kovuşturma şartıdır. Dosyanın uzlaştırma bürosuna gönderilip gönderilmediği, gönderilmişse sonucunun ne olduğu hususunun öncelikle değerlendirilmesini talep ediyoruz.',puanlar:['uzlasma']},
+        {metin:'Dosyanın uzlaştırmaya gönderilip gönderilmediğinin sorulmasını talep ediyoruz.',puanlar:['uzlasma']},
+        {metin:'Usule ilişkin bir beyanımız yoktur.',puanlar:[],yanlis:{rol:'hakim',metin:'Müdafi, isnat edilen suçun niteliğine bakın. Kovuşturma şartı bakımından bir hususun gündeme gelip gelmediğini değerlendirin.'}},
+      ],
+      tam:'Beyanınız zapta geçirildi, uzlaştırma evrakı incelenecektir.' },
+    { rol:'karsi', metin:'Sayın Hâkim, müvekkilim olay günü sanık tarafından darp edilmiştir. Adli rapor dosyadadır. Sanığın cezalandırılmasını talep ediyoruz.',
+      bekleyen:'Adli raporu değerlendirin.',
+      ipucu:'Raporda yaralanmanın basit tıbbi müdahale ile giderilebilecek nitelikte olduğu yazıyor. Bunun usule etkisi var.',
+      anahtar:[{id:'rapor',kelimeler:['basit tıbbi müdahale','şikayete bağlı','şikâyete bağlı','rapor','nitelik','takibi şikayete']}],
+      secenekler:[
+        {metin:'Adli raporda yaralanmanın basit tıbbi müdahale ile giderilebilecek nitelikte olduğu belirtilmiştir. Bu nitelikteki eylemde soruşturma ve kovuşturma şikâyete bağlıdır. Bu husus hem uzlaştırma hem de şikâyetten vazgeçme bakımından önem taşımaktadır.',puanlar:['rapor']},
+        {metin:'Adli rapora göre yaralanma basit tıbbi müdahale ile giderilebilecek niteliktedir Sayın Hâkim.',puanlar:['rapor']},
+        {metin:'Raporun içeriğine bir diyeceğimiz yoktur.',puanlar:[],yanlis:{rol:'hakim',metin:'Müdafi, raporun içeriği müvekkiliniz lehine bir sonuç doğurabilir. Değerlendirmenizi istiyorum.'}},
+      ],
+      tam:'Beyanınız zapta geçirildi.' },
+    { rol:'hakim', metin:'Sanığın sorgusu yapıldı, olayda kendisinin önce itildiğini beyan etti. Müdafi, savunmanızı alıyorum.',
+      bekleyen:'Savunmanızı hukuki bir temele oturtun.',
+      ipucu:'Önce itilme iddiası tek başına savunma değildir. Haksız tahrik mi, meşru savunma mı? Hangisine dayandığınızı söylemelisiniz.',
+      anahtar:[{id:'tahrik',kelimeler:['haksız tahrik','meşru savunma','meşru müdafaa','tahrik altında','saldırıyı savma']}],
+      secenekler:[
+        {metin:'Müvekkil olaya ilk olarak maruz kalan taraftır. Öncelikle eylemin meşru savunma kapsamında değerlendirilmesini, kabul anlamına gelmemek kaydıyla, en azından haksız tahrik hükümlerinin uygulanmasını talep ediyoruz. Kamera kayıtları bu hususu aydınlatacaktır.',puanlar:['tahrik']},
+        {metin:'Müvekkil haksız tahrik altında hareket etmiştir Sayın Hâkim.',puanlar:['tahrik']},
+        {metin:'Müvekkil olayda kendisinin itildiğini beyan etmiştir, biz de bu beyana katılıyoruz.',puanlar:[],yanlis:{rol:'hakim',metin:'Müdafi, olayın anlatımı savunma değildir. Hangi hukuki kuruma dayandığınızı belirtin.'}},
+      ],
+      tam:'Savunmanız zapta geçirildi.' },
+    { rol:'karsi', metin:'Sayın Hâkim, olayı baştan sona gören bir tanığımız var, dinlenmesini talep ediyoruz. Tanık mağdurun kayınbiraderidir ancak olayı bizzat görmüştür.',
+      bekleyen:'Tanık talebine karşı tutumunuzu belirleyin.',
+      ipucu:'Tanıklıktan çekinme hakkı ayrı bir konu. Siz, yakınlığın beyanın değerlendirilmesinde gözetilmesini isteyebilirsiniz.',
+      anahtar:[{id:'cezatanik',kelimeler:['yakın','akraba','kayınbirader','ilişki','çekinme','taraflı','değerlendirilmesi']}],
+      secenekler:[
+        {metin:'Tanığın dinlenmesine itirazımız yoktur. Ancak tanığın mağdurun yakını olduğunun ve beyanının bu ilişki gözetilerek değerlendirilmesi gerektiğinin tutanağa geçirilmesini, ayrıca tanıklıktan çekinme hakkının kendisine hatırlatılmasını talep ediyoruz.',puanlar:['cezatanik']},
+        {metin:'Tanığın mağdurun yakını olduğunu, beyanının bu çerçevede değerlendirilmesi gerektiğini beyan ederiz.',puanlar:['cezatanik']},
+        {metin:'Tanık dinlenebilir, bir itirazımız yoktur.',puanlar:[],yanlis:{rol:'hakim',metin:'Müdafi, tanığın mağdurla yakınlığı açıklandı. Bu konuda bir beyanda bulunmak istemiyor musunuz?'}},
+      ],
+      tam:'Beyanınız zapta geçirildi, tanığa çekinme hakkı hatırlatılacaktır.' },
+    { rol:'hakim', metin:'Müdafi, esas hakkındaki savunmanızı alıyorum. Talebiniz nedir?',
+      bekleyen:'Esas hakkındaki savunmanızı yapın.',
+      ipucu:'Önce beraat, olmazsa lehe hükümler. Güncel olmayan kurumlara dayanmamaya dikkat edin.',
+      anahtar:[{id:'cezaesas',kelimeler:['beraat','lehe','tahrik','meşru savunma','takdiri indirim','ceza verilmesine yer olmadığı']}],
+      secenekler:[
+        {metin:'Öncelikle müvekkilin beraatine, aksi kanaatte iseniz eylemin meşru savunma kapsamında değerlendirilmesine, bu da kabul görmezse haksız tahrik ve takdiri indirim hükümlerinin uygulanmasına karar verilmesini talep ediyoruz. Kamera kayıtları gelmeden karar verilmemesini ayrıca talep ederiz.',puanlar:['cezaesas']},
+        {metin:'Müvekkilin beraatine karar verilmesini talep ediyoruz Sayın Hâkim.',puanlar:['cezaesas']},
+        {metin:'Hükmün açıklanmasının geri bırakılmasına karar verilmesini talep ediyoruz.',puanlar:[],yanlis:{rol:'hakim',metin:'Müdafi, hükmün açıklanmasının geri bırakılması kurumu Anayasa Mahkemesi kararıyla iptal edilmiştir. Bu yönde bir talepte bulunamazsınız; savunmanızı yeniden ifade edin.'}},
+      ],
+      tam:'Savunmanız alındı. Dosya, eksik hususların tamamlanması için başka güne bırakılmıştır.' },
+  ],
+},
+
+/* ================================================ İDARE · DAVACI · DURUŞMA */
+{
+  id: 'idare-davaci-durusma', mahkeme: 'idare', taraf: 'davaci',
+  ad: 'Duruşma', alt: 'Talep üzerine yapılan duruşma',
+  sifat: 'Davacı vekili', giris: 'Duruşma · Ankara 4. İdare Mahkemesi',
+  puanlar: [
+    { id:'unsur',         ad:'İşlemin hangi unsurları bakımından hukuka aykırı olduğunu belirtmek' },
+    { id:'idaresure',     ad:'Süre itirazını başvuru tarihleriyle karşılamak' },
+    { id:'idaresavunma',  ad:'Savunma alınmadan disiplin cezası verilemeyeceğini ileri sürmek' },
+    { id:'zamanasimi',    ad:'Disiplin soruşturmasındaki süreleri gündeme getirmek' },
+    { id:'idareesas',     ad:'İptal ve yürütmeye ilişkin talebi toparlamak' },
+  ],
+  notlar: {
+    unsur:'İptal davasında işlemin yetki, şekil, sebep, konu ve maksat unsurlarından hangileri bakımından hukuka aykırı olduğunu söylemek gerekir. "Hukuka aykırıdır" demek tek başına yetmez.',
+    idaresure:'İdare mahkemesinde dava açma süresi altmış gündür. Üst makama yapılan başvuru işlemeye başlamış süreyi durdurur. Ceza 10.09.2026\'da tebliğ, 16.09.2026\'da itiraz, ret kararı 28.10.2026\'da tebliğ, dava 15.11.2026\'da açılmış: süre korunmuş.',
+    idaresavunma:'Memur hakkında savunması alınmadan disiplin cezası verilemez ve savunma için en az yedi gün süre tanınması gerekir. Dosyada savunma alındığına dair belge yok; bu dosyanın en güçlü noktası.',
+    zamanasimi:'Disiplin hukukunda soruşturmaya başlama ve ceza verme bakımından süreler vardır. Bu sürelerin geçip geçmediğini sorgulatmak, savunma hakkı iddiasının yanında ikinci bir dayanak sağlar.',
+    idareesas:'İptal talebinin yanında yürütmenin durdurulması talebinizi de yinelemek ve cezanın özlük dosyasına etkisini belirtmek gerekir.',
+  },
+  asamalar: [
+    { rol:'hakim', metin:'Duruşmayı açıyorum. Duruşma davacı talebi üzerine yapılmaktadır. Davacı vekili, dava konusu işlemi ve iptal gerekçelerinizi açıklayın.',
+      bekleyen:'İşlemin hangi unsurları bakımından hukuka aykırı olduğunu söyleyin.',
+      ipucu:'İdari işlemin unsurları: yetki, şekil, sebep, konu, maksat. Bu dosyada hangileri sakat?',
+      anahtar:[{id:'unsur',kelimeler:['şekil','sebep','unsur','yetki','maksat','konu bakımından','usul yönünden']}],
+      secenekler:[
+        {metin:'Dava konusu, müvekkile verilen kınama cezası ve itirazın reddine ilişkin işlemdir. İşlem, savunma usulüne uyulmaması nedeniyle şekil unsuru, isnada dayanak somut bilgi bulunmaması nedeniyle de sebep unsuru bakımından hukuka aykırıdır. Her iki işlemin de iptalini talep ediyoruz.',puanlar:['unsur']},
+        {metin:'Müvekkile verilen kınama cezası hukuka aykırıdır, iptalini talep ediyoruz.',puanlar:[]},
+        {metin:'Dava dilekçemizdeki gerekçelerimizi tekrar ederiz.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, duruşma talebinde bulunan sizsiniz. Gerekçelerinizi sözlü olarak açıklamanızı bekliyorum.'}},
+      ],
+      tam:'Beyanınız zapta geçirildi.' },
+    { rol:'karsi', metin:'Sayın Başkan, davalı idare olarak öncelikle süre itirazımız vardır. Dava konusu disiplin cezası 10.09.2026 tarihinde tebliğ edilmiştir. Dava ise 15.11.2026 tarihinde açılmıştır. Davanın süre aşımı nedeniyle reddini talep ediyoruz.',
+      bekleyen:'Süre itirazını karşılayın.',
+      ipucu:'Müvekkil 16.09.2026\'da itiraz etmiş, ret kararı 28.10.2026\'da tebliğ edilmiş. Üst makama başvurunun süreye etkisini düşünün.',
+      anahtar:[{id:'idaresure',kelimeler:['itiraz','durdur','altmış','60 gün','28.10','16.09','üst makam','yeniden işlemeye']}],
+      secenekler:[
+        {metin:'İtiraz yerinde değildir. Müvekkil, cezanın tebliğinden sonra 16.09.2026 tarihinde itiraz etmiştir; üst makama yapılan bu başvuru işlemeye başlamış dava açma süresini durdurur. İtirazın reddine ilişkin karar 28.10.2026 tarihinde tebliğ edilmiş, dava 15.11.2026 tarihinde, altmış günlük süre içinde açılmıştır.',puanlar:['idaresure']},
+        {metin:'Dava süresinde açılmıştır Sayın Başkan, müvekkil önce idareye itiraz etmiştir.',puanlar:['idaresure']},
+        {metin:'Süre aşımı bulunmamaktadır.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, itiraz karşısında tarihlere dayanmanız gerekir. Başvuru ve tebliğ tarihlerini açıklayın.'}},
+      ],
+      tam:'Süre itirazı yerinde görülmedi, esasa geçiyoruz.' },
+    { rol:'hakim', metin:'Davacı vekili, disiplin soruşturmasının yürütülüş biçimine ilişkin bir iddianız var mı? Soruşturma dosyasını inceledim.',
+      bekleyen:'Savunma hakkı iddianızı ortaya koyun.',
+      ipucu:'Dosyada müvekkilin savunmasının alındığına dair belge yok. Bu, disiplin hukukunda sonuç doğuran bir eksikliktir.',
+      anahtar:[{id:'idaresavunma',kelimeler:['savunma','savunması alınmadan','yedi gün','7 gün','savunma hakkı','belge bulunmamakta']}],
+      secenekler:[
+        {metin:'Soruşturma dosyasında müvekkilin savunmasının alındığına dair hiçbir belge bulunmamaktadır. Memur hakkında savunması alınmadan disiplin cezası verilemez ve savunma için en az yedi günlük süre tanınması gerekir. Bu eksiklik tek başına işlemin iptalini gerektirir.',puanlar:['idaresavunma']},
+        {metin:'Müvekkilin savunması alınmadan ceza verilmiştir Sayın Başkan.',puanlar:['idaresavunma']},
+        {metin:'Soruşturmanın yürütülüşüne ilişkin ayrıca bir iddiamız bulunmamaktadır.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, soruşturma dosyasında dikkatinizi çeken bir eksiklik yok mu? Yeniden incelemenizi öneririm.'}},
+      ],
+      tam:'Beyanınız zapta geçirildi. Davalı idareden bu konuda açıklama istenecektir.' },
+    { rol:'karsi', metin:'Sayın Başkan, soruşturma mevzuata uygun yürütülmüştür. Soruşturmacı raporu dosyadadır ve isnat edilen fiil raporla sabittir. Davanın reddini talep ediyoruz.',
+      bekleyen:'İdarenin savunmasına karşı beyanda bulunun.',
+      ipucu:'Savunma eksikliğinin yanında, soruşturmanın ne zaman başladığı ve cezanın ne zaman verildiği de sorgulanabilir.',
+      anahtar:[{id:'zamanasimi',kelimeler:['süre','zamanaşımı','ne zaman başla','soruşturmaya başlama','bir ay','bir yıl','tarih']}],
+      secenekler:[
+        {metin:'Soruşturmacı raporu, savunma alınmamış olmasının yarattığı sakatlığı gidermez. Ayrıca fiilin öğrenildiği tarih ile soruşturmaya başlandığı tarih ve ceza verilme tarihinin dosyaya açıkça kazandırılmasını, disiplin hukukundaki sürelerin geçip geçmediğinin bu yolla denetlenmesini talep ediyoruz.',puanlar:['zamanasimi']},
+        {metin:'Soruşturmanın hangi tarihte başladığının idareden sorulmasını talep ediyoruz Sayın Başkan.',puanlar:['zamanasimi']},
+        {metin:'Bu beyanı kabul etmiyoruz.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, kabul etmemek bir dayanak değildir. İleri sürdüğünüz somut bir hukuka aykırılık var mı?'}},
+      ],
+      tam:'Talebiniz zapta geçirildi, idareden bilgi istenecektir.' },
+    { rol:'hakim', metin:'Davacı vekili, son sözünüzü alıyorum. Talebinizi açıklayın.',
+      bekleyen:'Kapanış beyanınızı yapın.',
+      ipucu:'İptal talebinizin yanında yürütmenin durdurulması talebinizi de yineleyin.',
+      anahtar:[{id:'idareesas',kelimeler:['iptal','yürütmenin durdurulması','özlük','talep ediyoruz','kaldırılması']}],
+      secenekler:[
+        {metin:'Savunma alınmadan tesis edilen disiplin cezasının ve itirazın reddine ilişkin işlemin iptalini, telafisi güç zarar doğduğundan yürütmenin durdurulmasını ve cezanın müvekkilin özlük dosyasından kaldırılmasını talep ediyoruz.',puanlar:['idareesas']},
+        {metin:'Dava konusu işlemlerin iptalini talep ediyoruz Sayın Başkan.',puanlar:['idareesas']},
+        {metin:'Beyanlarımız dilekçemizdedir.',puanlar:[],yanlis:{rol:'hakim',metin:'Vekil, duruşmayı siz talep ettiniz. Son sözünüzü sözlü olarak alıyorum.'}},
+      ],
+      tam:'Beyanınız alındı. Dosya karara bırakılmıştır.' },
+  ],
+}
+);
+
+/* Kendi dosyam modu — girilen bilgilerden duruşma kurulur.
+   Girilen hiçbir bilgi cihazdan çıkmaz; bu dosya tek başına, çevrim dışı çalışır. */
+PV_SEN.ozel = {
+
+  alanlar: [
+    { id:'tur',    ad:'Dava türü',               ipucu:'Örn. alacak davası, boşanma, iptal davası', zorunlu:true,  satir:1 },
+    { id:'mah',    ad:'Mahkeme',                 ipucu:'Örn. Ankara 3. Asliye Hukuk Mahkemesi',      zorunlu:true,  satir:1 },
+    { id:'sifat',  ad:'Sıfatınız',               ipucu:'Örn. davacı vekili, sanık müdafii',          zorunlu:true,  satir:1 },
+    { id:'talep',  ad:'Talebiniz',               ipucu:'Bu duruşmada neyi istiyorsunuz? Tek cümlede yazın.', zorunlu:true, satir:2 },
+    { id:'karsi',  ad:'Karşı tarafın temel iddiası', ipucu:'Size karşı ileri sürülen en güçlü argüman nedir?', zorunlu:true, satir:2 },
+    { id:'tarih',  ad:'Kritik tarih veya süre',  ipucu:'Örn. tebligat 12.03.2026, dava 02.04.2026',  zorunlu:false, satir:2 },
+    { id:'delil',  ad:'En güçlü deliliniz',      ipucu:'Hangi belge, tanık veya tespit lehinize?',   zorunlu:false, satir:2 },
+    { id:'zayif',  ad:'Dosyanın zayıf noktası',  ipucu:'Karşı taraf nereye vurursa zorlanırsınız?',  zorunlu:true,  satir:2 },
+  ],
+
+  puanlar: [
+    { id:'oTalep', ad:'Talebi net ve somut biçimde ifade etmek' },
+    { id:'oUsul',  ad:'Usule ilişkin hususları (dava şartı, süre, yetki) değerlendirmek' },
+    { id:'oKarsi', ad:'Karşı tarafın iddiasını doğrudan karşılamak' },
+    { id:'oDelil', ad:'Delilleri ve delil taleplerini somutlaştırmak' },
+    { id:'oZayif', ad:'Dosyanın zayıf noktasına cevap vermek' },
+    { id:'oEsas',  ad:'Esas hakkındaki beyanı toparlamak' },
+  ],
+
+  notlar: {
+    oTalep:'Hâkim açılışta talebi sorar. "Dilekçemizi tekrar ederiz" demek yerine talebi tek cümlede, somut olarak söylemek duruşmanın tonunu belirler.',
+    oUsul:'Dava şartları, süreler, görev ve yetki duruşmanın ilk gündemidir. Lehinize olan usul noktasını siz söylemezseniz karşı taraf aleyhinize kullanır.',
+    oKarsi:'Karşı tarafın en güçlü iddiasını geçiştirmek, hâkimin zihninde o iddiayı cevapsız bırakır. Doğrudan ve kendi cümlelerinizle karşılamak gerekir.',
+    oDelil:'Delil talepleri duruşmada sözlü olarak bildirilmelidir. "Delillerimiz dilekçemizdedir" demek ara karar kurulmasını sağlamaz.',
+    oZayif:'Zayıf noktanızı kendiniz girdiniz; duruşmada da oradan vuruldunuz. Zayıf nokta geçiştirilmez, önceden hazırlanmış bir cevapla karşılanır.',
+    oEsas:'Esas hakkındaki beyan dosyanın özetidir. Talep, dayanak ve delil üçlüsünü tek beyanda toplamak gerekir.',
+  },
+
+  /* {alan} yer tutucuları girilen bilgiyle doldurulur */
+  asamalar: [
+    { rol:'hakim', puan:'oTalep',
+      metin:'Duruşmayı açıyorum. {mah} · {tur}. Taraf teşhisi yapıldı. {sifat} sıfatıyla hazır bulunuyorsunuz. Talebinizi alıyorum.',
+      bekleyen:'Açılış beyanınızı yapın ve talebinizi somut olarak ortaya koyun.',
+      ipucu:'Talebinizi tek cümlede, somut biçimde söyleyin. Girdiğiniz talep: {talep}',
+      kelimeler:['talep ediyoruz','talep ederiz','karar verilmesini','istiyoruz','kabulüne'],
+      sablon:'Sayın Hâkim, {tur} kapsamında {sifat} olarak hazır bulunuyoruz. Talebimiz şudur: {talep}. Bu talebimizin dayanaklarını duruşma boyunca açıklayacağız.',
+      zayifSik:'Dava dilekçemizi tekrar ederiz Sayın Hâkim.',
+      zayifCevap:{ rol:'hakim', metin:'Vekil, dilekçeyi tekrar etmek beyan değildir. Talebinizi sözlü olarak açıklamanızı istiyorum.' },
+      tam:'Talebiniz zapta geçirildi.' },
+
+    { rol:'hakim', puan:'oUsul',
+      metin:'Usule geçiyorum. Dava şartları, süre, görev ve yetki bakımından bu dosyada değerlendirilmesini istediğiniz bir husus var mı? Varsa dayanağınızı tarihleriyle açıklayın.',
+      bekleyen:'Usule ilişkin beyanınızı yapın.',
+      ipucu:'Girdiğiniz kritik tarih: {tarih}. Bu tarihin usul bakımından ne anlama geldiğini söyleyin.',
+      kelimeler:['dava şartı','süre','süresinde','yetki','görev','arabulucu','zamanaşımı','hak düşürücü','tebliğ','başvuru'],
+      sablon:'Sayın Hâkim, usule ilişkin olarak şu hususu arz ederiz: {tarih}. Bu tarihler itibarıyla dava şartları yerine getirilmiş ve dava süresinde açılmıştır. Usule ilişkin bir eksiklik bulunmamaktadır.',
+      zayifSik:'Usule ilişkin bir beyanımız yoktur Sayın Hâkim.',
+      zayifCevap:{ rol:'hakim', metin:'Vekil, usul duruşmanın ilk gündemidir. Lehinize olan bir hususu burada söylemezseniz sonradan ileri sürmeniz zorlaşabilir. Tekrar soruyorum.' },
+      tam:'Beyanınız zapta geçirildi, usule ilişkin eksiklik görülmedi.' },
+
+    { rol:'karsi', puan:'oKarsi',
+      metin:'Sayın Hâkim, esasa ilişkin olarak şunu arz ederiz: {karsi} Bu nedenle karşı tarafın talebinin reddini istiyoruz.',
+      bekleyen:'Karşı tarafın iddiasını doğrudan karşılayın.',
+      ipucu:'Bu, dosyanıza karşı ileri sürülen en güçlü argüman. Geçiştirmeyin, doğrudan cevap verin.',
+      kelimeler:[],
+      ortusme:'karsi',
+      sablon:'Karşı tarafın bu iddiasını kabul etmiyoruz. İddia, dosyadaki olgularla bağdaşmamaktadır ve aşağıda açıklayacağımız delillerle çürütülecektir. Bu hususta beyanlarımız şöyledir: ',
+      zayifSik:'Karşı tarafın beyanlarını kabul etmiyoruz.',
+      zayifCevap:{ rol:'karsi', metin:'Sayın Hâkim, karşı taraf iddiamıza somut bir cevap vermemiştir. İddiamızın kabul edilmiş sayılmasını talep ediyoruz.' },
+      tam:'Beyanınız zapta geçirildi.' },
+
+    { rol:'hakim', puan:'oDelil',
+      metin:'İddianızı hangi delillerle ispat edeceksiniz? Delil ve ara karar taleplerinizi bildirin.',
+      bekleyen:'Delillerinizi ve taleplerinizi somutlaştırın.',
+      ipucu:'Girdiğiniz en güçlü delil: {delil}. Buna ek olarak celp, keşif, bilirkişi veya tanık talebiniz var mı?',
+      kelimeler:['delil','belge','tanık','bilirkişi','keşif','celb','celp','ibraz','kayıt','rapor','inceleme'],
+      sablon:'İddiamızı şu delille ispat edeceğiz: {delil}. Ayrıca bu hususun aydınlatılması için ilgili kayıt ve belgelerin ilgili yerlerden celbini, gerekirse bilirkişi incelemesi yapılmasını talep ediyoruz.',
+      zayifSik:'Delillerimiz dilekçemizde bildirilmiştir Sayın Hâkim.',
+      zayifCevap:{ rol:'hakim', metin:'Vekil, ara karar kurabilmem için talebinizi duruşmada açıkça bildirmeniz gerekiyor.' },
+      tam:'Delil talepleriniz zapta geçirildi.' },
+
+    { rol:'karsi', puan:'oZayif',
+      metin:'Sayın Hâkim, karşı tarafın üzerinde durmadığı belirleyici bir husus var: {zayif} Bu hususun dosyada açıklığa kavuşturulmasını talep ediyoruz.',
+      bekleyen:'Dosyanızın zayıf noktası gündeme geldi. Cevap verin.',
+      ipucu:'Bu noktayı siz kendiniz zayıf olarak işaretlediniz. Hazırlıksız yakalanmamak için burada net bir cevap üretmelisiniz.',
+      kelimeler:[],
+      ortusme:'zayif',
+      sablon:'Sayın Hâkim, karşı tarafın değindiği husus dosyada açıklanabilir niteliktedir. Şu gerekçelerle bu hususun müvekkil aleyhine sonuç doğurmayacağını arz ederiz: ',
+      zayifSik:'Bu hususun dosyayla ilgisi bulunmamaktadır.',
+      zayifCevap:{ rol:'hakim', metin:'Vekil, karşı taraf somut bir noktaya işaret etti. İlgisiz demek cevap değildir, bu hususu açıklamanızı bekliyorum.' },
+      tam:'Beyanınız zapta geçirildi.' },
+
+    { rol:'hakim', puan:'oEsas',
+      metin:'Son sözünüzü alıyorum. Talebinizi ve dayanaklarınızı özetleyin.',
+      bekleyen:'Esas hakkındaki beyanınızı yapın.',
+      ipucu:'Talep, dayanak ve delil. Üçünü tek beyanda toparlayın.',
+      kelimeler:['talep ediyoruz','karar verilmesini','kabulüne','reddine','netice','sonuç olarak'],
+      sablon:'Sonuç olarak: {talep}. Bu talebimiz {delil} ile desteklenmektedir. Karşı tarafın iddiaları yerinde değildir. Talebimizin kabulüne karar verilmesini arz ve talep ederiz.',
+      zayifSik:'Beyanlarımız dilekçemizde mevcuttur.',
+      zayifCevap:{ rol:'hakim', metin:'Vekil, duruşmada sözlü beyan esastır. Son sözünüzü burada almak istiyorum.' },
+      tam:'Beyanınız alındı, duruşma bitirilmiştir.' },
+  ],
+};
+
+/* ══ KURGUSAL DURUŞMA — motor ═══════════════════════════════════════
+   Senaryo verisi PV_SEN içinde. Cevaplar önceden yazılmıştır; bu sürüm
+   canlı bir dil modeline bağlı değildir ve girilen hiçbir metin cihazdan
+   çıkmaz. Yalnızca sonuç puanı prova_kayitlari tablosuna yazılır.
+   Canlı sürüme geçerken değişecek tek yer pvDegerlendir() fonksiyonudur.
+   ═══════════════════════════════════════════════════════════════════ */
+
+var PV_LIMIT = 20            // kullanıcı başına aylık prova hakkı
+var PV_ISRAR = 2             // kaç ısrardan sonra hâkim geçer
+var pvSecim = { kaynak:'hazir', mahkeme:'is', taraf:'davaci', durusma:null, dava:null }
+var pvD = null, pvAdim = 0, pvDeneme = 0, pvYakalanan = {}, pvKilit = false
+var pvSecili = null, pvSakli = null, pvBasZaman = 0, pvAyAdet = null
+var PV_HARF = ['A','B','C','D']
+var PV_ROLAD = { hakim:'Hâkim', karsi:'Karşı taraf vekili', siz:'Siz' }
+var PV_ROLKI = { hakim:'HK', karsi:'KV', siz:'SZ' }
+
+var PV_KAYNAK = [
+  { id:'hazir', ad:'Hazır senaryo',      alt:'Dört yargı kolunda kurgusal dosya' },
+  { id:'dosya', ad:'Sistemdeki dosyam',  alt:'Davalarınızdan birini seçin' },
+  { id:'ozel',  ad:'Bilgileri elle gir', alt:'Sistemde olmayan bir dosya' },
+]
+
+function pvEl(id){ return document.getElementById(id) }
+
+/* Türkçe güvenli küçük harf: 'İ'.toLowerCase() araya U+0307 koyar */
+function pvSade(s){
+  return (s||'').replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase().replace(/\u0307/g,'')
+}
+function pvDolu(s, v){
+  return String(s||'').replace(/\{(\w+)\}/g, function(_,k){
+    return (v[k] && String(v[k]).trim()) || '—' })
+}
+function pvKelimeler(s){
+  return pvSade(s).replace(/[^a-zçğıöşü0-9\s]/g,' ').split(/\s+/)
+                  .filter(function(w){ return w.length >= 4 })
+}
+function pvOrtusuyor(beyan, kaynak){
+  var k = pvKelimeler(kaynak), g = {}, n = 0
+  pvKelimeler(beyan).forEach(function(w){ g[w] = 1 })
+  k.forEach(function(w){ if(g[w]) n++ })
+  return n >= 2
+}
+
+/* ── PANEL AÇILIŞI ────────────────────────────────────────────── */
+async function provaAc(){
+  pvEl('pv-kurulum').style.display = ''
+  pvEl('pv-durusma').style.display = 'none'
+  pvEl('pv-rapor').style.display   = 'none'
+  pvKurulumCiz()
+  pvGecmisYukle()
+  pvLimitYukle()
+}
+
+async function pvLimitYukle(){
+  var e = pvEl('pv-limit')
+  try{
+    var r = await window.sb.rpc('prova_ay_sayisi')
+    if(r.error) throw r.error
+    pvAyAdet = parseInt(r.data, 10) || 0
+    var kalan = Math.max(0, PV_LIMIT - pvAyAdet)
+    e.textContent = 'Bu ay ' + pvAyAdet + ' prova yaptınız, ' + kalan + ' hakkınız kaldı.'
+    pvEl('pv-baslat').disabled = kalan <= 0
+    if(kalan <= 0) e.textContent += ' Yeni ayda sıfırlanır.'
+  }catch(err){ pvAyAdet = null; e.textContent = '' }
+}
+
+async function pvGecmisYukle(){
+  var e = pvEl('pv-gecmis')
+  try{
+    var r = await window.sb.rpc('prova_son', { adet: 8 })
+    if(r.error) throw r.error
+    var l = r.data || []
+    if(!l.length){ e.textContent = 'Henüz prova kaydınız yok.'; return }
+    e.innerHTML = l.map(function(p){
+      var t = new Date(p.created_at).toLocaleDateString('tr-TR',
+              { day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit' })
+      var or = p.toplam ? Math.round(p.puan / p.toplam * 100) : 0
+      var rk = or >= 80 ? 'var(--green)' : (or >= 50 ? 'var(--amber)' : 'var(--red)')
+      return '<div style="display:flex;gap:10px;align-items:center;padding:8px 0;'
+        + 'border-bottom:0.5px solid var(--hairline)">'
+        + '<span style="font-weight:700;color:' + rk + ';min-width:46px">'
+        + p.puan + '/' + p.toplam + '</span>'
+        + '<span style="flex:1;color:var(--text)">' + pvKacis(p.baslik || '—') + '</span>'
+        + '<span style="font-size:11.5px;color:var(--hint)">' + t + '</span></div>'
+    }).join('')
+  }catch(err){ e.textContent = 'Geçmiş yüklenemedi.' }
+}
+
+function pvKacis(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+}
+
+/* ── KURULUM EKRANI ───────────────────────────────────────────── */
+function pvKutuCiz(kap, liste, alan, tiklama){
+  var k = pvEl(kap); if(!k) return
+  k.innerHTML = ''
+  liste.forEach(function(o){
+    var b = document.createElement('button')
+    b.type = 'button'
+    b.className = 'pv-kut' + (pvSecim[alan] === o.id ? ' sec' : '')
+    b.setAttribute('aria-pressed', pvSecim[alan] === o.id ? 'true' : 'false')
+    var t = document.createElement('b'); t.textContent = o.ad
+    var a = document.createElement('span'); a.textContent = o.alt || ''
+    b.appendChild(t); b.appendChild(a)
+    b.onclick = function(){ pvSecim[alan] = o.id; (tiklama || pvKurulumCiz)() }
+    k.appendChild(b)
+  })
+}
+
+function pvUygunTaraflar(){
+  return PV_SEN.taraflar.filter(function(tr){
+    return PV_SEN.durusmalar.some(function(d){
+      return d.mahkeme === pvSecim.mahkeme && d.taraf === tr.id }) })
+}
+function pvUygunDurusmalar(){
+  return PV_SEN.durusmalar.filter(function(d){
+    return d.mahkeme === pvSecim.mahkeme && d.taraf === pvSecim.taraf })
+}
+
+function pvKurulumCiz(){
+  pvKutuCiz('pv-kaynaklar', PV_KAYNAK, 'kaynak')
+  var k = pvSecim.kaynak
+  pvEl('pv-hazir').style.display = k === 'hazir' ? '' : 'none'
+  pvEl('pv-dosya').style.display = k === 'dosya' ? '' : 'none'
+  pvEl('pv-form').style.display  = (k === 'ozel' || k === 'dosya') ? '' : 'none'
+
+  if(k === 'hazir'){
+    pvEl('pv-baslat').textContent = 'Duruşmayı başlat'
+    pvKutuCiz('pv-mahkemeler', PV_SEN.mahkemeler, 'mahkeme')
+    var tl = pvUygunTaraflar()
+    if(!tl.some(function(x){ return x.id === pvSecim.taraf })) pvSecim.taraf = tl[0].id
+    pvKutuCiz('pv-taraflar', tl, 'taraf')
+    var dl = pvUygunDurusmalar()
+    if(!dl.some(function(x){ return x.id === pvSecim.durusma })) pvSecim.durusma = dl[0].id
+    pvKutuCiz('pv-durusmalar', dl.map(function(d){
+      return { id:d.id, ad:d.ad, alt:d.alt } }), 'durusma')
+    return
+  }
+
+  pvEl('pv-baslat').textContent = 'Dosyadan prova kur'
+  pvAlanlariCiz()
+  if(k === 'dosya') pvDavaListesi()
+}
+
+/* sistemdeki davalar */
+function pvDavaListesi(){
+  var s = pvEl('pv-dv'); if(!s) return
+  var liste = (typeof DB !== 'undefined' && DB.davalar) ? DB.davalar : []
+  if(!liste.length){
+    s.innerHTML = '<option value="">Kayıtlı dava bulunamadı</option>'
+    pvEl('pv-dv-onizleme').textContent =
+      'Sistemde kayıtlı davanız yok. "Bilgileri elle gir" seçeneğini kullanabilirsiniz.'
+    return
+  }
+  s.innerHTML = '<option value="">Seçiniz…</option>' + liste.map(function(d){
+    var et = (d.dosyaNo || '—') + ' · ' + (d.tur || 'tür belirtilmemiş')
+    return '<option value="' + d.id + '">' + pvKacis(et) + '</option>'
+  }).join('')
+  pvDosyaSecildi()
+}
+
+function pvDosyaSecildi(){
+  var id = pvEl('pv-dv').value
+  var d = (DB.davalar || []).filter(function(x){ return String(x.id) === String(id) })[0]
+  pvSecim.dava = d || null
+  var o = pvEl('pv-dv-onizleme')
+  if(!d){ o.textContent = 'Bir dosya seçin.'; return }
+  o.innerHTML = 'Provaya yalnızca şu alanlar aktarılır:<br>'
+    + '<b>Dava türü:</b> ' + pvKacis(d.tur || '—')
+    + ' &nbsp;·&nbsp; <b>Mahkeme:</b> ' + pvKacis(d.mahkeme || '—')
+    + ' &nbsp;·&nbsp; <b>Aşama:</b> ' + pvKacis((typeof DURUM !== 'undefined' && DURUM[d.durum]) || d.durum || '—')
+    + '<br><span style="color:var(--hint)">Müvekkil adı, dosya numarası, karşı taraf adı ve '
+    + 'belgeler provaya aktarılmaz.</span>'
+  var t = pvEl('pv-f-tur'), m = pvEl('pv-f-mah')
+  if(t && !t.value) t.value = d.tur || ''
+  if(m && !m.value) m.value = d.mahkeme || ''
+}
+
+/* form alanları */
+function pvAlanlariCiz(){
+  var kap = pvEl('pv-alanlar')
+  if(kap.childElementCount) return
+  PV_SEN.ozel.alanlar.forEach(function(a){
+    var d = document.createElement('div')
+    d.className = 'field pv-alan'; d.id = 'pv-a-' + a.id
+    var lb = document.createElement('label')
+    lb.setAttribute('for', 'pv-f-' + a.id)
+    lb.textContent = a.ad + (a.zorunlu ? ' *' : '')
+    var g = document.createElement(a.satir === 1 ? 'input' : 'textarea')
+    g.id = 'pv-f-' + a.id
+    g.placeholder = a.ipucu
+    if(a.satir === 1) g.type = 'text'; else g.rows = 2
+    d.appendChild(lb); d.appendChild(g)
+    kap.appendChild(d)
+  })
+}
+
+/* ── DURUŞMA KURMA ────────────────────────────────────────────── */
+function pvOzelDurusma(v, kaynak){
+  var O = PV_SEN.ozel
+  return {
+    id:'ozel', ozel:true, kaynak:kaynak,
+    ad:'Kendi dosyanız', alt:v.tur, sifat:v.sifat,
+    giris:pvDolu('{mah} · {tur}', v),
+    puanlar:O.puanlar, notlar:O.notlar,
+    asamalar:O.asamalar.map(function(a){
+      var anah = [{ id:a.puan, kelimeler:a.kelimeler || [] }]
+      if(a.ortusme) anah[0].ortusme = v[a.ortusme] || ''
+      var guclu = pvDolu(a.sablon, v)
+      if(a.ortusme) guclu += (v[a.ortusme] || '').slice(0, 220)
+      return {
+        rol:a.rol, metin:pvDolu(a.metin, v), bekleyen:a.bekleyen,
+        ipucu:pvDolu(a.ipucu, v), anahtar:anah,
+        secenekler:[
+          { metin:guclu, puanlar:[a.puan] },
+          { metin:a.zayifSik, puanlar:[], yanlis:a.zayifCevap },
+        ],
+        tam:a.tam,
+      }
+    }),
+  }
+}
+
+function pvBaslat(){
+  if(pvAyAdet !== null && pvAyAdet >= PV_LIMIT){
+    alert('Bu ayki prova hakkınız doldu. Yeni ayda sıfırlanır.'); return
+  }
+  if(pvSecim.kaynak === 'hazir'){
+    pvD = PV_SEN.durusmalar.filter(function(d){ return d.id === pvSecim.durusma })[0]
+    if(!pvD) return
+    pvD = Object.assign({}, pvD, { kaynak:'hazir' })
+    var ds = PV_SEN.dosyalar[pvSecim.mahkeme]
+    var mv = ds[pvSecim.taraf] || ds.davaci || ds.davali
+    pvSakli = mv ? mv.sakli : null
+    pvEl('pv-baslik').textContent = ds.baslik
+    pvEl('pv-altbaslik').textContent = pvD.ad + ' · ' + ds.mahkeme
+  }else{
+    var v = {}, eksik = null
+    PV_SEN.ozel.alanlar.forEach(function(a){
+      var g = pvEl('pv-f-' + a.id), d = pvEl('pv-a-' + a.id)
+      v[a.id] = (g.value || '').trim()
+      var bos = a.zorunlu && v[a.id].length < 3
+      d.classList.toggle('eksik', bos)
+      if(bos && !eksik) eksik = g
+    })
+    if(eksik){ eksik.focus(); eksik.scrollIntoView({ block:'center' }); return }
+    pvD = pvOzelDurusma(v, pvSecim.kaynak)
+    pvSakli = null
+    pvEl('pv-baslik').textContent = v.tur
+    pvEl('pv-altbaslik').textContent = pvD.giris
+  }
+
+  pvAdim = 0; pvDeneme = 0; pvYakalanan = {}; pvSecili = null; pvKilit = false
+  pvBasZaman = Date.now()
+  pvEl('pv-tutanak').innerHTML = ''
+  pvEl('pv-kurulum').style.display = 'none'
+  pvEl('pv-rapor').style.display = 'none'
+  pvEl('pv-durusma').style.display = ''
+  pvEl('pv-ipucu').style.display = ''
+  pvSistem(pvD.giris || (pvD.ad || ''))
+  if(typeof duyur === 'function') duyur('Duruşma başladı')
+  pvAsamaAc()
+}
+
+function pvVazgec(){
+  if(!confirm('Prova sonlandırılsın mı? Bu provanın kaydı tutulmaz.')) return
+  pvEl('pv-durusma').style.display = 'none'
+  pvEl('pv-kurulum').style.display = ''
+  if(typeof duyur === 'function') duyur('Provadan çıkıldı')
+}
+
+/* ── TUTANAK ──────────────────────────────────────────────────── */
+function pvYaz(rol, metin, israr){
+  var t = pvEl('pv-tutanak')
+  var d = document.createElement('div'); d.className = 'pv-satir ' + rol
+  var a = document.createElement('div'); a.className = 'pv-ava ' + rol
+  a.textContent = PV_ROLKI[rol]; a.setAttribute('aria-hidden','true')
+  var g = document.createElement('div'); g.className = 'pv-govde'
+  var ad = document.createElement('div'); ad.className = 'pv-ad'
+  ad.textContent = PV_ROLAD[rol]
+  if(israr){
+    var r = document.createElement('span'); r.className = 'pv-israr'
+    r.textContent = 'ısrar ediyor'; ad.appendChild(r)
+  }
+  var b = document.createElement('div'); b.className = 'pv-balon'; b.textContent = metin
+  g.appendChild(ad); g.appendChild(b); d.appendChild(a); d.appendChild(g)
+  t.appendChild(d); t.scrollTop = t.scrollHeight
+}
+function pvSistem(metin){
+  var t = pvEl('pv-tutanak')
+  var d = document.createElement('div'); d.className = 'pv-sistem'; d.textContent = metin
+  t.appendChild(d); t.scrollTop = t.scrollHeight
+}
+
+function pvGereken(a){ return (a.anahtar || []).map(function(g){ return g.id }) }
+
+/* ── FAZ 2 BAĞLANTI NOKTASI ───────────────────────────────────── */
+function pvDegerlendir(asama, beyan, secim){
+  if(secim && secim.metin === beyan && secim.yanlis)
+    return { tip:'yanlis', vurulan:[], cevap:secim.yanlis }
+  var vurulan
+  if(secim && secim.metin === beyan){
+    vurulan = secim.puanlar.slice()
+  }else{
+    vurulan = []
+    var s = pvSade(beyan)
+    ;(asama.anahtar || []).forEach(function(g){
+      var tut = false
+      for(var i = 0; i < g.kelimeler.length; i++){
+        if(s.indexOf(pvSade(g.kelimeler[i])) !== -1){ tut = true; break }
+      }
+      if(!tut && g.ortusme) tut = pvOrtusuyor(beyan, g.ortusme)
+      if(tut) vurulan.push(g.id)
+    })
+  }
+  vurulan.forEach(function(id){ pvYakalanan[id] = true })
+  var eksik = pvGereken(asama).filter(function(id){ return vurulan.indexOf(id) === -1 })
+  if(!eksik.length) return { tip:'tam', vurulan:vurulan }
+  return { tip:'eksik', vurulan:vurulan, eksik:eksik }
+}
+
+/* ── AKIŞ ─────────────────────────────────────────────────────── */
+function pvSiklerCiz(a){
+  var l = pvEl('pv-sikler'); l.innerHTML = ''; pvSecili = null
+  ;(a.secenekler || []).forEach(function(s, i){
+    var b = document.createElement('button')
+    b.type = 'button'; b.className = 'pv-sec'
+    var h = document.createElement('span'); h.className = 'h'; h.textContent = PV_HARF[i]
+    var m = document.createElement('span'); m.textContent = s.metin
+    b.appendChild(h); b.appendChild(m)
+    b.onclick = function(){
+      if(pvKilit) return
+      Array.prototype.forEach.call(l.children, function(c){ c.classList.remove('sec') })
+      b.classList.add('sec'); pvSecili = s
+      pvEl('pv-giris').value = s.metin; pvSayac(); pvEl('pv-giris').focus()
+    }
+    l.appendChild(b)
+  })
+}
+
+function pvAsamaAc(){
+  if(pvAdim >= pvD.asamalar.length){ pvRapor(); return }
+  var a = pvD.asamalar[pvAdim]
+  pvDeneme = 0
+  pvYaz(a.rol, a.metin)
+  pvAcikEt(a)
+}
+
+function pvAcikEt(a){
+  pvEl('pv-bekleyen-y').textContent = a.bekleyen
+  pvEl('pv-ipucu').textContent = a.ipucu
+  pvEl('pv-ipucu').classList.remove('acik')
+  pvEl('pv-ipucu-btn').textContent = 'İpucu göster'
+  pvSiklerCiz(a)
+  pvEl('pv-secenekler').style.display = ''
+  pvEl('pv-bekleyen').style.display = ''
+  pvEl('pv-cubuk').style.width = Math.round(pvAdim / pvD.asamalar.length * 100) + '%'
+  pvEl('pv-asama').textContent = Math.min(pvAdim + 1, pvD.asamalar.length)
+                                 + ' / ' + pvD.asamalar.length
+  pvKilit = false
+  pvEl('pv-giris').disabled = false
+  pvEl('pv-gonder').disabled = false
+  pvEl('pv-giris').focus()
+}
+
+function pvSayac(){
+  var g = pvEl('pv-giris').value.trim()
+  pvEl('pv-sayac').textContent = (g ? g.split(/\s+/).length : 0) + ' kelime'
+  pvEl('pv-sayac').style.color = ''
+}
+function pvIpucu(){
+  var a = pvEl('pv-ipucu').classList.toggle('acik')
+  pvEl('pv-ipucu-btn').textContent = a ? 'İpucunu gizle' : 'İpucu göster'
+}
+
+function pvGonder(){
+  if(pvKilit) return
+  var beyan = pvEl('pv-giris').value.trim()
+  if(beyan.length < 10){
+    pvEl('pv-sayac').textContent = 'Biraz daha açın'
+    pvEl('pv-sayac').style.color = 'var(--red)'
+    pvEl('pv-giris').focus(); return
+  }
+  pvKilit = true
+  pvEl('pv-giris').disabled = true; pvEl('pv-gonder').disabled = true
+  pvEl('pv-secenekler').style.display = 'none'
+  pvEl('pv-bekleyen').style.display = 'none'
+
+  var a = pvD.asamalar[pvAdim], secim = pvSecili
+  pvYaz('siz', beyan)
+  pvEl('pv-giris').value = ''; pvSayac(); pvDeneme++
+
+  var sonuc = pvDegerlendir(a, beyan, secim)
+  setTimeout(function(){
+    if(sonuc.tip === 'tam'){
+      pvYaz(a.rol, a.tam)
+      if(typeof duyur === 'function') duyur('Beyan kabul edildi, sonraki aşama')
+      pvAdim++; setTimeout(pvAsamaAc, 650); return
+    }
+    if(sonuc.tip === 'yanlis'){
+      pvYaz(sonuc.cevap.rol, sonuc.cevap.metin, true)
+      if(pvDeneme >= PV_ISRAR + 1){ pvPes(); return }
+      pvSistem('Beyanınızı düzeltebilirsiniz.')
+      if(typeof duyur === 'function') duyur('Beyanınıza itiraz edildi')
+      setTimeout(function(){ pvAcikEt(a) }, 420); return
+    }
+    if(pvDeneme >= PV_ISRAR + 1){ pvPes(); return }
+    pvYaz('hakim', PV_SEN.baski[sonuc.eksik[0]] || 'Vekil, bu hususu açmanızı bekliyorum.', true)
+    pvSistem(sonuc.vurulan.length
+      ? 'Beyanınızın bir kısmı kabul edildi, eksik nokta soruluyor.'
+      : 'Hâkim aynı soruda ısrar ediyor.')
+    if(typeof duyur === 'function') duyur('Hâkim ısrar ediyor')
+    setTimeout(function(){ pvAcikEt(a) }, 420)
+  }, 700)
+}
+
+function pvPes(){
+  pvYaz('hakim', PV_SEN.pes)
+  pvSistem('Bu husus tutanağa eksik geçti.')
+  pvAdim++; setTimeout(pvAsamaAc, 700)
+}
+
+/* ── RAPOR ────────────────────────────────────────────────────── */
+function pvRapor(){
+  var toplam = pvD.puanlar.length
+  var kac = pvD.puanlar.filter(function(p){ return pvYakalanan[p.id] }).length
+  var eksikler = pvD.puanlar.filter(function(p){ return !pvYakalanan[p.id] })
+                            .map(function(p){ return p.id })
+  var yorum
+  if(kac === toplam) yorum = 'Bütün başlıklara değindiniz. Bu provada eksiğiniz yok.'
+  else if(kac >= toplam - 1) yorum = 'Duruşmayı iyi yönettiniz, bir başlık beyanlarınıza girmedi.'
+  else if(kac >= Math.ceil(toplam / 2)) yorum = 'Esası savundunuz ancak bazı noktalarda açık verdiniz.'
+  else yorum = 'Bu provada başlıkların çoğu atlandı. Notları okuyup tekrarlamanız faydalı olur.'
+
+  var h = '<div class="card" style="padding:20px 22px">'
+    + '<div class="pv-skor"><div class="b">' + kac + '<span> / ' + toplam + '</span></div>'
+    + '<div class="a">' + yorum + '</div></div>'
+    + '<h3 style="margin:0 0 4px;font-size:15px">Prova notları</h3>'
+  pvD.puanlar.forEach(function(p){
+    var v = !!pvYakalanan[p.id]
+    h += '<div class="pv-nokta"><div class="pv-isaret ' + (v ? 'v' : 'x') + '" aria-hidden="true">'
+      + (v ? '✓' : '✕') + '</div><div><div class="n">'
+      + '<span class="sr-only">' + (v ? 'Değinildi: ' : 'Atlandı: ') + '</span>'
+      + pvKacis(p.ad) + '</div><div class="k">' + pvKacis(pvD.notlar[p.id] || '') + '</div></div></div>'
+  })
+  if(pvSakli){
+    h += '<div style="background:var(--mavi-zem);border:1px solid var(--mavi-ince);'
+      + 'border-radius:10px;padding:13px 15px;margin-top:14px">'
+      + '<div style="font-weight:700;font-size:13.5px;margin-bottom:5px">Müvekkilin sakladığı bilgi</div>'
+      + '<div style="font-size:13px;color:var(--muted);line-height:1.7">' + pvKacis(pvSakli)
+      + ' Provanın tekrar eden dersi budur: müvekkil görüşmesinde sakınılan konular doğrudan '
+      + 'sorulmalıdır. Duruşmada öğrenilen bilgi, hazırlanılmamış bilgidir.</div></div>'
+  }
+  h += '<div style="display:flex;gap:9px;margin-top:18px;flex-wrap:wrap">'
+    + '<button class="btn" onclick="provaAc()">Yeni prova kur</button>'
+    + '<button class="tbtn" onclick="pvYazdir()">Yazdır</button></div></div>'
+
+  pvEl('pv-rapor').innerHTML = h
+  pvEl('pv-durusma').style.display = 'none'
+  pvEl('pv-rapor').style.display = ''
+  if(typeof duyur === 'function')
+    duyur('Prova tamamlandı. ' + toplam + ' başlıktan ' + kac + ' tanesine değindiniz.')
+
+  pvKaydet(kac, toplam, eksikler)
+}
+
+async function pvKaydet(puan, toplam, eksikler){
+  try{
+    var buro = await buroIdAl()
+    var baslik = pvD.ozel
+      ? (pvD.alt || 'Kendi dosyanız')
+      : (PV_SEN.dosyalar[pvSecim.mahkeme].baslik + ' · ' + pvD.ad)
+    var r = await window.sb.from('prova_kayitlari').insert({
+      buro_id: buro,
+      kaynak:  pvD.kaynak || pvSecim.kaynak,
+      mahkeme: pvD.ozel ? null : pvSecim.mahkeme,
+      durusma: pvD.id,
+      baslik:  baslik,
+      puan:    puan,
+      toplam:  toplam,
+      sure_sn: Math.round((Date.now() - pvBasZaman) / 1000),
+      eksikler: eksikler,
+    })
+    if(r.error) throw r.error
+    if(pvAyAdet !== null) pvAyAdet++
+    if(typeof logla === 'function') logla('prova_tamamla', baslik)
+  }catch(e){ /* kayıt tutulamazsa prova yine de tamamlanmış sayılır */ }
+}
+
+function pvYazdir(){ window.print() }
+
+</script>
 </body>
 </html>
