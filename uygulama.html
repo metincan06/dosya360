@@ -618,8 +618,29 @@ input,select,textarea,button{font-family:inherit;font-size:inherit;color:inherit
 .ba-kutu .sayi{margin-left:auto;font-size:11px;color:var(--mavi);font-weight:600;
   white-space:nowrap;background:var(--mavi-zem);padding:1px 7px;border-radius:20px}
 
-.ba-dugmeler{display:flex;gap:8px;flex-wrap:wrap}
-.ba-dugmeler .tbtn,.ba-dugmeler .btn{flex:1;min-width:88px;justify-content:center}
+/* Düğmeler: uygulamanın genel .btn/.tbtn kurallarına bağımlı kalmasın diye
+   belge panelindeki düğmelerin ölçü ve hizası burada sabitlenir. */
+#panel-barac .ba-dugmeler{display:flex;gap:8px;flex-wrap:wrap}
+#panel-barac .ba-dugmeler .btn,
+#panel-barac .ba-dugmeler .tbtn{flex:1 1 0;min-width:92px;height:36px;padding:0 12px;
+  display:inline-flex;align-items:center;justify-content:center;text-align:center;
+  font-size:12.5px;font-weight:600;font-family:inherit;line-height:1;border-radius:9px;
+  white-space:nowrap;cursor:pointer;box-sizing:border-box}
+#panel-barac .ba-dugmeler .btn{background:var(--mavi);color:#fff;border:1px solid var(--mavi)}
+#panel-barac .ba-dugmeler .btn:hover{background:var(--mavi-ac);border-color:var(--mavi-ac)}
+#panel-barac .ba-dugmeler .tbtn{background:#fff;color:var(--text);border:1px solid var(--border)}
+#panel-barac .ba-dugmeler .tbtn:hover{border-color:var(--mavi);color:var(--mavi);
+  background:var(--mavi-zem)}
+#panel-barac .ba-dugmeler .btn:focus-visible,
+#panel-barac .ba-dugmeler .tbtn:focus-visible{outline:2px solid var(--mavi);outline-offset:2px}
+
+/* başlık çubuğundaki iki düğme aynı yükseklikte dursun */
+#panel-barac .ba-bilgi .btn,#panel-barac .ba-bilgi .tbtn{height:32px;padding:0 13px;
+  display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;
+  font-weight:600;font-family:inherit;line-height:1;border-radius:8px;cursor:pointer;
+  white-space:nowrap;box-sizing:border-box}
+#panel-barac .ba-bilgi .btn{background:var(--mavi);color:#fff;border:1px solid var(--mavi)}
+#panel-barac .ba-bilgi .tbtn{background:#fff;color:var(--text);border:1px solid var(--border)}
 
 /* ── arama sonuç listesi ── */
 .ba-bulgu{margin-top:10px;border:1px solid var(--border);border-radius:10px;overflow:hidden;
@@ -689,6 +710,7 @@ input,select,textarea,button{font-family:inherit;font-size:inherit;color:inherit
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
   display:none;flex-direction:column;padding:0}
 .ba-okuma-ov.acik{display:flex}
+.ba-okuma-ov{overflow:hidden}
 .ba-ok-ust{display:flex;align-items:center;gap:10px;padding:11px 18px;flex-wrap:wrap;
   background:rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.1);
   color:#fff;flex-shrink:0;backdrop-filter:blur(6px)}
@@ -702,8 +724,9 @@ input,select,textarea,button{font-family:inherit;font-size:inherit;color:inherit
 .ba-ok-dug button.etkin{background:#fff;color:var(--derin);border-color:#fff}
 .ba-ok-dug .ayrac{width:1px;height:20px;background:rgba(255,255,255,.18);margin:0 4px}
 
-.ba-ok-govde{flex:1;overflow-y:auto;display:flex;justify-content:center;padding:28px 18px 60px}
-.ba-ok-kagit{background:#fff;width:100%;max-width:820px;border-radius:4px;
+.ba-ok-govde{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
+  display:block;padding:28px 18px 60px;-webkit-overflow-scrolling:touch}
+.ba-ok-kagit{background:#fff;width:100%;max-width:820px;margin:0 auto;border-radius:4px;
   box-shadow:0 20px 60px rgba(0,0,0,.45);padding:56px 64px;
   font-family:"Times New Roman",Times,serif;color:#111;
   font-size:var(--ok-boy,17px);line-height:var(--ok-satir,1.9)}
@@ -2094,7 +2117,7 @@ var sb = window.sb
               </div>
               <div class="ba-sonuc" id="ba-indir-sonuc" style="display:none"></div>
               <div class="not">Paragraf hizası ile kalın, eğik ve altı çizili biçimlendirme
-                dönüşümde korunur. PDF, yazdırma penceresinden "PDF olarak kaydet" seçilerek alınır.</div>
+                dönüşümde korunur. PDF doğrudan A4 olarak iner, yazdırma penceresi açılmaz.</div>
             </div>
 
             <!-- DOSYAYA BAĞLA -->
@@ -2114,6 +2137,31 @@ var sb = window.sb
         </div>
       </div>
     </div>
+
+    <!-- ══ OKUMA MODU ════════════════════════════════════════════ -->
+    <div class="ba-okuma-ov" id="ba-okuma" role="dialog" aria-modal="true"
+         aria-label="Okuma modu">
+      <div class="ba-ok-ust">
+        <span class="ok-ad" id="ba-ok-ad">—</span>
+        <div class="ba-ok-dug">
+          <button onclick="baOkBoy(-1)" aria-label="Yazıyı küçült">A−</button>
+          <button onclick="baOkBoy(1)" aria-label="Yazıyı büyüt">A+</button>
+          <span class="ayrac" aria-hidden="true"></span>
+          <button onclick="baOkZemin('')"      id="ba-ok-z-ak" class="etkin">Açık</button>
+          <button onclick="baOkZemin('sepya')" id="ba-ok-z-se">Sepya</button>
+          <button onclick="baOkZemin('gece')"  id="ba-ok-z-ge">Gece</button>
+          <span class="ayrac" aria-hidden="true"></span>
+          <button onclick="baOkOdak()" id="ba-ok-odak"
+                  title="Okuduğunuz paragraf dışındakileri soluklaştırır">Odak</button>
+          <button onclick="window.print()">Yazdır</button>
+          <button onclick="baOkumaKapat()" aria-label="Okuma modundan çık">Kapat ✕</button>
+        </div>
+      </div>
+      <div class="ba-ok-govde" id="ba-ok-govde">
+        <div class="ba-ok-kagit" id="ba-ok-kagit"></div>
+      </div>
+    </div>
+
 
     <!-- ══ OKUMA MODU ════════════════════════════════════════════ -->
     <div class="ba-okuma-ov" id="ba-okuma" role="dialog" aria-modal="true"
@@ -10657,6 +10705,33 @@ BA.udfOku = async function (veri, JSZipRef) {
     }
   }
 
+  /* 2 · belgenin kendi düzen bilgileri olduğu gibi saklanır:
+        sayfa ölçüleri, kenar boşlukları, stil tanımları, üstbilgi/altbilgi.
+        Yazarken aynen geri yazılır, böylece dosya düzeni bozulmaz. */
+  var ham = { formatId: tpl.getAttribute('format_id') || '1.8',
+              tplOz: {}, resolver: 'hvl-default', ekXml: '' };
+  for (var a = 0; a < tpl.attributes.length; a++)
+    ham.tplOz[tpl.attributes[a].name] = tpl.attributes[a].value;
+
+  var seri = new XMLSerializer();
+  for (var n = 0; n < tpl.childNodes.length; n++) {
+    var ch = tpl.childNodes[n];
+    if (ch.nodeType !== 1) continue;
+    if (ch.nodeName === 'elements'){ ham.resolver = ch.getAttribute('resolver') || 'hvl-default'; continue }
+    if (ch.nodeName === 'content' && !ch.getAttribute('startOffset')) continue;
+    ham.ekXml += seri.serializeToString(ch) + '\n  ';   /* properties, styles, vb. */
+  }
+
+  function ozAl(el, atla){
+    var o = {};
+    for (var i = 0; i < el.attributes.length; i++){
+      var ad = el.attributes[i].name;
+      if (atla.indexOf(ad) !== -1) continue;
+      o[ad] = el.attributes[i].value;
+    }
+    return o;
+  }
+
   var paragraflar = [];
   var elems = tpl.getElementsByTagName('elements')[0];
 
@@ -10670,7 +10745,10 @@ BA.udfOku = async function (veri, JSZipRef) {
       for (var k = 0; k < kids.length; k++) {
         var r = kids[k];
         if (r.nodeType !== 1) continue;
-        if (r.nodeName === 'tab') { metin += '\t'; continue; }
+        if (r.nodeName === 'tab') {
+          runlar.push({ metin:'\t', tab:true, oz: ozAl(r, []) });
+          metin += '\t'; continue;
+        }
         if (r.nodeName !== 'content') continue;
         var so = parseInt(r.getAttribute('startOffset'), 10);
         var ln = parseInt(r.getAttribute('length'), 10);
@@ -10681,60 +10759,82 @@ BA.udfOku = async function (veri, JSZipRef) {
           kalin: r.getAttribute('bold') === 'true',
           egik: r.getAttribute('italic') === 'true',
           alti: r.getAttribute('underline') === 'true',
+          /* yazı tipi, punto, renk gibi diğer tüm nitelikler korunur */
+          oz: ozAl(r, ['startOffset','length','bold','italic','underline'])
         });
         metin += parca;
       }
-      paragraflar.push({ metin: metin, hiza: hiza, runlar: runlar });
+      paragraflar.push({ metin: metin, hiza: hiza, runlar: runlar,
+                         oz: ozAl(par, ['Alignment','alignment']) });
     }
   }
 
-  /* 2 · yapı çıkmadıysa düz metne düş */
+  /* 3 · yapı çıkmadıysa düz metne düş */
   if (!paragraflar.length) {
-    var ham = tampon != null ? tampon : (tpl.textContent || '');
-    paragraflar = ham.split(/\r?\n/).map(function (s) {
+    var duz = tampon != null ? tampon : (tpl.textContent || '');
+    paragraflar = duz.split(/\r?\n/).map(function (s) {
       return { metin: s, hiza: 0, runlar: [{ metin: s }] };
     });
+    ham = null;
   }
 
   /* sondaki boş paragrafları at */
   while (paragraflar.length && !paragraflar[paragraflar.length-1].metin.trim())
     paragraflar.pop();
 
-  return { paragraflar: paragraflar, kaynak: 'udf',
+  return { paragraflar: paragraflar, kaynak: 'udf', ham: ham,
            imzali: !!(zip.file(/\.(p7s|sgn|imz)$/i) || []).length };
 };
 
 /* ── UDF YAZMA ─────────────────────────────────────────────────── */
-BA.udfYap = async function (paragraflar, JSZipRef) {
+BA.udfYap = async function (paragraflar, JSZipRef, ham) {
+  function oznit(o){
+    var s = '';
+    for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k))
+      s += ' ' + k + '="' + kacis(o[k]) + '"';
+    return s;
+  }
+
   var tampon = '', govde = '';
   paragraflar.forEach(function (p) {
     var runlar = (p.runlar && p.runlar.length) ? p.runlar : [{ metin: p.metin }];
     var ic = '';
     runlar.forEach(function (r) {
+      if (r.tab){ ic += '      <tab' + oznit(r.oz || {}) + ' />\n'; tampon += '\t'; return }
       var t = r.metin == null ? '' : String(r.metin);
       if (!t.length) return;
       var oz = ' startOffset="' + tampon.length + '" length="' + t.length + '"';
       if (r.kalin) oz += ' bold="true"';
       if (r.egik)  oz += ' italic="true"';
       if (r.alti)  oz += ' underline="true"';
+      oz += oznit(r.oz || {});          /* yazı tipi, punto, renk… */
       ic += '      <content' + oz + ' />\n';
       tampon += t;
     });
     tampon += '\n';
-    govde += '    <paragraph Alignment="' + (p.hiza || 0) + '">\n'
+    govde += '    <paragraph Alignment="' + (p.hiza || 0) + '"'
+           + oznit(p.oz || {}) + '>\n'
            + (ic || '      <content startOffset="' + (tampon.length-1) + '" length="0" />\n')
            + '    </paragraph>\n';
   });
 
+  /* belgenin özgün düzen bilgisi varsa aynen korunur */
+  var tplOz = ' format_id="1.8"', ek, res = 'hvl-default';
+  if (ham){
+    tplOz = oznit(ham.tplOz || { format_id: ham.formatId || '1.8' });
+    res = ham.resolver || 'hvl-default';
+  }
+  ek = (ham && ham.ekXml) ? ham.ekXml
+     : '<properties>\n'
+       + '    <pageFormat mediaSizeName="1" leftMargin="70.0" rightMargin="70.0"'
+       + ' topMargin="70.0" bottomMargin="70.0" paperOrientation="1" headerFOffset="20.0"'
+       + ' footerFOffset="20.0" />\n  </properties>\n  ';
+
   var xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
-    + '<template format_id="1.8">\n'
+    + '<template' + tplOz + '>\n'
     + '  <content><![CDATA[' + tampon.replace(/\]\]>/g, ']]&gt;') + ']]></content>\n'
-    + '  <properties>\n'
-    + '    <pageFormat mediaSizeName="1" leftMargin="70.0" rightMargin="70.0"'
-    + ' topMargin="70.0" bottomMargin="70.0" paperOrientation="1" headerFOffset="20.0"'
-    + ' footerFOffset="20.0" />\n'
-    + '  </properties>\n'
-    + '  <elements resolver="hvl-default">\n' + govde + '  </elements>\n'
+    + '  ' + ek + '\n'
+    + '  <elements resolver="' + kacis(res) + '">\n' + govde + '  </elements>\n'
     + '</template>';
 
   var zip = new (JSZipRef || kok.JSZip)();
@@ -10759,18 +10859,40 @@ BA.docxOku = async function (veri, JSZipRef) {
       for (var m = 0; m < ts.length; m++) t += ts[m].textContent;
       if (!t) continue;
       var pr = rs[j].getElementsByTagName('w:rPr')[0];
+      /* yazı tipi, punto, renk gibi diğer biçim bilgisi olduğu gibi saklanır */
+      var prHam = '';
+      if (pr) {
+        var sr = new XMLSerializer();
+        for (var q = 0; q < pr.childNodes.length; q++){
+          var ce = pr.childNodes[q];
+          if (ce.nodeType !== 1) continue;
+          if (ce.nodeName === 'w:b' || ce.nodeName === 'w:i' || ce.nodeName === 'w:u') continue;
+          prHam += sr.serializeToString(ce);
+        }
+      }
       runlar.push({
         metin: t,
         kalin: !!(pr && pr.getElementsByTagName('w:b').length),
         egik:  !!(pr && pr.getElementsByTagName('w:i').length),
         alti:  !!(pr && pr.getElementsByTagName('w:u').length),
+        rpr: prHam
       });
       metin += t;
     }
     var jc = pars[i].getElementsByTagName('w:jc')[0];
     var h = jc ? jc.getAttribute('w:val') : 'left';
     var hiza = h === 'right' ? 1 : h === 'center' ? 2 : h === 'both' ? 3 : 0;
-    cikti.push({ metin: metin, hiza: hiza, runlar: runlar });
+    /* girinti, satır aralığı, paragraf boşluğu korunur */
+    var pp = pars[i].getElementsByTagName('w:pPr')[0], ppHam = '';
+    if (pp){
+      var sp = new XMLSerializer();
+      for (var z = 0; z < pp.childNodes.length; z++){
+        var pe = pp.childNodes[z];
+        if (pe.nodeType !== 1 || pe.nodeName === 'w:jc') continue;
+        ppHam += sp.serializeToString(pe);
+      }
+    }
+    cikti.push({ metin: metin, hiza: hiza, runlar: runlar, ppr: ppHam });
   }
   while (cikti.length && !cikti[cikti.length-1].metin.trim()) cikti.pop();
   return { paragraflar: cikti, kaynak: 'docx', imzali: false };
@@ -10786,11 +10908,12 @@ BA.docxYap = async function (paragraflar, JSZipRef) {
       if (r.kalin) pr += '<w:b/>';
       if (r.egik)  pr += '<w:i/>';
       if (r.alti)  pr += '<w:u w:val="single"/>';
+      pr += (r.rpr || '');
       return '<w:r>' + (pr ? '<w:rPr>' + pr + '</w:rPr>' : '')
            + '<w:t xml:space="preserve">' + kacis(r.metin) + '</w:t></w:r>';
     }).join('');
-    return '<w:p><w:pPr><w:jc w:val="' + (JC[p.hiza] || 'left') + '"/></w:pPr>'
-         + rs + '</w:p>';
+    return '<w:p><w:pPr><w:jc w:val="' + (JC[p.hiza] || 'left') + '"/>'
+         + (p.ppr || '') + '</w:pPr>' + rs + '</w:p>';
   }).join('');
 
   var doc = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
@@ -10960,6 +11083,227 @@ else kok.BA = BA;
 
 })(typeof window !== 'undefined' ? window : globalThis);
 
+
+/* ══ BELGE ARAÇLARI — PDF üreticisi ═════════════════════════════════
+   Dış kütüphane yok, tamamen tarayıcıda çalışır.
+
+   Türkçe karakter sorunu şöyle çözülüyor: PDF'in gömülü Helvetica
+   fontu WinAnsi kodlamasıyla ç Ç ö Ö ü Ü â î û harflerini zaten
+   taşıyor. Eksik olan altı harf (ğ Ğ ş Ş İ ı) /Differences dizisiyle
+   boş kod noktalarına bağlanıyor. Böylece dosya birkaç KB kalıyor,
+   font gömmeye gerek kalmıyor.
+   ═══════════════════════════════════════════════════════════════════ */
+
+(function (kok) {
+'use strict';
+
+var PD = {};
+
+/* ── Helvetica genişlikleri (1/1000 em) ───────────────────────── */
+var G = {};
+(function(){
+  var a = ' !"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`'
+        + 'abcdefghijklmnopqrstuvwxyz{|}~';
+  var w = [278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,
+           556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,
+           667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,
+           722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,
+           556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,
+           333,500,278,556,500,722,500,500,500,334,260,334,584];
+  for (var i = 0; i < a.length; i++) G[a[i]] = w[i] || 556;
+  var tr = { 'ç':500,'Ç':722,'ğ':556,'Ğ':778,'ı':278,'İ':278,'ö':556,'Ö':778,
+             'ş':500,'Ş':667,'ü':556,'Ü':722,'â':556,'Â':667,'î':278,'Î':278,
+             'û':556,'Û':722,'“':333,'”':333,'‘':191,'’':191,'–':556,'—':1000,
+             '…':1000,'·':278,'₺':556,'€':556,'\t':278 };
+  for (var k in tr) G[k] = tr[k];
+})();
+
+/* WinAnsi karşılıkları + eksik Türkçe harfler için /Differences kodları */
+var KOD = {
+  'ç':'\\347','Ç':'\\307','ö':'\\366','Ö':'\\326','ü':'\\374','Ü':'\\334',
+  'â':'\\342','Â':'\\302','î':'\\356','Î':'\\316','û':'\\373','Û':'\\333',
+  '“':'\\223','”':'\\224','‘':'\\221','’':'\\222','–':'\\226','—':'\\227',
+  '…':'\\205','·':'\\267','€':'\\200',
+  /* /Differences ile tanımlananlar */
+  'ğ':'\\210','Ğ':'\\211','ş':'\\212','Ş':'\\213','İ':'\\214','ı':'\\215'
+};
+
+function genislik(s, boy){
+  var t = 0;
+  for (var i = 0; i < s.length; i++) t += (G[s[i]] != null ? G[s[i]] : 556);
+  return t * boy / 1000;
+}
+
+function kacir(s){
+  var o = '';
+  for (var i = 0; i < s.length; i++){
+    var c = s[i];
+    if (KOD[c]) { o += KOD[c]; continue }
+    if (c === '(' || c === ')' || c === '\\') { o += '\\' + c; continue }
+    var k = c.charCodeAt(0);
+    if (k < 32) { o += ' '; continue }
+    if (k < 127) { o += c; continue }
+    if (k < 256) { o += '\\' + ('00' + k.toString(8)).slice(-3); continue }
+    o += '?';
+  }
+  return o;
+}
+
+/* ── satır kırma ───────────────────────────────────────────────── */
+function kir(metin, boy, en){
+  var cikti = [];
+  (metin.split('\n')).forEach(function (parca) {
+    var kelimeler = parca.replace(/\t/g, '    ').split(/(\s+)/);
+    var satir = '';
+    kelimeler.forEach(function (k) {
+      var aday = satir + k;
+      if (genislik(aday, boy) <= en || !satir.trim()) { satir = aday; return }
+      cikti.push(satir.replace(/\s+$/, ''));
+      satir = k.replace(/^\s+/, '');
+    });
+    cikti.push(satir.replace(/\s+$/, ''));
+  });
+  return cikti.length ? cikti : [''];
+}
+
+/* ══ ANA FONKSİYON ════════════════════════════════════════════════
+   paragraflar: [{ metin, hiza, runlar:[{metin,kalin,egik,alti}] }]
+   secenek: { boy, satirAraligi, kenar, baslik }
+   ═══════════════════════════════════════════════════════════════ */
+PD.yap = function (paragraflar, secenek) {
+  secenek = secenek || {};
+  var SAYFA_EN = 595.28, SAYFA_BOY = 841.89;
+  var KENAR = secenek.kenar != null ? secenek.kenar : 70.9;   // 25 mm
+  var BOY   = secenek.boy || 11;
+  var SATIR = BOY * (secenek.satirAraligi || 1.5);
+  var PARA  = BOY * 0.55;                                      // paragraf arası
+  var EN    = SAYFA_EN - 2 * KENAR;
+
+  var sayfalar = [], akis = [], y = SAYFA_BOY - KENAR;
+
+  function yeniSayfa(){ sayfalar.push(akis); akis = []; y = SAYFA_BOY - KENAR }
+
+  paragraflar.forEach(function (p) {
+    var runlar = (p.runlar && p.runlar.length) ? p.runlar : [{ metin: p.metin }];
+    /* Bir paragrafın tamamı aynı biçimdeyse o biçimle yazılır; karışıksa
+       baskın biçim alınır — PDF'te satır içi biçim karışımı için ayrı
+       konumlandırma gerekir, bu sürümde paragraf düzeyinde korunuyor. */
+    var kalin = runlar.some(function(r){ return r.kalin });
+    var egik  = runlar.some(function(r){ return r.egik });
+    var alti  = runlar.some(function(r){ return r.alti });
+    var hepsiKalin = runlar.every(function(r){ return r.kalin });
+    var font = (hepsiKalin ? 'F2' : kalin && runlar.length === 1 ? 'F2' : 'F1');
+    if (!hepsiKalin && kalin && runlar.length > 1) font = 'F1';
+    if (egik && font === 'F1') font = 'F3';
+    if (egik && font === 'F2') font = 'F4';
+
+    var metin = runlar.map(function(r){ return r.metin || '' }).join('');
+    if (!metin.trim()) { y -= SATIR; if (y < KENAR) yeniSayfa(); return }
+
+    var satirlar = kir(metin, BOY, EN);
+    satirlar.forEach(function (s, i) {
+      if (y - SATIR < KENAR) yeniSayfa();
+      y -= SATIR;
+      var g = genislik(s, BOY), x = KENAR;
+      var h = p.hiza || 0;
+      if (h === 1) x = KENAR + EN - g;                 // sağ
+      else if (h === 2) x = KENAR + (EN - g) / 2;      // orta
+      var yayma = 0;
+      if (h === 3 && i < satirlar.length - 1 && s.indexOf(' ') !== -1){
+        var bosluk = (s.match(/ /g) || []).length;     // iki yana yaslı
+        if (bosluk) yayma = (EN - g) / bosluk;
+        if (yayma > BOY) yayma = 0;                    // aşırı açılmayı engelle
+      }
+      akis.push({ x:x, y:y, s:s, font:font, boy:BOY, yayma:yayma,
+                  alti:alti, genislik: yayma ? EN : g });
+    });
+    y -= PARA;
+    if (y < KENAR) yeniSayfa();
+  });
+  sayfalar.push(akis);
+
+  /* ── PDF nesneleri ── */
+  var icerikler = sayfalar.map(function (sayfa) {
+    var c = '';
+    sayfa.forEach(function (t) {
+      c += 'BT /' + t.font + ' ' + t.boy + ' Tf ';
+      if (t.yayma) c += t.yayma.toFixed(2) + ' Tw ';
+      c += t.x.toFixed(2) + ' ' + t.y.toFixed(2) + ' Td (' + kacir(t.s) + ') Tj ';
+      if (t.yayma) c += '0 Tw ';
+      c += 'ET\n';
+      if (t.alti){
+        var cy = (t.y - t.boy * 0.14).toFixed(2);
+        c += (t.boy * 0.055).toFixed(2) + ' w ' + t.x.toFixed(2) + ' ' + cy
+           + ' m ' + (t.x + t.genislik).toFixed(2) + ' ' + cy + ' l S\n';
+      }
+    });
+    return c;
+  });
+
+  var nesneler = [];
+  function ekle(s){ nesneler.push(s); return nesneler.length }
+
+  var FARK = '/Differences [136 /gbreve /Gbreve /scedilla /Scedilla '
+           + '/Idotaccent /dotlessi]';
+  var encId = ekle('<< /Type /Encoding /BaseEncoding /WinAnsiEncoding '
+                 + FARK + ' >>');
+  var fontIds = ['Helvetica','Helvetica-Bold','Helvetica-Oblique','Helvetica-BoldOblique']
+    .map(function (ad) {
+      return ekle('<< /Type /Font /Subtype /Type1 /BaseFont /' + ad
+                + ' /Encoding ' + encId + ' 0 R >>') });
+
+  var sayfaIds = [], icerikIds = [];
+  icerikler.forEach(function (c) {
+    icerikIds.push(ekle('<< /Length ' + c.length + ' >>\nstream\n' + c + 'endstream'));
+  });
+
+  var agacId = nesneler.length + icerikler.length + 1;
+  icerikler.forEach(function (c, i) {
+    sayfaIds.push(ekle('<< /Type /Page /Parent ' + agacId + ' 0 R '
+      + '/MediaBox [0 0 ' + SAYFA_EN + ' ' + SAYFA_BOY + '] '
+      + '/Resources << /Font << /F1 ' + fontIds[0] + ' 0 R /F2 ' + fontIds[1]
+      + ' 0 R /F3 ' + fontIds[2] + ' 0 R /F4 ' + fontIds[3] + ' 0 R >> >> '
+      + '/Contents ' + icerikIds[i] + ' 0 R >>'));
+  });
+
+  var gercekAgac = ekle('<< /Type /Pages /Count ' + sayfaIds.length
+    + ' /Kids [' + sayfaIds.map(function(i){ return i + ' 0 R' }).join(' ') + '] >>');
+  /* sayfaların /Parent değerini düzelt */
+  sayfaIds.forEach(function (i) {
+    nesneler[i-1] = nesneler[i-1].replace('/Parent ' + agacId + ' 0 R',
+                                          '/Parent ' + gercekAgac + ' 0 R');
+  });
+
+  var bilgiId = ekle('<< /Title (' + kacir(secenek.baslik || 'Belge')
+    + ') /Producer (Dosya360) /Creator (Dosya360 Belge Araclari) >>');
+  var kokId = ekle('<< /Type /Catalog /Pages ' + gercekAgac + ' 0 R >>');
+
+  /* ── birleştir ── */
+  var pdf = '%PDF-1.4\n%\u00E2\u00E3\u00CF\u00D3\n';
+  var konum = [];
+  nesneler.forEach(function (g, i) {
+    konum.push(pdf.length);
+    pdf += (i+1) + ' 0 obj\n' + g + '\nendobj\n';
+  });
+  var xref = pdf.length;
+  pdf += 'xref\n0 ' + (nesneler.length + 1) + '\n0000000000 65535 f \n';
+  konum.forEach(function (k) {
+    pdf += ('0000000000' + k).slice(-10) + ' 00000 n \n' });
+  pdf += 'trailer\n<< /Size ' + (nesneler.length + 1) + ' /Root ' + kokId
+       + ' 0 R /Info ' + bilgiId + ' 0 R >>\nstartxref\n' + xref + '\n%%EOF';
+
+  /* latin-1 bayt dizisi */
+  var bayt = new Uint8Array(pdf.length);
+  for (var i = 0; i < pdf.length; i++) bayt[i] = pdf.charCodeAt(i) & 0xFF;
+  return new Blob([bayt], { type: 'application/pdf' });
+};
+
+if (typeof module !== 'undefined' && module.exports) module.exports = PD;
+else kok.BAPDF = PD;
+
+})(typeof window !== 'undefined' ? window : globalThis);
+
+
 /* ══ BELGE ARAÇLARI — analiz motoru ════════════════════════════════
    Tamamen kural tabanlı ve tarayıcıda çalışır. Hiçbir yapay zekâ
    servisine, hiçbir sunucuya metin gönderilmez.
@@ -10993,6 +11337,11 @@ var TURLER = [
     anahtar:['ihtarname','kesideci','ihtar olunur','muhatap'], agirlik:3 },
   { id:'icra',      ad:'İcra takibi / ödeme emri',
     anahtar:['odeme emri','icra mudurlugu','takip talebi','icra takibi','itirazin iptali'], agirlik:3 },
+  { id:'iddianame', ad:'İddianame',
+    anahtar:['iddianame','kamu davasi acilmasi','sevk maddesi','sevk maddeleri',
+             'supheli','sorusturma no','cumhuriyet bassavciligi'], agirlik:3 },
+  { id:'savunma',   ad:'Savunma / esas hakkında beyan',
+    anahtar:['savunma','esas hakkinda','beraat','mudafii','mudafi'], agirlik:2 },
   { id:'karar',     ad:'Gerekçeli karar',
     anahtar:['gerekceli karar','hukum','geregi dusunuldu','karar verilmistir','gerekce'], agirlik:3 },
   { id:'bilirkisi', ad:'Bilirkişi raporu',
@@ -11024,6 +11373,34 @@ var KOLLAR = [
 /* ── arabuluculuk dava şartı olan kollar ───────────────────────── */
 var ARABULUCU_SART = { is:'7036 sayılı Kanun m.3', ticari:'TTK m.5/A',
                        tuketici:'6502 sayılı Kanun m.73/A', kira:'HMK m.ek — kira uyuşmazlıkları' };
+
+/* ── suç adları ve TCK karşılıkları ───────────────────────────── */
+var SUCLAR = [
+  { ad:'Kasten yaralama',                 mad:'TCK m.86', anahtar:['kasten yaralama','yaralama'] },
+  { ad:'Tehdit',                          mad:'TCK m.106', anahtar:['tehdit'] },
+  { ad:'Hakaret',                         mad:'TCK m.125', anahtar:['hakaret'] },
+  { ad:'Hırsızlık',                       mad:'TCK m.141-142', anahtar:['hirsizlik'] },
+  { ad:'Dolandırıcılık',                  mad:'TCK m.157-158', anahtar:['dolandiricilik'] },
+  { ad:'Güveni kötüye kullanma',          mad:'TCK m.155', anahtar:['guveni kotuye kullanma'] },
+  { ad:'Mala zarar verme',                mad:'TCK m.151', anahtar:['mala zarar verme'] },
+  { ad:'Konut dokunulmazlığını ihlal',    mad:'TCK m.116', anahtar:['konut dokunulmazlig'] },
+  { ad:'Kişiyi hürriyetinden yoksun kılma', mad:'TCK m.109', anahtar:['hurriyetinden yoksun'] },
+  { ad:'Resmî belgede sahtecilik',        mad:'TCK m.204', anahtar:['resmi belgede sahtecilik'] },
+  { ad:'Özel belgede sahtecilik',         mad:'TCK m.207', anahtar:['ozel belgede sahtecilik'] },
+  { ad:'Zimmet',                          mad:'TCK m.247', anahtar:['zimmet'] },
+  { ad:'Rüşvet',                          mad:'TCK m.252', anahtar:['rusvet'] },
+  { ad:'Görevi kötüye kullanma',          mad:'TCK m.257', anahtar:['gorevi kotuye kullanma'] },
+  { ad:'Uyuşturucu madde ticareti',       mad:'TCK m.188', anahtar:['uyusturucu madde ticareti','uyusturucu ticaret'] },
+  { ad:'Uyuşturucu kullanmak için bulundurma', mad:'TCK m.191', anahtar:['kullanmak icin uyusturucu','m.191','191'] },
+  { ad:'Taksirle yaralama',               mad:'TCK m.89', anahtar:['taksirle yaralama'] },
+  { ad:'Trafik güvenliğini tehlikeye sokma', mad:'TCK m.179', anahtar:['trafik guvenligini tehlikeye'] },
+  { ad:'Kasten öldürme',                  mad:'TCK m.81', anahtar:['kasten oldurme'] },
+  { ad:'Cinsel taciz',                    mad:'TCK m.105', anahtar:['cinsel taciz'] },
+  { ad:'Şantaj',                          mad:'TCK m.107', anahtar:['santaj'] },
+  { ad:'İftira',                          mad:'TCK m.267', anahtar:['iftira'] },
+  { ad:'Nafaka yükümlülüğünü ihlal',      mad:'2004 s. İİK m.344', anahtar:['nafaka yukumlulugunu ihlal'] },
+  { ad:'Çek kanununa muhalefet',          mad:'5941 s. Kanun m.5', anahtar:['karsiliksiz cek','cek kanunu'] }
+];
 
 /* ── HMK 119 — dava dilekçesinin zorunlu unsurları ─────────────── */
 var HMK119 = [
@@ -11111,6 +11488,19 @@ var ZAYIF = [
       + 'Eklerin "EK-1, EK-2" biçiminde listelenmesi dosyanın izlenebilirliğini artırır.' }
 ];
 
+/* ── iddianamede aranan unsurlar (CMK m.170/3) ────────────────── */
+var CMK170 = [
+  { id:'suphAd',  ad:'Şüphelinin kimlik ve adres bilgileri',  bul:/supheli|sanik/ },
+  { id:'mudafi',  ad:'Müdafi veya vekilin adı',               bul:/mudafi|mudafii|vekil/ },
+  { id:'magdur',  ad:'Mağdur veya suçtan zarar görenin kimliği', bul:/magdur|musteki|katilan|suctan zarar/ },
+  { id:'sucTar',  ad:'Suçun işlendiği yer, tarih ve zaman dilimi', bul:/suc tarihi|olay tarihi|tarihinde/ },
+  { id:'sucDel',  ad:'Suçun delilleri',                        bul:/delil|tutanak|kamera|ifade|rapor/ },
+  { id:'sevk',    ad:'Yüklenen suç ve uygulanması istenen kanun maddeleri',
+    bul:/sevk madde|uygulanmasi istenen|tck|turk ceza kanunu|m\.\s?\d/ },
+  { id:'sonuc',   ad:'Sonuç ve talep (kamu davası açılması istemi)',
+    bul:/kamu davasi|cezalandirilmasi|sonuc ve talep|talep olunur|iddia ve talep/ }
+];
+
 /* ── süre kuralları ────────────────────────────────────────────── */
 var SURELER = [
   { kol:null,  tur:'cevap',    ad:'Cevap dilekçesi',        gun:14,
@@ -11140,6 +11530,8 @@ AN.coz = function (paragraflar) {
     tur: null, turAd: 'Belirlenemedi', kol: null, kolAd: null,
     mahkeme: null, esas: null, taraflar: [], tarihler: [],
     talep: null, kelime: 0, satir: paragraflar.length,
+    suclar: [], maddeler: [], sucYazili: null, sucTarihi: null,
+    sucYeri: null, sevk: null, bolumler: [],
     ozet: [], eksikler: [], zayiflar: [], notlar: []
   };
 
@@ -11171,16 +11563,58 @@ AN.coz = function (paragraflar) {
   if (em) sonuc.esas = em[1] + '/' + em[2];
 
   /* ── taraflar ── */
-  ['DAVACI','DAVALI','MÜVEKKİL','MÜVEKKİLİM','VEKİL','KEŞİDECİ','MUHATAP',
-   'ALACAKLI','BORÇLU','SANIK','MÜŞTEKİ','KATILAN','ŞÜPHELİ'].forEach(function (rol) {
-    var r = new RegExp(rol + '\\s*(?:VEK[İI]L[İI])?\\s*[:：]\\s*([^\\n]{2,90})', 'i');
-    var m = metin.match(r);
-    if (m) {
-      var ad = m[1].trim().replace(/\s+/g,' ').replace(/[,;]\s*$/, '');
-      if (ad && sonuc.taraflar.length < 8)
-        sonuc.taraflar.push({ rol: rol.charAt(0) + rol.slice(1).toLowerCase(), ad: ad });
-    }
+  var ROLLER = ['DAVACI','DAVALI','MÜVEKKİL','MÜVEKKİLİM','KEŞİDECİ','MUHATAP',
+                'ALACAKLI','BORÇLU','SANIK','SANIKLAR','ŞÜPHELİ','ŞÜPHELİLER',
+                'MÜŞTEKİ','MAĞDUR','KATILAN','SUÇTAN ZARAR GÖREN','VEKİL','MÜDAFİ','MÜDAFİİ'];
+  var ROL_ADI = { 'MÜVEKKİLİM':'Müvekkil', 'SANIKLAR':'Sanık', 'ŞÜPHELİLER':'Şüpheli',
+                  'MÜDAFİİ':'Müdafi', 'SUÇTAN ZARAR GÖREN':'Suçtan zarar gören' };
+  function rolAdi(r){
+    if (ROL_ADI[r]) return ROL_ADI[r];
+    return r.charAt(0) + r.slice(1).toLocaleLowerCase('tr-TR');
+  }
+  /* "SANIK : Ali Veli" kalıbı; ad yoksa sonraki satırlardan alınır */
+  satirlar.forEach(function (s, si) {
+    if (sonuc.taraflar.length >= 10) return;
+    var m = s.match(/^\s*([A-ZÇĞİÖŞÜ\s]{3,22}?)\s*(?:VEKİLİ|VEKİLLERİ)?\s*[:：]\s*(.*)$/);
+    if (!m) return;
+    var rol = m[1].trim().replace(/\s+/g, ' ');
+    if (ROLLER.indexOf(rol) === -1) return;
+    var ad = (m[2] || '').trim();
+    var vekilMi = /VEKİL/.test(s.slice(0, s.indexOf(':')));
+    /* ad aynı satırda yoksa bir sonraki dolu satıra bak */
+    for (var j = si + 1; !ad && j < Math.min(si + 3, satirlar.length); j++)
+      if (satirlar[j].trim() && !/[:：]\s*$/.test(satirlar[j])) ad = satirlar[j].trim();
+    if (!ad) return;
+    ad = ad.replace(/\s+/g, ' ').replace(/[,;]\s*$/, '').slice(0, 110);
+    var etiket = rolAdi(rol) + (vekilMi && !/VEK|MÜDAF/.test(rol) ? ' vekili' : '');
+    if (!sonuc.taraflar.some(function(x){ return x.rol === etiket && x.ad === ad }))
+      sonuc.taraflar.push({ rol: etiket, ad: ad, satir: si + 1 });
   });
+
+  /* ── suç tespiti ── */
+  sonuc.suclar = [];
+  SUCLAR.forEach(function (s) {
+    if (sonuc.suclar.length >= 6) return;
+    if (s.anahtar.some(function(a){ return d.indexOf(a) !== -1 }))
+      sonuc.suclar.push({ ad: s.ad, mad: s.mad });
+  });
+  /* belgede açıkça yazan "SUÇ :" satırı */
+  var sm = metin.match(/\bSU[ÇC]\s*(?:ADI|U)?\s*[:：]\s*([^\n]{2,90})/i);
+  if (sm) sonuc.sucYazili = sm[1].trim().replace(/\s+/g,' ');
+  var stm = metin.match(/\bSU[ÇC]\s*TAR[İI]H[İI]\s*[:：]\s*([^\n]{2,60})/i);
+  if (stm) sonuc.sucTarihi = stm[1].trim();
+  var sym = metin.match(/\bSU[ÇÇC]\s*YER[İI]\s*[:：]\s*([^\n]{2,60})/i);
+  if (sym) sonuc.sucYeri = sym[1].trim();
+  var svm = metin.match(/SEVK\s*MADDE(?:S[İI]|LER[İI])?\s*[:：]\s*([^\n]{2,120})/i);
+  if (svm) sonuc.sevk = svm[1].trim().replace(/\s+/g,' ');
+  /* metinde geçen TCK/kanun maddeleri */
+  sonuc.maddeler = [];
+  var mdRe = /\b(TCK|CMK|HMK|TBK|TMK|İİK|IIK|TTK|İYUK|IYUK)\s*(?:m\.?|madde)?\s*([0-9]{1,3}(?:\/[0-9a-zç]{1,3})?)/gi, md;
+  while ((md = mdRe.exec(metin)) !== null){
+    var et = md[1].toUpperCase() + ' m.' + md[2];
+    if (sonuc.maddeler.indexOf(et) === -1) sonuc.maddeler.push(et);
+    if (sonuc.maddeler.length >= 12) break;
+  }
 
   /* ── tarihler ── */
   var TR = /\b(0?[1-9]|[12][0-9]|3[01])[.\/-](0?[1-9]|1[0-2])[.\/-](20[0-9]{2})\b/g;
@@ -11199,17 +11633,57 @@ AN.coz = function (paragraflar) {
     if (kes) sonuc.talep = kes.slice(0, 420) + (kes.length > 420 ? '…' : '');
   }
 
+  /* ══ BÖLÜMLER ══ — belgenin ana başlıkları, geçtikleri satırla */
+  var BAS = /^\s*([A-ZÇĞİÖŞÜ0-9][A-ZÇĞİÖŞÜ0-9 .,\/\-()İ]{3,60})\s*:?\s*$/;
+  satirlar.forEach(function (s, i) {
+    if (sonuc.bolumler.length >= 14) return;
+    var m = s.match(BAS);
+    if (!m) return;
+    var b = m[1].trim();
+    if (b.length < 5 || /^\d+$/.test(b)) return;
+    if (/^T\.?C\.?$/.test(b)) return;
+    if (sonuc.mahkeme && sonuc.mahkeme.indexOf(b) !== -1) return;
+    if (/MAHKEMES|BAŞSAVCILI|MÜDÜRLÜĞÜ|HAKİMLİĞİ/.test(b)) return;
+    if (ROLLER.indexOf(b) !== -1) return;
+    sonuc.bolumler.push({ ad: b, satir: i + 1 });
+  });
+
   /* ══ ÖZET ══ */
   var o = sonuc.ozet;
-  o.push('Belge ' + sonuc.turAd.toLowerCase() + ' olarak değerlendirildi'
-    + (sonuc.kolAd ? ', konu alanı: ' + sonuc.kolAd : '') + '.');
+  o.push('Belge türü: ' + sonuc.turAd
+    + (sonuc.kolAd ? ' · Konu alanı: ' + sonuc.kolAd : '') + '.');
+  var noAd = sonuc.tur === 'iddianame' ? 'Soruşturma no' : 'Esas no';
   if (sonuc.mahkeme)
-    o.push('Muhatap merci: ' + sonuc.mahkeme + (sonuc.esas ? ' · Esas ' + sonuc.esas : '') + '.');
+    o.push('Muhatap merci: ' + sonuc.mahkeme
+      + (sonuc.esas ? ' · ' + noAd + ' ' + sonuc.esas : '') + '.');
+  else if (sonuc.esas) o.push(noAd + ': ' + sonuc.esas + '.');
+
   if (sonuc.taraflar.length)
-    o.push('Taraflar: ' + sonuc.taraflar.map(function(t){ return t.rol + ' — ' + t.ad }).join(' · '));
+    sonuc.taraflar.forEach(function (tr) { o.push(tr.rol + ': ' + tr.ad) });
+  else o.push('Taraf satırı (DAVACI, SANIK, MÜŞTEKİ gibi) bulunamadı.');
+
+  /* suç bilgisi */
+  if (sonuc.sucYazili) o.push('Belgede yazılı suç: ' + sonuc.sucYazili + '.');
+  if (sonuc.suclar.length){
+    var liste = sonuc.suclar.map(function(s){ return s.ad + ' (' + s.mad + ')' }).join(' · ');
+    o.push((sonuc.sucYazili ? 'Metinde ayrıca geçen suç başlıkları: ' : 'Metinde geçen suç başlıkları: ')
+      + liste + '.');
+  }
+  if (sonuc.sucTarihi) o.push('Suç tarihi: ' + sonuc.sucTarihi + '.');
+  if (sonuc.sucYeri)   o.push('Suç yeri: ' + sonuc.sucYeri + '.');
+  if (sonuc.sevk)      o.push('Sevk maddeleri: ' + sonuc.sevk + '.');
+  if (sonuc.maddeler.length)
+    o.push('Belgede anılan mevzuat: ' + sonuc.maddeler.join(', ') + '.');
+
+  if (sonuc.bolumler.length >= 2)
+    o.push('Belgenin bölümleri: '
+      + sonuc.bolumler.map(function(b){ return b.ad }).join(' → ') + '.');
+
   if (sonuc.tarihler.length)
-    o.push('Belgede ' + sonuc.tarihler.length + ' tarih geçiyor; en erken '
-      + sonuc.tarihler[0] + ', metinde son geçen ' + sonuc.tarihler[sonuc.tarihler.length-1] + '.');
+    o.push('Belgede ' + sonuc.tarihler.length + ' tarih geçiyor: '
+      + sonuc.tarihler.slice(0, 8).join(', ')
+      + (sonuc.tarihler.length > 8 ? ' …' : '') + '.');
+
   if (sonuc.talep) o.push('Talep bölümü: ' + sonuc.talep);
   else o.push('Ayrı bir talep sonucu başlığı bulunamadı.');
   o.push(sonuc.satir + ' satır, yaklaşık ' + sonuc.kelime + ' kelime.');
@@ -11233,6 +11707,20 @@ AN.coz = function (paragraflar) {
               : ' · Eksikliği dilekçeyi geçersiz kılmaz, ancak ispat yükünü zayıflatır.')
       });
     });
+  }
+
+  /* iddianame — CMK m.170/3 */
+  if (sonuc.tur === 'iddianame') {
+    CMK170.forEach(function (u) {
+      if (u.bul.test(d)) return;
+      sonuc.eksikler.push({ agir:true, ad:u.ad,
+        dayanak:'CMK m.170/3 · İddianamede bulunması zorunlu unsurlardandır; '
+          + 'eksikse iddianame iade edilebilir (CMK m.174).' });
+    });
+    if (!/uzlast/.test(d) && /m\.?\s?86|yaralama|tehdit|hakaret|konut dokunulmazlig/.test(d))
+      sonuc.eksikler.push({ agir:true, ad:'Uzlaştırma işlemine dair kayıt görünmüyor',
+        dayanak:'CMK m.253-254 · Uzlaştırma kapsamındaki suçlarda uzlaştırma, '
+          + 'kovuşturma şartıdır. Yapılmadan açılan dava usulden reddedilir.' });
   }
 
   /* arabuluculuk dava şartı */
@@ -11651,7 +12139,7 @@ async function baBol(bicim){
   try{
     for (var i = 0; i < parcalar.length; i++){
       var ad = baAdi + '-bolum-' + (i+1);
-      if (bicim === 'udf') baSakla(await BA.udfYap(parcalar[i]), ad + '.udf');
+      if (bicim === 'udf') baSakla(await BA.udfYap(parcalar[i], null, baBelge.ham), ad + '.udf');
       else                 baSakla(await BA.docxYap(parcalar[i]), ad + '.docx');
       await new Promise(function(r){ setTimeout(r, 300) });
     }
@@ -11684,7 +12172,7 @@ async function baIndir(bicim){
   try{
     var boy = 0, ad = '';
     if (bicim === 'udf'){
-      ad = baAdi + '.udf';  boy = baSakla(await BA.udfYap(baBelge.paragraflar), ad) }
+      ad = baAdi + '.udf';  boy = baSakla(await BA.udfYap(baBelge.paragraflar, null, baBelge.ham), ad) }
     if (bicim === 'docx'){
       ad = baAdi + '.docx'; boy = baSakla(await BA.docxYap(baBelge.paragraflar), ad) }
     if (bicim === 'txt'){
@@ -11692,14 +12180,14 @@ async function baIndir(bicim){
       boy = baSakla(new Blob([BA.metinYap(baBelge.paragraflar)],
             { type:'text/plain;charset=utf-8' }), ad) }
     if (bicim === 'pdf'){
-      var w = window.open('', '_blank');
-      if (!w){ baBildir('ba-indir-sonuc',
-        'Yazdırma penceresi engellendi. Tarayıcının açılır pencere iznini verin.', false); return }
-      w.document.write(BA.html(baBelge.paragraflar, baAdi));
-      w.document.close();
-      setTimeout(function(){ w.focus(); w.print() }, 450);
+      if (typeof BAPDF === 'undefined'){
+        baBildir('ba-indir-sonuc', 'PDF üreticisi yüklenemedi. Sayfayı yenileyin.', false);
+        return;
+      }
+      ad = baAdi + '.pdf';
+      boy = baSakla(BAPDF.yap(baBelge.paragraflar, { baslik: baAdi }), ad);
       baBildir('ba-indir-sonuc',
-        'Yazdırma penceresi açıldı · "Hedef" kısmından "PDF olarak kaydet" seçin.', true);
+        ad + ' indirildi · ' + baBoyut(boy) + ' · A4, hiza ve biçimlendirme korundu', true);
       if (typeof logla === 'function') logla('belge_disa_aktar', baAdi + ' · pdf');
       return;
     }
