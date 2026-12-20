@@ -167,6 +167,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   transition:border-color .16s,background .16s,box-shadow .16s}
 .lfield input::placeholder{color:#A9B5C9}
 .lfield input:focus{border-color:#2E6FD4;background:#fff;box-shadow:0 0 0 3.5px rgba(46,111,212,.14)}
+
+/* ── DUYURULAR ──────────────────────────────── */
+.dy-kutu{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;margin-bottom:18px}
+.dy-izg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+@media(max-width:820px){.dy-izg{grid-template-columns:1fr}}
+.dy-al label{display:block;font-size:11.5px;font-weight:600;color:var(--text);margin-bottom:4px}
+.dy-al input,.dy-al select,.dy-al textarea{width:100%;padding:9px 11px;border:1px solid var(--border);
+  border-radius:9px;font-family:inherit;font-size:13px;background:var(--bg);color:var(--text);outline:none}
+.dy-al textarea{min-height:76px;resize:vertical}
+.dy-al input:focus,.dy-al select:focus,.dy-al textarea:focus{border-color:var(--gold);background:#fff}
+.dy-al.eksik input,.dy-al.eksik textarea{border-color:#C02626;background:#FDF4F4}
+.dy-sec{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text);padding:8px 0}
+.dy-sec input{width:16px;height:16px;accent-color:var(--gold)}
+.dy-dur{font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.dy-dur.ac{background:#E3F4EC;color:#0C7A52}
+.dy-dur.ka{background:#F0F2F6;color:var(--hint)}
+.dy-dur.pp{background:#FFF6E3;color:#8A6A20}
+.dy-sonuc{font-size:12.5px;padding:9px 12px;border-radius:9px;margin-top:10px;display:none}
+.dy-sonuc.iyi{background:#E3F4EC;color:#0C7A52;display:block}
+.dy-sonuc.kot{background:#FBE9E9;color:#C02626;display:block}
 </style>
 </head>
 <body>
@@ -273,6 +293,60 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     </div>
     <div id="ziyaret-bolum" style="margin-bottom:24px">
       <div class="spinner"><div class="spinner-circle"></div></div>
+    </div>
+
+
+    <!-- DUYURULAR -->
+    <div class="section-title"><span>Duyurular</span>
+      <span id="duyuru-sayisi" style="font-size:13px;color:var(--muted);font-weight:400"></span>
+    </div>
+    <div class="dy-kutu">
+      <div id="duyuru-form">
+        <div class="dy-izg">
+          <div class="dy-al" id="dy-a-baslik"><label for="dy-baslik">Başlık *</label>
+            <input type="text" id="dy-baslik" placeholder="Kurgusal Duruşma modülü yayında" maxlength="120"></div>
+          <div class="dy-al"><label for="dy-tur">Tür</label>
+            <select id="dy-tur">
+              <option>Yeni özellik</option><option>Güncelleme</option>
+              <option>Bakım</option><option>Kampanya</option><option>Duyuru</option>
+            </select></div>
+          <div class="dy-al"><label for="dy-yayin">Yayın tarihi</label>
+            <input type="date" id="dy-yayin"></div>
+          <div class="dy-al"><label for="dy-bitis">Bitiş (boş = süresiz)</label>
+            <input type="date" id="dy-bitis"></div>
+        </div>
+        <div class="dy-al" id="dy-a-icerik" style="margin-bottom:10px">
+          <label for="dy-icerik">İçerik *</label>
+          <textarea id="dy-icerik" placeholder="Kullanıcıya gösterilecek metin."></textarea>
+        </div>
+        <div class="dy-izg">
+          <div class="dy-al"><label for="dy-baglanti">Bağlantı (isteğe bağlı)</label>
+            <input type="text" id="dy-baglanti" placeholder="https://dosya360.com/..."></div>
+          <div class="dy-al"><label for="dy-bgyazi">Bağlantı yazısı</label>
+            <input type="text" id="dy-bgyazi" placeholder="Detayları gör"></div>
+          <div class="dy-al" style="display:flex;align-items:flex-end">
+            <label class="dy-sec"><input type="checkbox" id="dy-popup" checked>
+              <span>Girişte pop-up göster</span></label></div>
+          <div class="dy-al" style="display:flex;align-items:flex-end">
+            <button class="btn" onclick="duyuruKaydet()" style="width:100%">Duyuru yayınla</button></div>
+        </div>
+        <div class="dy-sonuc" id="dy-sonuc"></div>
+        <div style="font-size:11.5px;color:var(--hint);margin-top:10px;line-height:1.6">
+          Pop-up işaretliyse duyuru her kullanıcıya uygulamaya girişte <b>bir kez</b> gösterilir ve
+          kapatıldığında bir daha çıkmaz. İşaretli değilse yalnızca ana sayfadaki duyuru listesinde görünür.
+        </div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>Yayın</th><th>Başlık</th><th>Tür</th><th>Pop-up</th>
+          <th>Gören</th><th>Durum</th><th>İşlem</th>
+        </tr></thead>
+        <tbody id="duyuru-tbody">
+          <tr><td colspan="7"><div class="spinner"><div class="spinner-circle"></div></div></td></tr>
+        </tbody>
+      </table>
     </div>
 
     <!-- PAKET BAŞVURULARI -->
@@ -382,10 +456,15 @@ const SUPABASE_URL = 'https://gzyqwbvvorgepazjpkjt.supabase.co'
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6eXF3YnZ2b3JnZXBhempwa2p0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQzNjgwNjgsImV4cCI6MjA5OTk0NDA2OH0.H1aVkbCLciXCGbkvsG0jPmYkm5IBXhwstwVkM490-gI'
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
 
-// Geçiş dönemi: her iki adres de admin sayılır.
-// Supabase'de e-posta değiştikten sonra eski adres listeden çıkarılabilir.
-const ADMIN_EMAILLER = ['hello@dosya360.com', 'info@otukenmedya.com']
+// Geçiş dönemi: listedeki her adres admin sayılır.
+// Kullanılmayan adres çıkarılabilir. Veritabanındaki is_admin()
+// fonksiyonu da aynı listeyi içermeli, yoksa panel açılır ama veri gelmez.
+const ADMIN_EMAILLER = ['info@dosya360.com', 'hello@dosya360.com', 'info@otukenmedya.com']
 const ADMIN_EMAIL = ADMIN_EMAILLER[0]
+document.addEventListener('DOMContentLoaded', function(){
+  const y = document.getElementById('dy-yayin')
+  if(y && !y.value) y.value = new Date().toISOString().slice(0,10)
+})
 function adminMi(e){ return ADMIN_EMAILLER.indexOf(String(e||'').toLowerCase()) > -1 }
 let tumKullanicilar = []
 let aboneMap = {}
@@ -429,6 +508,7 @@ async function cikisYap() {
 
 // ── VERİ YÜKLEme ──────────────────────────────────────────
 async function veriYukle() {
+  duyuruListesi()
   const { data: kullanicilar, error } = await sb
     .from('kullanici_profil')
     .select('*')
@@ -1323,6 +1403,105 @@ sb.auth.getSession().then(({ data: { session } }) => {
     catch(_){ yerliAlert(mesaj) }
   }
 })()
+
+// ══ DUYURULAR ═══════════════════════════════════════════════
+function dySonuc(mesaj, iyi){
+  const e = document.getElementById('dy-sonuc')
+  e.textContent = mesaj
+  e.className = 'dy-sonuc ' + (iyi ? 'iyi' : 'kot')
+  if(iyi) setTimeout(function(){ e.className = 'dy-sonuc' }, 4000)
+}
+
+async function duyuruListesi(){
+  const tb = document.getElementById('duyuru-tbody')
+  if(!tb) return
+  try{
+    const { data, error } = await sb.rpc('duyuru_yonetim')
+    if(error) throw error
+    const l = data || []
+    document.getElementById('duyuru-sayisi').textContent =
+      l.length ? (l.length + ' duyuru') : ''
+    if(!l.length){
+      tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--hint);padding:22px">Henüz duyuru yok.</td></tr>'
+      return
+    }
+    tb.innerHTML = l.map(function(d){
+      const tar = d.yayin_tarihi ? new Date(d.yayin_tarihi).toLocaleDateString('tr-TR') : '—'
+      const bit = d.bitis ? ' → ' + new Date(d.bitis).toLocaleDateString('tr-TR') : ''
+      return '<tr>'
+        + '<td style="white-space:nowrap">' + tar + bit + '</td>'
+        + '<td>' + dyKac(d.baslik) + '</td>'
+        + '<td>' + dyKac(d.tur || '—') + '</td>'
+        + '<td>' + (d.popup ? '<span class="dy-dur pp">pop-up</span>' : '—') + '</td>'
+        + '<td>' + (d.goren_sayisi || 0) + '</td>'
+        + '<td><span class="dy-dur ' + (d.aktif ? 'ac' : 'ka') + '">'
+        +   (d.aktif ? 'yayında' : 'kapalı') + '</span></td>'
+        + '<td style="white-space:nowrap">'
+        +   '<button class="tbtn" onclick="duyuruAcKapa(' + d.id + ',' + (!d.aktif) + ')">'
+        +     (d.aktif ? 'Kapat' : 'Aç') + '</button> '
+        +   '<button class="tbtn" onclick="duyuruSil(' + d.id + ')">Sil</button>'
+        + '</td></tr>'
+    }).join('')
+  }catch(e){
+    tb.innerHTML = '<tr><td colspan="7" style="color:#C02626;padding:18px">'
+      + 'Duyurular yüklenemedi: ' + dyKac(e.message || '') + '</td></tr>'
+  }
+}
+
+function dyKac(s){
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+}
+
+async function duyuruKaydet(){
+  const baslik = document.getElementById('dy-baslik').value.trim()
+  const icerik = document.getElementById('dy-icerik').value.trim()
+  document.getElementById('dy-a-baslik').classList.toggle('eksik', !baslik)
+  document.getElementById('dy-a-icerik').classList.toggle('eksik', !icerik)
+  if(!baslik || !icerik){ dySonuc('Başlık ve içerik zorunlu.', false); return }
+  const bg = document.getElementById('dy-baglanti').value.trim()
+  if(bg && !/^https?:\/\//i.test(bg)){
+    dySonuc('Bağlantı http:// veya https:// ile başlamalı.', false); return }
+  const kayit = {
+    baslik: baslik,
+    icerik: icerik,
+    tur: document.getElementById('dy-tur').value,
+    yayin_tarihi: document.getElementById('dy-yayin').value || new Date().toISOString().slice(0,10),
+    bitis: document.getElementById('dy-bitis').value || null,
+    baglanti: bg || null,
+    baglanti_yazi: document.getElementById('dy-bgyazi').value.trim() || null,
+    popup: document.getElementById('dy-popup').checked,
+    aktif: true
+  }
+  try{
+    const { error } = await sb.from('duyurular').insert(kayit)
+    if(error) throw error
+    dySonuc('Duyuru yayınlandı.', true)
+    document.getElementById('dy-baslik').value = ''
+    document.getElementById('dy-icerik').value = ''
+    document.getElementById('dy-baglanti').value = ''
+    document.getElementById('dy-bgyazi').value = ''
+    document.getElementById('dy-bitis').value = ''
+    duyuruListesi()
+  }catch(e){ dySonuc('Kaydedilemedi: ' + (e.message || ''), false) }
+}
+
+async function duyuruAcKapa(id, yeni){
+  try{
+    const { error } = await sb.from('duyurular').update({ aktif: yeni }).eq('id', id)
+    if(error) throw error
+    duyuruListesi()
+  }catch(e){ dySonuc('Değiştirilemedi: ' + (e.message || ''), false) }
+}
+
+async function duyuruSil(id){
+  if(!confirm('Bu duyuru kalıcı olarak silinsin mi?')) return
+  try{
+    const { error } = await sb.from('duyurular').delete().eq('id', id)
+    if(error) throw error
+    duyuruListesi()
+  }catch(e){ dySonuc('Silinemedi: ' + (e.message || ''), false) }
+}
+
 </script>
 
 </body>
