@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesafeli Satış Sözleşmesi | Dosya360</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+
+<meta name="description" content="Dosya360 Mesafeli Satış Sözleşmesi — abonelik satışına ilişkin taraf hak ve yükümlülükleri">
+<link rel="canonical" href="https://dosya360.com/mesafeli.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E6FD4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l3 6a3 3 0 0 1-6 0z'/></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0C1B33;--gold:#2E6FD4;--text:#0D1526;--muted:#58637A;--border:#E3E9F2;--bg:#F6F8FC}
+/* ── Yeni tasarım: tipografi ──────────────────────── */
+h1,h2,h3,h4,.card-title,.modal-head h3{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  letter-spacing:-.028em;font-weight:700}
+
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+
+nav{background:var(--navy);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:16px;font-weight:600;color:var(--gold);text-decoration:none}
+.nav-logo svg{color:#C9A84C}
+.nav-back{font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color .15s}
+.nav-back:hover{color:#fff}
+
+.hero{background:var(--navy);padding:48px 24px 40px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(110,160,240,0.12);border:1px solid rgba(110,160,240,0.25);border-radius:20px;padding:4px 14px;font-size:11px;color:var(--gold);margin-bottom:14px;font-weight:500}
+.hero-title{font-size:30px;font-weight:600;color:#fff;margin-bottom:8px}
+.hero-sub{font-size:14px;color:rgba(255,255,255,0.45);margin-bottom:4px}
+.hero-date{font-size:12px;color:rgba(255,255,255,0.3)}
+
+.container{max-width:800px;margin:0 auto;padding:48px 24px}
+
+.toc{background:#fff;border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:36px}
+.toc-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap-6px}
+.toc-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.toc-list a{font-size:13px;color:var(--gold);text-decoration:none;display:flex;align-items:center;gap:8px;transition:color .15s}
+.toc-list a:hover{color:#0C1B33}
+.toc-list span{font-size:11px;color:var(--muted);min-width:20px}
+
+.section{background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:16px;scroll-margin-top:80px}
+.section-num{font-size:11px;font-weight:600;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.section-title{font-size:18px;font-weight:600;color:var(--text);margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.section p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:12px}
+.section p:last-child{margin-bottom:0}
+.section ul,.section ol{padding-left:20px;margin-bottom:12px}
+.section li{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:4px}
+.section strong{color:var(--text);font-weight:600}
+
+table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px}
+th{padding:10px 14px;background:var(--bg);font-weight:600;color:var(--text);text-align:left;border:1px solid var(--border);font-size:12px}
+td{padding:10px 14px;border:1px solid var(--border);color:var(--muted);vertical-align:top;line-height:1.6}
+tr:nth-child(even) td{background:#FAFAFA}
+
+.highlight{background:rgba(110,160,240,0.08);border:1px solid rgba(110,160,240,0.2);border-radius:10px;padding:16px;margin-bottom:12px}
+.highlight p{color:#92400E;margin-bottom:0}
+
+.contact-card{background:var(--navy);border-radius:12px;padding:20px;margin-top:12px}
+.contact-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.contact-row:last-child{border-bottom:none}
+.contact-label{font-size:11px;color:rgba(255,255,255,0.35);min-width:120px}
+.contact-val{font-size:13px;color:rgba(255,255,255,0.75)}
+
+footer{background:var(--navy);padding:28px 24px;text-align:center}
+.footer-text{font-size:12px;color:rgba(255,255,255,0.3)}
+.footer-logo{font-size:15px;font-weight:600;color:var(--gold);margin-bottom:8px}
+.footer-sos{display:flex;gap:8px;justify-content:center;margin:0 0 12px}
+.footer-sos a{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+  border:1px solid rgba(255,255,255,.17);border-radius:9px;color:rgba(255,255,255,.72);
+  transition:color .16s,border-color .16s,background .16s}
+.footer-sos a:hover{color:var(--gold);border-color:rgba(201,168,76,.5);background:rgba(255,255,255,.05)}
+
+/* ── ödeme logoları ─────────────────────────────── */
+.f-odeme{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:18px 0 4px;margin-top:22px;border-top:1px solid var(--kenar)}
+.f-odeme-et{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--soluk);white-space:nowrap}
+.f-odeme-logo{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.f-odeme-logo img{height:26px;width:auto;display:block;opacity:.92}
+.f-odeme-logo a{display:block;margin:0;padding:0}
+.f-odeme-logo a:hover img{opacity:1}
+.f-odeme-not{font-size:11.5px;color:var(--soluk);line-height:1.6;flex:1;min-width:230px}
+@media(max-width:620px){.f-odeme{gap:10px}.f-odeme-not{min-width:100%}}
+/* sade altbilgi (iç sayfalar): ortalı yerleşim ve kendi renkleri */
+footer>.f-odeme{justify-content:center;text-align:center;border-top:1px solid rgba(255,255,255,.1);
+  max-width:900px;margin:18px auto 0;padding:16px 16px 0}
+footer>.f-odeme .f-odeme-et{color:rgba(255,255,255,.45)}
+footer>.f-odeme .f-odeme-not{flex:0 0 100%;min-width:0;text-align:center;
+  color:rgba(255,255,255,.38);margin-top:4px}
+.f-hukuki-satir{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;
+  margin:20px 0 14px;padding:0 16px}
+.f-hukuki-satir a{font-size:12.5px;color:rgba(255,255,255,.5);text-decoration:none}
+.f-hukuki-satir a:hover{color:#C9A84C;text-decoration:underline}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-0.125em;flex-shrink:0"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l3 6a3 3 0 0 1-6 0z"/></svg> Dosya360</a>
+  <a href="/" class="nav-back">← Ana Sayfaya Dön</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">Satış</div>
+  <div class="hero-title">Mesafeli Satış Sözleşmesi</div>
+  <div class="hero-sub">6502 Sayılı Tüketicinin Korunması Hakkında Kanun Kapsamında</div>
+  <div class="hero-date">Son güncelleme: Aralık 2026</div>
+</div>
+
+<div class="container">
+  <div class="toc">
+    <div class="toc-title">İçindekiler</div>
+    <ul class="toc-list">
+      <li><a href="#s1"><span>1.</span>Taraflar</a></li>
+      <li><a href="#s2"><span>2.</span>Tanımlar</a></li>
+      <li><a href="#s3"><span>3.</span>Sözleşmenin Konusu</a></li>
+      <li><a href="#s4"><span>4.</span>Hizmetin Nitelikleri ve Bedeli</a></li>
+      <li><a href="#s5"><span>5.</span>Ödeme ve Faturalandırma</a></li>
+      <li><a href="#s6"><span>6.</span>Hizmetin İfası</a></li>
+      <li><a href="#s7"><span>7.</span>Alıcının Beyan ve Taahhütleri</a></li>
+      <li><a href="#s8"><span>8.</span>Satıcının Yükümlülükleri</a></li>
+      <li><a href="#s9"><span>9.</span>Cayma Hakkı</a></li>
+      <li><a href="#s10"><span>10.</span>Cayma Hakkının İstisnası ve Gönüllü İade</a></li>
+      <li><a href="#s11"><span>11.</span>Abonelik Süresi, Yenileme ve Fesih</a></li>
+      <li><a href="#s12"><span>12.</span>Kişisel Verilerin Korunması</a></li>
+      <li><a href="#s13"><span>13.</span>Mücbir Sebep</a></li>
+      <li><a href="#s14"><span>14.</span>Uyuşmazlıkların Çözümü</a></li>
+      <li><a href="#s15"><span>15.</span>Yürürlük</a></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <p>İşbu Mesafeli Satış Sözleşmesi ("Sözleşme"), 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca, <strong>dosya360.com</strong> internet sitesi üzerinden elektronik ortamda kurulan abonelik ilişkisinin şartlarını düzenler.</p>
+    <p>Alıcı, ödeme adımını tamamlamadan önce bu Sözleşmeyi ve <a href="/iade.html">İptal ve İade Politikası</a>nı okuduğunu, ön bilgilendirmenin kendisine yapıldığını ve şartları kabul ettiğini beyan eder.</p>
+  </div>
+
+  <div class="section" id="s1">
+    <div class="section-num">Madde 1</div>
+    <div class="section-title">Taraflar</div>
+    <p><strong>SATICI</strong></p>
+    <div class="contact-card">
+      <div class="contact-row"><span class="contact-label">Unvan</span><span class="contact-val">Metin Can Akçil (Dosya360)</span></div>
+      <div class="contact-row"><span class="contact-label">Adres</span><span class="contact-val">Kocatepe Mah. Mithatpaşa Cad. No: 48/9, Birlik İş Hanı, Çankaya / Ankara</span></div>
+      <div class="contact-row"><span class="contact-label">Vergi Dairesi / No</span><span class="contact-val">Mithatpaşa V.D. — 0201122449</span></div>
+      <div class="contact-row"><span class="contact-label">E-posta</span><span class="contact-val">hello@dosya360.com</span></div>
+      <div class="contact-row"><span class="contact-label">Telefon</span><span class="contact-val">+90 547 762 17 10</span></div>
+      <div class="contact-row"><span class="contact-label">Web Sitesi</span><span class="contact-val">dosya360.com</span></div>
+    </div>
+    <p style="margin-top:16px"><strong>ALICI</strong></p>
+    <p>Dosya360 platformuna kayıt olurken ve ödeme adımında beyan ettiği ad-soyad / unvan, adres, e-posta ve telefon bilgileriyle tanımlanan gerçek veya tüzel kişidir. Alıcının beyan ettiği bilgilerin doğruluğundan Alıcı sorumludur; fatura bu bilgiler esas alınarak düzenlenir.</p>
+  </div>
+
+  <div class="section" id="s2">
+    <div class="section-num">Madde 2</div>
+    <div class="section-title">Tanımlar</div>
+    <table>
+      <thead><tr><th>Terim</th><th>Anlamı</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Platform</strong></td><td>dosya360.com alan adı üzerinden sunulan, hukuk bürolarına yönelik bulut tabanlı büro yönetim yazılımı</td></tr>
+        <tr><td><strong>Hizmet</strong></td><td>Alıcının seçtiği pakete göre Platforma erişim hakkı ve bu kapsamdaki modüllerin kullanımı</td></tr>
+        <tr><td><strong>Abonelik Dönemi</strong></td><td>Hizmetin bedelinin peşin ödendiği aylık veya yıllık süre</td></tr>
+        <tr><td><strong>Tüketici</strong></td><td>Ticari veya mesleki olmayan amaçlarla hareket eden gerçek veya tüzel kişi</td></tr>
+        <tr><td><strong>Abonelik Sözleşmesi</strong></td><td>Platformun kullanım şartlarını düzenleyen ve dosya360.com üzerinde yayımlanan sözleşme</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section" id="s3">
+    <div class="section-num">Madde 3</div>
+    <div class="section-title">Sözleşmenin Konusu</div>
+    <p>İşbu Sözleşmenin konusu, Alıcının Platform üzerinden elektronik ortamda siparişini verdiği abonelik hizmetinin satışı ve ifasına ilişkin olarak tarafların hak ve yükümlülüklerinin belirlenmesidir.</p>
+    <p>Hizmetin teknik kapsamı, kullanım kuralları, hizmet seviyesi ve sorumluluk sınırları <strong>Abonelik Sözleşmesi</strong> ile düzenlenir. İşbu Sözleşme ile Abonelik Sözleşmesi arasında çelişki bulunması hâlinde, Alıcının tüketici sıfatını taşıdığı durumlarda Alıcı lehine olan hüküm uygulanır.</p>
+  </div>
+
+  <div class="section" id="s4">
+    <div class="section-num">Madde 4</div>
+    <div class="section-title">Hizmetin Nitelikleri ve Bedeli</div>
+    <p>Platform, hukuk bürolarının müvekkil, dava, kanuni süre, duruşma takvimi, belge, görev, ekip ve tahsilat süreçlerini tek panelden yönetmesini sağlayan, tarayıcı üzerinden çalışan bir yazılım hizmetidir. Hizmet, Alıcının bilgisayarına herhangi bir program kurulmasını gerektirmez.</p>
+    <p>Güncel paketler ve bedeller aşağıdaki gibidir:</p>
+    <table>
+      <thead><tr><th>Paket</th><th>Aylık</th><th>Yıllık Peşin</th><th>Kullanıcı</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Başlangıç</strong></td><td>1.500 TL</td><td>13.500 TL</td><td>3 kullanıcıya kadar</td></tr>
+        <tr><td><strong>Büyüme</strong></td><td>3.500 TL</td><td>28.000 TL</td><td>10 kullanıcıya kadar</td></tr>
+        <tr><td><strong>Kurumsal</strong></td><td colspan="2">Teklif usulü</td><td>10 kullanıcı üzeri</td></tr>
+      </tbody>
+    </table>
+    <div class="highlight"><p>Belirtilen bedellere <strong>KDV dâhil değildir</strong>. Ödeme adımında Alıcıya gösterilen ve onayladığı vergiler dâhil toplam tutar esas alınır. Hiçbir pakette kurulum bedeli, kayıt sayısı sınırı veya güncelleme ücreti bulunmaz.</p></div>
+    <p>Satıcı, bedellerde değişiklik yapma hakkını saklı tutar. Yürürlükteki bir abonelik döneminin bedeli, o dönem boyunca değiştirilemez; değişiklik ancak takip eden yenileme döneminde ve Madde 11 uyarınca önceden bildirilmek suretiyle uygulanır.</p>
+  </div>
+
+  <div class="section" id="s5">
+    <div class="section-num">Madde 5</div>
+    <div class="section-title">Ödeme ve Faturalandırma</div>
+    <p>Ödeme, Platform üzerinde sunulan ödeme yöntemleriyle (kredi kartı, banka kartı, havale/EFT veya ödeme bağlantısı) peşin olarak yapılır. Kart ile yapılan ödemelerde işlem, yetkili ödeme kuruluşunun altyapısı üzerinden gerçekleştirilir; <strong>kart bilgileri Satıcı tarafından görülmez ve saklanmaz</strong>.</p>
+    <p>Hizmet bedeli, abonelik dönemi başlangıcında tahsil edilir. Fatura, Alıcının kayıt sırasında beyan ettiği bilgiler esas alınarak elektronik ortamda düzenlenir ve Alıcının e-posta adresine gönderilir.</p>
+    <p>Havale veya EFT ile yapılan ödemelerde Hizmet, ödemenin Satıcı hesabına geçtiğinin teyit edilmesinin ardından başlatılır.</p>
+  </div>
+
+  <div class="section" id="s6">
+    <div class="section-num">Madde 6</div>
+    <div class="section-title">Hizmetin İfası</div>
+    <p>Hizmet, ödemenin onaylanmasının ardından Alıcının hesabı aktif hâle getirilerek <strong>derhâl ifa edilmeye başlanır</strong>. Hizmetin niteliği gereği fiziki teslimat söz konusu değildir.</p>
+    <p>Hizmetin ifa edileceği süre, satın alınan abonelik dönemidir. Satıcı, Hizmeti bu süre boyunca kesintisiz sunmak için makul çabayı gösterir; planlı bakım çalışmaları Alıcıya önceden duyurulur.</p>
+    <p>Alıcı, Hizmetin ifasına ilişkin şikâyetlerini hello@dosya360.com adresine veya Platform içindeki destek kanalına iletebilir.</p>
+  </div>
+
+  <div class="section" id="s7">
+    <div class="section-num">Madde 7</div>
+    <div class="section-title">Alıcının Beyan ve Taahhütleri</div>
+    <ul>
+      <li>Alıcı, ödeme adımını tamamlamadan önce bu Sözleşmenin ve İptal ve İade Politikasının tamamını okuduğunu ve onayladığını kabul eder.</li>
+      <li>Alıcı, kayıt sırasında verdiği bilgilerin doğru ve güncel olduğunu taahhüt eder.</li>
+      <li>Alıcı, hesabına ait kullanıcı adı ve parolanın gizliliğinden kendisi sorumludur.</li>
+      <li>Alıcı, Platforma yüklediği verilerin hukuka uygunluğundan ve bu veriler bakımından ilgili mevzuattan doğan yükümlülüklerin yerine getirilmesinden sorumludur.</li>
+      <li>Alıcı, Hizmeti üçüncü kişilere devredemez, yeniden satamaz veya abonelik kapsamı dışındaki kişilerin kullanımına açamaz.</li>
+    </ul>
+  </div>
+
+  <div class="section" id="s8">
+    <div class="section-num">Madde 8</div>
+    <div class="section-title">Satıcının Yükümlülükleri</div>
+    <ul>
+      <li>Satıcı, Sözleşme konusu Hizmeti eksiksiz, ayıptan ari ve mevzuata uygun şekilde sunmakla yükümlüdür.</li>
+      <li>Satıcı, Hizmetin sunulmasının imkânsızlaştığı hâllerde bu durumu öğrendiği tarihten itibaren <strong>üç gün içinde</strong> Alıcıya yazılı olarak bildirir ve tahsil edilen bedeli en geç <strong>on dört gün içinde</strong> iade eder.</li>
+      <li>Satıcı, Alıcının Platforma yüklediği verileri Hizmetin sunulması dışında bir amaçla kullanmaz ve üçüncü kişilerle paylaşmaz.</li>
+      <li>Satıcı, abonelik sona erdiğinde Alıcının verilerini dışa aktarabilmesi için makul bir süre tanır.</li>
+    </ul>
+  </div>
+
+  <div class="section" id="s9">
+    <div class="section-num">Madde 9</div>
+    <div class="section-title">Cayma Hakkı</div>
+    <p>Tüketici sıfatını taşıyan Alıcı, Sözleşmenin kurulduğu tarihten itibaren <strong>on dört (14) gün</strong> içinde herhangi bir gerekçe göstermeksizin ve cezai şart ödemeksizin Sözleşmeden cayma hakkına sahiptir.</p>
+    <p>Cayma hakkının kullanıldığına dair bildirim, bu süre içinde <strong>hello@dosya360.com</strong> adresine e-posta ile veya Madde 1'de belirtilen adrese yazılı olarak iletilir. Bildirimin süresi içinde gönderilmiş olması yeterlidir.</p>
+    <p>Cayma hakkının usulüne uygun kullanılması hâlinde Satıcı, bildirimin kendisine ulaşmasından itibaren <strong>on dört gün içinde</strong>, tahsil edilen bedeli Alıcının ödeme sırasında kullandığı araca uygun şekilde ve tek seferde iade eder. İade işlemi Alıcıya ek bir masraf yüklemez.</p>
+  </div>
+
+  <div class="section" id="s10">
+    <div class="section-num">Madde 10</div>
+    <div class="section-title">Cayma Hakkının İstisnası ve Gönüllü İade</div>
+    <p>Mesafeli Sözleşmeler Yönetmeliği uyarınca, <strong>elektronik ortamda anında ifa edilen hizmetler</strong> bakımından tüketicinin cayma hakkı bulunmamaktadır. Platform hizmeti bu kapsamda değerlendirilebilecek niteliktedir.</p>
+    <div class="highlight"><p>Buna rağmen Satıcı, ticari bir tercih olarak, hesabın açıldığı tarihten itibaren <strong>14 gün içinde</strong> yapılan iade taleplerini gerekçe aranmaksızın karşılar. Ayrıntılar <a href="/iade.html">İptal ve İade Politikası</a>nda düzenlenmiştir.</p></div>
+    <p>Alıcının <strong>ticari veya mesleki amaçlarla</strong> hareket ettiği hâllerde (avukatlık büroları, şirketler ve diğer işletmeler) Alıcı tüketici sıfatını taşımadığından, 6502 sayılı Kanun kapsamındaki cayma hakkına ilişkin hükümler uygulanmaz. Bu durumda taraflar arasındaki ilişki Abonelik Sözleşmesi ve işbu Sözleşmenin diğer hükümleri ile Satıcının gönüllü iade taahhüdüne tabidir.</p>
+  </div>
+
+  <div class="section" id="s11">
+    <div class="section-num">Madde 11</div>
+    <div class="section-title">Abonelik Süresi, Yenileme ve Fesih</div>
+    <p>Abonelik, satın alınan dönem (aylık veya yıllık) boyunca geçerlidir.</p>
+    <p>Otomatik yenilemenin açık olduğu hâllerde abonelik, dönem sonunda aynı süre için kendiliğinden yenilenir. Satıcı, yenileme tarihinden <strong>en az yedi gün önce</strong> Alıcıyı e-posta ile bilgilendirir ve bedelde değişiklik varsa bu bildirimde belirtir. Alıcı, yenileme tarihinden önce otomatik yenilemeyi Platform üzerinden veya hello@dosya360.com adresine bildirim göndererek iptal edebilir.</p>
+    <p>Alıcı, aboneliğini dilediği zaman feshedebilir. Fesih, içinde bulunulan dönemin sonunda hüküm doğurur; Alıcı dönem sonuna kadar Hizmetten yararlanmaya devam eder. Peşin ödenmiş dönem bedelinin iadesi, İptal ve İade Politikasındaki koşullara tabidir.</p>
+    <p>Satıcı; Alıcının bu Sözleşmeye veya Abonelik Sözleşmesine aykırı davranması, Hizmeti hukuka aykırı amaçlarla kullanması veya bedeli ödememesi hâllerinde, makul bir süre vererek ihtar ettikten sonra Sözleşmeyi feshedebilir.</p>
+  </div>
+
+  <div class="section" id="s12">
+    <div class="section-num">Madde 12</div>
+    <div class="section-title">Kişisel Verilerin Korunması</div>
+    <p>Alıcıya ve Alıcının Platforma yüklediği verilere ilişkin kişisel verilerin işlenmesi, 6698 sayılı Kişisel Verilerin Korunması Kanunu ve <a href="/kvkk.html">KVKK Aydınlatma Metni</a> kapsamında yürütülür.</p>
+    <p>Alıcının Platforma yüklediği müvekkil ve dosya verileri bakımından Alıcı <strong>veri sorumlusu</strong>, Satıcı ise <strong>veri işleyen</strong> sıfatını taşır. Veri işleyen sözleşmesi, Alıcının talebi hâlinde Satıcı tarafından sunulur.</p>
+  </div>
+
+  <div class="section" id="s13">
+    <div class="section-num">Madde 13</div>
+    <div class="section-title">Mücbir Sebep</div>
+    <p>Tarafların kontrolü dışında gelişen; doğal afet, savaş, salgın, siber saldırı, altyapı sağlayıcısından kaynaklanan kesinti, yasal düzenleme değişikliği ve benzeri hâller mücbir sebep sayılır.</p>
+    <p>Mücbir sebep hâlinde yükümlülüklerin ifası, bu hâl devam ettiği sürece askıya alınır. Mücbir sebep otuz günden uzun sürerse taraflardan her biri Sözleşmeyi tazminatsız feshedebilir; bu hâlde kullanılmayan döneme ilişkin bedel Alıcıya iade edilir.</p>
+  </div>
+
+  <div class="section" id="s14">
+    <div class="section-num">Madde 14</div>
+    <div class="section-title">Uyuşmazlıkların Çözümü</div>
+    <p>Alıcının tüketici sıfatını taşıdığı hâllerde, uyuşmazlıklarda Ticaret Bakanlığınca her yıl ilan edilen parasal sınırlar dâhilinde Alıcının veya Satıcının yerleşim yerindeki <strong>Tüketici Hakem Heyetleri</strong>, bu sınırların üzerindeki uyuşmazlıklarda <strong>Tüketici Mahkemeleri</strong> yetkilidir.</p>
+    <p>Alıcının tüketici sıfatını taşımadığı hâllerde uyuşmazlıkların çözümünde <strong>Ankara Mahkemeleri ve İcra Daireleri</strong> yetkilidir.</p>
+    <p>Taraflar, uyuşmazlık hâlinde öncelikle iyi niyetle çözüm aramayı kabul eder.</p>
+  </div>
+
+  <div class="section" id="s15">
+    <div class="section-num">Madde 15</div>
+    <div class="section-title">Yürürlük</div>
+    <p>On beş maddeden oluşan işbu Sözleşme, Alıcının Platform üzerinden ödeme adımında elektronik olarak onay vermesiyle kurulmuş ve yürürlüğe girmiş sayılır.</p>
+    <p>Sözleşmenin bir örneği, sipariş onayı ile birlikte Alıcının e-posta adresine gönderilir ve Alıcının hesabı üzerinden her zaman erişilebilir durumda tutulur.</p>
+    <p>Satıcı, bu Sözleşmede değişiklik yapma hakkını saklı tutar. Değişiklikler yayımlandıkları tarihten itibaren geçerli olup, yürürlükteki aboneliklere ancak takip eden yenileme döneminden itibaren uygulanır.</p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-logo"><img src="/dosya360-logo.png" alt="" style="height:24px;width:auto;vertical-align:-6px"> Dosya360</div>
+  <div class="footer-sos">
+    <a href="https://www.instagram.com/dosya360com/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.linkedin.com/posts/dosya360-legaltech-hukukteknolojileri-share-7487523820686172161-B9KS/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5v6M8 7.6v.1M12 16.5v-3.4a2.1 2.1 0 0 1 4.2 0v3.4M12 10.5v6"/></svg></a>
+  </div>
+    <div class="f-odeme">
+    <span class="f-odeme-et">Güvenli ödeme</span>
+    <div class="f-odeme-logo">
+      <img src="/odeme/visa.svg" alt="Visa" height="26" loading="lazy">
+      <img src="/odeme/mastercard.svg" alt="Mastercard" height="26" loading="lazy">
+      <img src="/odeme/troy.svg" alt="Troy" height="26" loading="lazy">
+      <a href="https://www.iyzico.com" target="_blank" rel="noopener" aria-label="iyzico ile Öde">
+        <img src="/odeme/iyzico-ile-ode.svg" alt="iyzico ile Öde" height="26" loading="lazy">
+      </a>
+    </div>
+    <span class="f-odeme-not">Kart bilgileriniz Dosya360 sunucularında saklanmaz;
+      ödeme iyzico altyapısı üzerinden alınır.</span>
+  </div>
+  <div class="f-hukuki-satir"><a href="/hakkimizda.html">Hakkımızda</a><a href="/mesafeli.html">Mesafeli satış sözleşmesi</a><a href="/iade.html">İptal ve iade politikası</a><a href="/gizlilik.html">Gizlilik sözleşmesi</a><a href="/kvkk.html">KVKK aydınlatma metni</a></div>
+  <div class="footer-text">© 2026 Dosya360 — Bir Ötüken Medya yazılımıdır · Bu metin en son Kasım 2026 tarihinde güncellenmiştir.</div>
+</footer>
+
+</body>
+</html>

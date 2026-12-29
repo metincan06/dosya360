@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gizlilik Sözleşmesi | Dosya360</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+
+<meta name="description" content="Dosya360 Gizlilik Sözleşmesi: toplanan bilgiler, kullanım amaçları, belge saklama, ödeme güvenliği, çerezler, saklama süreleri ve kullanıcı hakları.">
+<link rel="canonical" href="https://dosya360.com/gizlilik.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E6FD4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l3 6a3 3 0 0 1-6 0z'/></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0C1B33;--gold:#2E6FD4;--text:#0D1526;--muted:#58637A;--border:#E3E9F2;--bg:#F6F8FC}
+/* ── Yeni tasarım: tipografi ──────────────────────── */
+h1,h2,h3,h4,.card-title,.modal-head h3{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  letter-spacing:-.028em;font-weight:700}
+
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+
+nav{background:var(--navy);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:16px;font-weight:600;color:var(--gold);text-decoration:none}
+.nav-logo svg{color:#C9A84C}
+.nav-back{font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color .15s}
+.nav-back:hover{color:#fff}
+
+.hero{background:var(--navy);padding:48px 24px 40px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(110,160,240,0.12);border:1px solid rgba(110,160,240,0.25);border-radius:20px;padding:4px 14px;font-size:11px;color:var(--gold);margin-bottom:14px;font-weight:500}
+.hero-title{font-size:30px;font-weight:600;color:#fff;margin-bottom:8px}
+.hero-sub{font-size:14px;color:rgba(255,255,255,0.45);margin-bottom:4px}
+.hero-date{font-size:12px;color:rgba(255,255,255,0.3)}
+
+.container{max-width:800px;margin:0 auto;padding:48px 24px}
+
+.toc{background:#fff;border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:36px}
+.toc-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap-6px}
+.toc-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.toc-list a{font-size:13px;color:var(--gold);text-decoration:none;display:flex;align-items:center;gap:8px;transition:color .15s}
+.toc-list a:hover{color:#0C1B33}
+.toc-list span{font-size:11px;color:var(--muted);min-width:20px}
+
+.section{background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:16px;scroll-margin-top:80px}
+.section-num{font-size:11px;font-weight:600;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.section-title{font-size:18px;font-weight:600;color:var(--text);margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.section p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:12px}
+.section p:last-child{margin-bottom:0}
+.section ul,.section ol{padding-left:20px;margin-bottom:12px}
+.section li{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:4px}
+.section strong{color:var(--text);font-weight:600}
+
+table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px}
+th{padding:10px 14px;background:var(--bg);font-weight:600;color:var(--text);text-align:left;border:1px solid var(--border);font-size:12px}
+td{padding:10px 14px;border:1px solid var(--border);color:var(--muted);vertical-align:top;line-height:1.6}
+tr:nth-child(even) td{background:#FAFAFA}
+
+.highlight{background:rgba(110,160,240,0.08);border:1px solid rgba(110,160,240,0.2);border-radius:10px;padding:16px;margin-bottom:12px}
+.highlight p{color:#92400E;margin-bottom:0}
+
+.contact-card{background:var(--navy);border-radius:12px;padding:20px;margin-top:12px}
+.contact-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.contact-row:last-child{border-bottom:none}
+.contact-label{font-size:11px;color:rgba(255,255,255,0.35);min-width:120px}
+.contact-val{font-size:13px;color:rgba(255,255,255,0.75)}
+
+footer{background:var(--navy);padding:28px 24px;text-align:center}
+.footer-text{font-size:12px;color:rgba(255,255,255,0.3)}
+.footer-logo{font-size:15px;font-weight:600;color:var(--gold);margin-bottom:8px}
+.footer-sos{display:flex;gap:8px;justify-content:center;margin:0 0 12px}
+.footer-sos a{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+  border:1px solid rgba(255,255,255,.17);border-radius:9px;color:rgba(255,255,255,.72);
+  transition:color .16s,border-color .16s,background .16s}
+.footer-sos a:hover{color:var(--gold);border-color:rgba(201,168,76,.5);background:rgba(255,255,255,.05)}
+
+/* ── ödeme logoları ─────────────────────────────── */
+.f-odeme{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:18px 0 4px;margin-top:22px;border-top:1px solid var(--kenar)}
+.f-odeme-et{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--soluk);white-space:nowrap}
+.f-odeme-logo{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.f-odeme-logo img{height:26px;width:auto;display:block;opacity:.92}
+.f-odeme-logo a{display:block;margin:0;padding:0}
+.f-odeme-logo a:hover img{opacity:1}
+.f-odeme-not{font-size:11.5px;color:var(--soluk);line-height:1.6;flex:1;min-width:230px}
+@media(max-width:620px){.f-odeme{gap:10px}.f-odeme-not{min-width:100%}}
+/* sade altbilgi (iç sayfalar): ortalı yerleşim ve kendi renkleri */
+footer>.f-odeme{justify-content:center;text-align:center;border-top:1px solid rgba(255,255,255,.1);
+  max-width:900px;margin:18px auto 0;padding:16px 16px 0}
+footer>.f-odeme .f-odeme-et{color:rgba(255,255,255,.45)}
+footer>.f-odeme .f-odeme-not{flex:0 0 100%;min-width:0;text-align:center;
+  color:rgba(255,255,255,.38);margin-top:4px}
+.f-hukuki-satir{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;
+  margin:20px 0 14px;padding:0 16px}
+.f-hukuki-satir a{font-size:12.5px;color:rgba(255,255,255,.5);text-decoration:none}
+.f-hukuki-satir a:hover{color:#C9A84C;text-decoration:underline}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-0.125em;flex-shrink:0"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l3 6a3 3 0 0 1-6 0z"/></svg> Dosya360</a>
+  <a href="/" class="nav-back">← Ana Sayfaya Dön</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">GİZLİLİK</div>
+  <div class="hero-title">Gizlilik Sözleşmesi</div>
+  <div class="hero-sub">Dosya360 hangi bilgileri toplar, nasıl korur ve kullanıcının hakları nelerdir.</div>
+  <div class="hero-date">Son güncelleme: Aralık 2026</div>
+</div>
+
+<div class="container">
+  <div class="toc">
+    <div class="toc-title">İçindekiler</div>
+    <ul class="toc-list">
+      <li><a href="#s1"><span>1.</span>Kapsam ve Taraflar</a></li>
+      <li><a href="#s2"><span>2.</span>Toplanan Bilgiler</a></li>
+      <li><a href="#s3"><span>3.</span>Bilgilerin Toplanma Yöntemi</a></li>
+      <li><a href="#s4"><span>4.</span>Bilgilerin Kullanım Amaçları</a></li>
+      <li><a href="#s5"><span>5.</span>Müvekkil Verileri ve Sır Saklama Yükümlülüğü</a></li>
+      <li><a href="#s6"><span>6.</span>Belgelerin Saklandığı Yer</a></li>
+      <li><a href="#s7"><span>7.</span>Bilgilerin Paylaşımı ve Hizmet Sağlayıcılar</a></li>
+      <li><a href="#s8"><span>8.</span>Ödeme Bilgilerinin Güvenliği</a></li>
+      <li><a href="#s9"><span>9.</span>Veri Güvenliği Önlemleri</a></li>
+      <li><a href="#s10"><span>10.</span>Saklama Süreleri</a></li>
+      <li><a href="#s11"><span>11.</span>Çerezler</a></li>
+      <li><a href="#s12"><span>12.</span>Kullanıcının Hakları</a></li>
+      <li><a href="#s13"><span>13.</span>Veri Taşınabilirliği ve Hesap Kapatma</a></li>
+      <li><a href="#s14"><span>14.</span>Çocukların Gizliliği</a></li>
+      <li><a href="#s15"><span>15.</span>Değişiklikler ve Yürürlük</a></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <p>İşbu Gizlilik Sözleşmesi, <strong>dosya360.com</strong> internet sitesi ve Dosya360
+    platformu üzerinden toplanan bilgilerin hangi amaçlarla işlendiğini, nasıl korunduğunu ve
+    kullanıcıların bu konudaki haklarını açıklar.</p>
+    <p>Platformu kullanarak bu Sözleşmeyi kabul etmiş sayılırsınız. Kişisel verilerin
+    işlenmesine ilişkin ayrıntılı bilgilendirme için
+    <a href="/kvkk.html">KVKK Aydınlatma Metni</a> sayfamızı da inceleyiniz.</p>
+  </div>
+
+  <div class="section" id="s1">
+    <div class="section-num">Madde 1</div>
+    <div class="section-title">Kapsam ve Taraflar</div>
+    <p>Bu Sözleşme, aşağıda bilgileri yer alan işletme ("Dosya360", "biz") ile platformu
+    kullanan gerçek veya tüzel kişiler ("Kullanıcı", "siz") arasındaki gizlilik ilişkisini
+    düzenler.</p>
+    <div class="contact-card">
+      <div class="contact-row"><span class="contact-label">Unvan</span><span class="contact-val">Metin Can Akçil (Dosya360)</span></div>
+      <div class="contact-row"><span class="contact-label">Adres</span><span class="contact-val">Kocatepe Mah. Mithatpaşa Cad. No: 48/9, Birlik İş Hanı, Çankaya / Ankara</span></div>
+      <div class="contact-row"><span class="contact-label">Vergi Dairesi / No</span><span class="contact-val">Mithatpaşa V.D. — 0201122449</span></div>
+      <div class="contact-row"><span class="contact-label">E-posta</span><span class="contact-val">hello@dosya360.com</span></div>
+      <div class="contact-row"><span class="contact-label">Telefon</span><span class="contact-val">+90 547 762 17 10</span></div>
+      <div class="contact-row"><span class="contact-label">Web Sitesi</span><span class="contact-val">dosya360.com</span></div>
+    </div>
+    <p style="margin-top:16px">Sözleşme; dosya360.com internet sitesini, Dosya360 web
+    uygulamasını ve bunlara bağlı destek kanallarını (e-posta, telefon, WhatsApp) kapsar.
+    Platform üzerinden erişilen üçüncü taraf internet sitelerinin gizlilik uygulamalarından
+    Dosya360 sorumlu değildir.</p>
+  </div>
+
+  <div class="section" id="s2">
+    <div class="section-num">Madde 2</div>
+    <div class="section-title">Toplanan Bilgiler</div>
+    <table>
+      <thead><tr><th>Bilgi türü</th><th>Örnekler</th></tr></thead>
+      <tbody>
+        <tr><td>Hesap bilgileri</td><td>Ad-soyad, büro unvanı, e-posta adresi, telefon numarası, parola özeti</td></tr>
+        <tr><td>Fatura bilgileri</td><td>Fatura unvanı, adres, vergi dairesi ve vergi kimlik numarası veya T.C. kimlik numarası</td></tr>
+        <tr><td>Abonelik bilgileri</td><td>Seçilen paket, abonelik başlangıç ve yenileme tarihleri, ödeme durumu</td></tr>
+        <tr><td>Kullanıcının girdiği içerik</td><td>Müvekkil ve dava kayıtları, duruşma ve süre bilgileri, notlar, görevler, tahsilat kayıtları</td></tr>
+        <tr><td>Teknik kayıtlar</td><td>IP adresi, tarayıcı ve cihaz bilgisi, oturum zamanları, işlem kayıtları</td></tr>
+        <tr><td>Destek yazışmaları</td><td>E-posta, WhatsApp ve destek formu üzerinden iletilen mesajlar</td></tr>
+      </tbody>
+    </table>
+    <p><strong>Toplamadığımız bilgiler:</strong> Kredi kartı numarası, son kullanma tarihi ve
+    CVV/CVC bilgisi hiçbir aşamada Dosya360 sunucularına ulaşmaz ve tarafımızca saklanmaz
+    (bkz. Madde 8). UYAP kullanıcı adı, parolası ve e-imza bilgileri de hiçbir koşulda
+    talep edilmez ve saklanmaz.</p>
+  </div>
+
+  <div class="section" id="s3">
+    <div class="section-num">Madde 3</div>
+    <div class="section-title">Bilgilerin Toplanma Yöntemi</div>
+    <ul>
+      <li>Hesap oluşturma, abonelik ve fatura adımlarında doğrudan sizin beyanınızla,</li>
+      <li>Platformu kullanırken sisteme girdiğiniz kayıtlar aracılığıyla,</li>
+      <li>Destek kanallarımıza ilettiğiniz mesajlar yoluyla,</li>
+      <li>Oturum yönetimi ve güvenlik amacıyla otomatik oluşan teknik kayıtlar üzerinden.</li>
+    </ul>
+    <p>Bilgiler, 6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 5. maddesinde sayılan
+    hukuka uygunluk sebeplerine — sözleşmenin ifası, hukuki yükümlülüğün yerine getirilmesi ve
+    meşru menfaat — dayanılarak işlenir.</p>
+  </div>
+
+  <div class="section" id="s4">
+    <div class="section-num">Madde 4</div>
+    <div class="section-title">Bilgilerin Kullanım Amaçları</div>
+    <ul>
+      <li>Hesabınızı oluşturmak, kimliğinizi doğrulamak ve oturumunuzu yönetmek,</li>
+      <li>Abonelik hizmetini sunmak, yenilemek ve faturalandırmak,</li>
+      <li>Kanuni süre ve duruşma uyarılarını size iletmek,</li>
+      <li>Teknik destek taleplerinizi karşılamak,</li>
+      <li>Hizmetin güvenliğini sağlamak, hata ve kötüye kullanımı tespit etmek,</li>
+      <li>Vergi mevzuatı ve diğer kanuni yükümlülükleri yerine getirmek.</li>
+    </ul>
+    <p>Kullanıcıların sisteme girdiği müvekkil ve dava verileri; pazarlama, profilleme,
+    reklam hedefleme veya yapay zekâ modeli eğitimi amacıyla <strong>kullanılmaz</strong>.</p>
+  </div>
+
+  <div class="section" id="s5">
+    <div class="section-num">Madde 5</div>
+    <div class="section-title">Müvekkil Verileri ve Sır Saklama Yükümlülüğü</div>
+    <p>Kullanıcının platforma girdiği müvekkil ve dava verileri bakımından
+    <strong>veri sorumlusu kullanıcının kendisidir</strong>; Dosya360 bu veriler bakımından
+    veri işleyen sıfatıyla hareket eder.</p>
+    <p>Bu verilere erişim, yalnızca kullanıcının açık talebi üzerine ve yalnızca teknik destek
+    sağlanması amacıyla, gerektiği kadar ve kayıt altına alınarak gerçekleşir. Erişim her
+    durumda işlem kayıtlarına yazılır.</p>
+    <p>Dosya360 çalışanları, Avukatlık Kanunu'ndan doğan sır saklama yükümlülüğünün önemini
+    kabul eder ve platformda yer alan dosya içeriklerini hiçbir şekilde üçüncü kişilerle
+    paylaşmaz, kendi amaçları için kullanmaz.</p>
+  </div>
+
+  <div class="section" id="s6">
+    <div class="section-num">Madde 6</div>
+    <div class="section-title">Belgelerin Saklandığı Yer</div>
+    <p>Platforma yüklenen belgeler Dosya360 sunucularında tutulmaz. Belgeler, kullanıcının
+    kendi bulut depolama hesabında saklanır ve bu hesabın yönetimi tamamen kullanıcıya aittir.
+    Dosya360 yalnızca belgenin adını, türünü ve hangi dosyayla ilişkili olduğunu kaydeder.</p>
+    <p>Belge dönüştürme, belge içinde arama ve kişisel bilgi karartma işlemleri kullanıcının
+    kendi tarayıcısında çalışır. Bu işlemler sırasında belge içeriği hiçbir sunucuya
+    yüklenmez ve hiçbir yapay zekâ servisine gönderilmez.</p>
+  </div>
+
+  <div class="section" id="s7">
+    <div class="section-num">Madde 7</div>
+    <div class="section-title">Bilgilerin Paylaşımı ve Hizmet Sağlayıcılar</div>
+    <p>Bilgileriniz pazarlama amacıyla satılmaz, kiralanmaz veya üçüncü kişilere devredilmez.
+    Hizmetin sunulabilmesi için aşağıdaki kategorilerde hizmet sağlayıcılarla sınırlı
+    paylaşım yapılabilir:</p>
+    <table>
+      <thead><tr><th>Hizmet</th><th>Paylaşılan bilgi</th></tr></thead>
+      <tbody>
+        <tr><td>Bulut altyapı ve veritabanı sağlayıcısı</td><td>Hesap ve uygulama verileri (barındırma amacıyla)</td></tr>
+        <tr><td>Ödeme kuruluşu</td><td>Ad-soyad, e-posta, fatura bilgileri ve işlem tutarı</td></tr>
+        <tr><td>E-posta gönderim altyapısı</td><td>E-posta adresi ve bildirim içeriği</td></tr>
+        <tr><td>Mali müşavirlik</td><td>Fatura bilgileri (vergi mevzuatı gereği)</td></tr>
+      </tbody>
+    </table>
+    <p>Ayrıca kanunen yetkili kamu kurumlarının usulüne uygun talepleri karşısında, yalnızca
+    talep edilen kapsamla sınırlı olmak üzere bilgi paylaşımı yapılabilir.</p>
+  </div>
+
+  <div class="section" id="s8">
+    <div class="section-num">Madde 8</div>
+    <div class="section-title">Ödeme Bilgilerinin Güvenliği</div>
+    <p>Kart ile yapılan ödemeler, 6493 sayılı Kanun kapsamında Türkiye Cumhuriyet Merkez
+    Bankası tarafından yetkilendirilmiş ödeme kuruluşunun altyapısı üzerinden alınır.</p>
+    <p>Kart numarası, son kullanma tarihi ve güvenlik kodu bilgileri doğrudan ödeme
+    kuruluşunun güvenli sayfasına iletilir. Bu bilgiler Dosya360 sunucularına
+    <strong>hiçbir aşamada ulaşmaz</strong>, tarafımızca görüntülenmez ve saklanmaz.</p>
+    <p>Dosya360 tarafında yalnızca ödemenin tutarı, tarihi ve sonucu (başarılı/başarısız)
+    ile kartın son dört hanesi kayıt altına alınır.</p>
+    <p>Havale ve EFT ile yapılan ödemelerde ise yalnızca banka dekontundaki bilgiler işlenir.</p>
+  </div>
+
+  <div class="section" id="s9">
+    <div class="section-num">Madde 9</div>
+    <div class="section-title">Veri Güvenliği Önlemleri</div>
+    <ul>
+      <li>Site ve uygulama trafiğinin tamamı <strong>SSL/TLS sertifikası</strong> ile şifrelenir.</li>
+      <li>Her büronun verisi veritabanı düzeyinde izole edilir; bir büro başka bir büronun
+      kaydına hiçbir koşulda erişemez.</li>
+      <li>Parolalar geri döndürülemez biçimde özetlenerek saklanır; düz metin olarak tutulmaz
+      ve tarafımızca görüntülenemez.</li>
+      <li>Yetkilendirme kullanıcı bazında yapılır; her kullanıcı yalnızca kendisine tanımlanan
+      alanlara erişir.</li>
+      <li>Sistemdeki işlemler kullanıcı ve zaman bilgisiyle kayıt altına alınır.</li>
+    </ul>
+    <p>Alınan tüm önlemlere rağmen internet üzerinden yapılan hiçbir veri aktarımı mutlak
+    güvenlik taahhüdü içermez. Bir güvenlik ihlali tespit edilmesi hâlinde, KVKK'nın 12.
+    maddesi uyarınca ilgili kişiler ve Kişisel Verileri Koruma Kurulu en kısa sürede
+    bilgilendirilir.</p>
+  </div>
+
+  <div class="section" id="s10">
+    <div class="section-num">Madde 10</div>
+    <div class="section-title">Saklama Süreleri</div>
+    <table>
+      <thead><tr><th>Veri</th><th>Saklama süresi</th></tr></thead>
+      <tbody>
+        <tr><td>Hesap ve uygulama verileri</td><td>Abonelik süresince; hesap kapatıldıktan sonra 30 gün</td></tr>
+        <tr><td>Fatura ve ödeme kayıtları</td><td>Vergi mevzuatı gereği 10 yıl</td></tr>
+        <tr><td>İşlem kayıtları (log)</td><td>2 yıl</td></tr>
+        <tr><td>Destek yazışmaları</td><td>3 yıl</td></tr>
+      </tbody>
+    </table>
+    <p>Hesap kapatma talebinden sonraki 30 günlük süre, yanlışlıkla yapılan kapatmalarda geri
+    dönüş imkânı sağlamak içindir. Bu sürenin bitiminde uygulama verileri geri dönülemez
+    biçimde silinir. Kullanıcı dilerse 30 günlük süreyi beklemeden silme talebinde
+    bulunabilir.</p>
+  </div>
+
+  <div class="section" id="s11">
+    <div class="section-num">Madde 11</div>
+    <div class="section-title">Çerezler</div>
+    <p>dosya360.com'da yalnızca sitenin ve uygulamanın çalışması için gerekli olan
+    <strong>zorunlu çerezler</strong> kullanılır. Bunlar oturumun açık kalmasını ve güvenlik
+    doğrulamasını sağlar.</p>
+    <p>Reklam veya profilleme amaçlı üçüncü taraf takip çerezi kullanılmamaktadır. Ziyaret
+    istatistikleri, kişisel veri içermeyen toplu sayımlar üzerinden tutulur.</p>
+    <p>Çerezleri tarayıcı ayarlarınızdan silebilir veya engelleyebilirsiniz; ancak zorunlu
+    çerezler engellendiğinde oturum açma işlemi çalışmaz.</p>
+  </div>
+
+  <div class="section" id="s12">
+    <div class="section-num">Madde 12</div>
+    <div class="section-title">Kullanıcının Hakları</div>
+    <p>6698 sayılı Kanun'un 11. maddesi uyarınca; kişisel verilerinizin işlenip işlenmediğini
+    öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını ve amaca uygun
+    kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü
+    kişileri bilme, eksik veya yanlış işlenmiş olması hâlinde düzeltilmesini isteme,
+    silinmesini veya yok edilmesini isteme, bu işlemlerin verilerin aktarıldığı üçüncü
+    kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi suretiyle
+    aleyhinize bir sonucun ortaya çıkmasına itiraz etme ve kanuna aykırı işleme sebebiyle
+    zarara uğramanız hâlinde zararın giderilmesini talep etme haklarına sahipsiniz.</p>
+    <p>Taleplerinizi <strong>hello@dosya360.com</strong> adresine iletebilirsiniz. Başvurular
+    en geç <strong>30 gün</strong> içinde sonuçlandırılır ve ücretsiz olarak cevaplanır.</p>
+  </div>
+
+  <div class="section" id="s13">
+    <div class="section-num">Madde 13</div>
+    <div class="section-title">Veri Taşınabilirliği ve Hesap Kapatma</div>
+    <p>Sisteme girdiğiniz tüm kayıtları, herhangi bir onay sürecine tabi olmaksızın, uygulama
+    içinden dilediğiniz an dışa aktarabilirsiniz. Veriniz rehin alınmaz.</p>
+    <p>Hesabınızı kapatmak için hello@dosya360.com adresine bildirimde bulunmanız yeterlidir.
+    Kapatma talebi en geç 3 iş günü içinde işleme alınır; verilerin silinmesi Madde 10'daki
+    süreler çerçevesinde gerçekleşir.</p>
+  </div>
+
+  <div class="section" id="s14">
+    <div class="section-num">Madde 14</div>
+    <div class="section-title">Çocukların Gizliliği</div>
+    <p>Dosya360, avukatlara ve hukuk bürolarına yönelik mesleki bir hizmettir ve 18 yaşından
+    küçüklere yönelik değildir. Bilerek 18 yaş altı kişilerden kişisel veri toplanmaz. Böyle
+    bir verinin işlendiğinin tespiti hâlinde ilgili kayıt gecikmeksizin silinir.</p>
+  </div>
+
+  <div class="section" id="s15">
+    <div class="section-num">Madde 15</div>
+    <div class="section-title">Değişiklikler ve Yürürlük</div>
+    <p>İşbu Gizlilik Sözleşmesi, mevzuat değişiklikleri veya hizmet kapsamındaki güncellemeler
+    nedeniyle değiştirilebilir. Değişiklikler bu sayfada yayımlandığı anda yürürlüğe girer ve
+    sayfanın üst kısmındaki "son güncelleme" tarihi yenilenir.</p>
+    <p>Kullanıcıyı önemli ölçüde etkileyen değişiklikler, yürürlüğe girmeden en az 15 gün önce
+    kayıtlı e-posta adresine bildirilir.</p>
+    <p>Sözleşmenin uygulanmasından doğabilecek uyuşmazlıklarda Türk hukuku uygulanır ve
+    Ankara Mahkemeleri ile İcra Daireleri yetkilidir.</p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-logo"><img src="/dosya360-logo.png" alt="" style="height:24px;width:auto;vertical-align:-6px"> Dosya360</div>
+  <div class="footer-sos">
+    <a href="https://www.instagram.com/dosya360com/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.linkedin.com/posts/dosya360-legaltech-hukukteknolojileri-share-7487523820686172161-B9KS/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5v6M8 7.6v.1M12 16.5v-3.4a2.1 2.1 0 0 1 4.2 0v3.4M12 10.5v6"/></svg></a>
+  </div>
+    <div class="f-odeme">
+    <span class="f-odeme-et">Güvenli ödeme</span>
+    <div class="f-odeme-logo">
+      <img src="/odeme/visa.svg" alt="Visa" height="26" loading="lazy">
+      <img src="/odeme/mastercard.svg" alt="Mastercard" height="26" loading="lazy">
+      <img src="/odeme/troy.svg" alt="Troy" height="26" loading="lazy">
+      <a href="https://www.iyzico.com" target="_blank" rel="noopener" aria-label="iyzico ile Öde">
+        <img src="/odeme/iyzico-ile-ode.svg" alt="iyzico ile Öde" height="26" loading="lazy">
+      </a>
+    </div>
+    <span class="f-odeme-not">Kart bilgileriniz Dosya360 sunucularında saklanmaz;
+      ödeme iyzico altyapısı üzerinden alınır.</span>
+  </div>
+  <div class="f-hukuki-satir"><a href="/hakkimizda.html">Hakkımızda</a><a href="/mesafeli.html">Mesafeli satış sözleşmesi</a><a href="/iade.html">İptal ve iade politikası</a><a href="/gizlilik.html">Gizlilik sözleşmesi</a><a href="/kvkk.html">KVKK aydınlatma metni</a></div>
+  <div class="footer-text">© 2026 Dosya360 — Bir Ötüken Medya yazılımıdır · Bu metin en son Kasım 2026 tarihinde güncellenmiştir.</div>
+</footer>
+
+</body>
+</html>

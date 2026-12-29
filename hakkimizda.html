@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hakkımızda | Dosya360</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+
+<meta name="description" content="Dosya360 hakkında: Türkiye'deki hukuk büroları için geliştirilen bulut tabanlı dosya yönetim sistemi, kurucu bilgileri, çalışma ilkeleri ve iletişim bilgileri.">
+<link rel="canonical" href="https://dosya360.com/hakkimizda.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E6FD4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l3 6a3 3 0 0 1-6 0z'/></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0C1B33;--gold:#2E6FD4;--text:#0D1526;--muted:#58637A;--border:#E3E9F2;--bg:#F6F8FC}
+/* ── Yeni tasarım: tipografi ──────────────────────── */
+h1,h2,h3,h4,.card-title,.modal-head h3{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  letter-spacing:-.028em;font-weight:700}
+
+body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+
+nav{background:var(--navy);padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-size:16px;font-weight:600;color:var(--gold);text-decoration:none}
+.nav-logo svg{color:#C9A84C}
+.nav-back{font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color .15s}
+.nav-back:hover{color:#fff}
+
+.hero{background:var(--navy);padding:48px 24px 40px;text-align:center}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(110,160,240,0.12);border:1px solid rgba(110,160,240,0.25);border-radius:20px;padding:4px 14px;font-size:11px;color:var(--gold);margin-bottom:14px;font-weight:500}
+.hero-title{font-size:30px;font-weight:600;color:#fff;margin-bottom:8px}
+.hero-sub{font-size:14px;color:rgba(255,255,255,0.45);margin-bottom:4px}
+.hero-date{font-size:12px;color:rgba(255,255,255,0.3)}
+
+.container{max-width:800px;margin:0 auto;padding:48px 24px}
+
+.toc{background:#fff;border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:36px}
+.toc-title{font-size:13px;font-weight:600;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap-6px}
+.toc-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.toc-list a{font-size:13px;color:var(--gold);text-decoration:none;display:flex;align-items:center;gap:8px;transition:color .15s}
+.toc-list a:hover{color:#0C1B33}
+.toc-list span{font-size:11px;color:var(--muted);min-width:20px}
+
+.section{background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:16px;scroll-margin-top:80px}
+.section-num{font-size:11px;font-weight:600;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.section-title{font-size:18px;font-weight:600;color:var(--text);margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.section p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:12px}
+.section p:last-child{margin-bottom:0}
+.section ul,.section ol{padding-left:20px;margin-bottom:12px}
+.section li{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:4px}
+.section strong{color:var(--text);font-weight:600}
+
+table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px}
+th{padding:10px 14px;background:var(--bg);font-weight:600;color:var(--text);text-align:left;border:1px solid var(--border);font-size:12px}
+td{padding:10px 14px;border:1px solid var(--border);color:var(--muted);vertical-align:top;line-height:1.6}
+tr:nth-child(even) td{background:#FAFAFA}
+
+.highlight{background:rgba(110,160,240,0.08);border:1px solid rgba(110,160,240,0.2);border-radius:10px;padding:16px;margin-bottom:12px}
+.highlight p{color:#92400E;margin-bottom:0}
+
+.contact-card{background:var(--navy);border-radius:12px;padding:20px;margin-top:12px}
+.contact-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.contact-row:last-child{border-bottom:none}
+.contact-label{font-size:11px;color:rgba(255,255,255,0.35);min-width:120px}
+.contact-val{font-size:13px;color:rgba(255,255,255,0.75)}
+
+footer{background:var(--navy);padding:28px 24px;text-align:center}
+.footer-text{font-size:12px;color:rgba(255,255,255,0.3)}
+.footer-logo{font-size:15px;font-weight:600;color:var(--gold);margin-bottom:8px}
+.footer-sos{display:flex;gap:8px;justify-content:center;margin:0 0 12px}
+.footer-sos a{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
+  border:1px solid rgba(255,255,255,.17);border-radius:9px;color:rgba(255,255,255,.72);
+  transition:color .16s,border-color .16s,background .16s}
+.footer-sos a:hover{color:var(--gold);border-color:rgba(201,168,76,.5);background:rgba(255,255,255,.05)}
+
+/* ── ödeme logoları ─────────────────────────────── */
+.f-odeme{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:18px 0 4px;margin-top:22px;border-top:1px solid var(--kenar)}
+.f-odeme-et{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--soluk);white-space:nowrap}
+.f-odeme-logo{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.f-odeme-logo img{height:26px;width:auto;display:block;opacity:.92}
+.f-odeme-logo a{display:block;margin:0;padding:0}
+.f-odeme-logo a:hover img{opacity:1}
+.f-odeme-not{font-size:11.5px;color:var(--soluk);line-height:1.6;flex:1;min-width:230px}
+@media(max-width:620px){.f-odeme{gap:10px}.f-odeme-not{min-width:100%}}
+/* sade altbilgi (iç sayfalar): ortalı yerleşim ve kendi renkleri */
+footer>.f-odeme{justify-content:center;text-align:center;border-top:1px solid rgba(255,255,255,.1);
+  max-width:900px;margin:18px auto 0;padding:16px 16px 0}
+footer>.f-odeme .f-odeme-et{color:rgba(255,255,255,.45)}
+footer>.f-odeme .f-odeme-not{flex:0 0 100%;min-width:0;text-align:center;
+  color:rgba(255,255,255,.38);margin-top:4px}
+.f-hukuki-satir{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;
+  margin:20px 0 14px;padding:0 16px}
+.f-hukuki-satir a{font-size:12.5px;color:rgba(255,255,255,.5);text-decoration:none}
+.f-hukuki-satir a:hover{color:#C9A84C;text-decoration:underline}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="nav-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;vertical-align:-0.125em;flex-shrink:0"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 6a3 3 0 0 0 6 0zM19 7l3 6a3 3 0 0 1-6 0z"/></svg> Dosya360</a>
+  <a href="/" class="nav-back">← Ana Sayfaya Dön</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">KURUMSAL</div>
+  <div class="hero-title">Hakkımızda</div>
+  <div class="hero-sub">Dosya360 kimdir, ne yapar ve hangi ilkelerle çalışır.</div>
+  <div class="hero-date">Son güncelleme: Aralık 2026</div>
+</div>
+
+<div class="container">
+
+  <div class="section">
+    <p><strong>Dosya360</strong>, Türkiye'deki avukatlar ve hukuk büroları için geliştirilmiş,
+    bulut tabanlı bir dosya ve süreç yönetim sistemidir. Müvekkil kayıtları, dava takibi,
+    duruşma takvimi, kanuni süre hesabı, belge yönetimi, tahsilat ve ekip yönetimi tek
+    sistemde toplanır.</p>
+    <p>Platform <strong>dosya360.com</strong> adresinde yayındadır. Kurulum gerektirmez;
+    tarayıcıdan ve mobil cihazlardan aynı hesapla kullanılır.</p>
+  </div>
+
+  <div class="section" id="neden">
+    <div class="section-title">Neden kurduk</div>
+
+    <p>Türkiye'deki hukuk bürolarının büyük bölümü iki ile beş kişilik ekiplerden oluşuyor.
+    Dosyanın resmî tarafı UYAP üzerinde tutuluyor; ancak büronun kendi iç takibi çoğu yerde
+    dağınık ilerliyor. Kanuni süreler kişisel hafızaya, tahsilat ayrı tablolara, belgeler
+    farklı cihazlara ve mesajlaşma uygulamalarına dağılıyor.</p>
+    <p>Piyasadaki kurumsal büro yazılımları bu ölçekteki bürolar için hem maliyetli hem
+    ağır kalıyor. Dosya360 tam olarak bu boşluk için geliştirildi: küçük ve orta ölçekli
+    büroların gerçekten kullanabileceği, öğrenmesi kısa süren, makul fiyatlı bir sistem.</p>
+  </div>
+
+  <div class="section" id="ne-yapar">
+    <div class="section-title">Sistem ne yapar</div>
+
+    <p>Dosya360 bünyesinde on altı modül bulunur. Başlıcaları:</p>
+    <ul>
+      <li><strong>Müvekkil ve dava yönetimi</strong> — kayıt, karşı taraf, dosya geçmişi ve
+      ilgili belgeler tek kartta toplanır.</li>
+      <li><strong>Kanuni süre takibi</strong> — tebligat tarihi girildiğinde kalan gün sistem
+      tarafından hesaplanır ve süre dolmadan önce uyarı verilir.</li>
+      <li><strong>Duruşma takvimi</strong> — duruşma ve keşifler takvime işlenir, yaklaşan
+      tarihlerde bildirim gönderilir.</li>
+      <li><strong>Belge yönetimi ve belge araçları</strong> — UYAP'ın UDF dosyaları Word, PDF ve
+      metin biçimlerine dönüştürülebilir; belge içinde arama, toplu değiştirme ve kişisel
+      bilgi karartma yapılabilir.</li>
+      <li><strong>Kurgusal duruşma</strong> — stajyer avukatların ve yeni meslektaşların duruşma
+      provası yapabilmesi için geliştirilmiş eğitim modülüdür.</li>
+      <li><strong>Finans ve tahsilat</strong> — müvekkil bazında tahsilat, masraf ve bekleyen
+      ödeme takibi.</li>
+      <li><strong>Ekip ve yetki yönetimi</strong> — görev atama, kullanıcı yetkileri ve işlem
+      kayıtları.</li>
+    </ul>
+  </div>
+
+  <div class="section" id="ilkeler">
+    <div class="section-title">Çalışma ilkelerimiz</div>
+
+    <p><strong>Veri müşteriye aittir.</strong> Her büronun verisi veritabanı düzeyinde izole
+    edilir; bir büro başka bir büronun kaydına hiçbir koşulda erişemez. Kullanıcı, tüm
+    kayıtlarını dilediği an dışa aktarabilir ve hesabını kapatabilir.</p>
+    <p><strong>Belgeler sunucumuzda tutulmaz.</strong> Yüklenen belgeler büronun kendi bulut
+    depolama hesabında saklanır. Belge dönüştürme ve karartma işlemleri kullanıcının
+    tarayıcısında gerçekleştirilir; belge içeriği sunucuya aktarılmaz.</p>
+    <p><strong>Abonelik taahhütsüzdür.</strong> Sözleşme süresi veya cayma cezası uygulanmaz.
+    Kullanıcı dilediği dönem sonunda aboneliğini sonlandırabilir.</p>
+    <p><strong>Erişilebilirlik üzerinde çalışıyoruz.</strong> Sistemin görme engelli
+    meslektaşlar tarafından ekran okuyucu ve klavye ile kullanılabilmesi için geliştirme
+    sürdürülmektedir.</p>
+  </div>
+
+  <div class="section" id="kim">
+    <div class="section-title">Kimiz</div>
+
+    <p>Dosya360, Ankara merkezli <strong>Ötüken Medya</strong> bünyesinde geliştirilmektedir.
+    Ötüken Medya; hukuk, sağlık, gayrimenkul ve inşaat sektörlerinde kurumsal web, e-ticaret
+    ve otomasyon projeleri yürüten bir yazılım ve dijital pazarlama işletmesidir.</p>
+    <p>Dosya360'ın geliştirme ve ürün sorumluluğu kurucu <strong>Metin Can Akçil</strong>
+    tarafından yürütülmektedir. Hukuk bürolarıyla yürütülen web ve otomasyon projeleri
+    sırasında ortaya çıkan ihtiyaç, ürünün çıkış noktası olmuştur.</p>
+  </div>
+
+  <div class="section" id="iletisim">
+    <div class="section-title">İletişim ve kurumsal bilgiler</div>
+
+    <p>Ürün, abonelik veya teknik destek konularındaki tüm sorularınız için bize
+    doğrudan ulaşabilirsiniz. Mesajlara en geç iki iş günü içinde dönüş yapılır.</p>
+    <div class="contact-card">
+      <div class="contact-row"><span class="contact-label">Unvan</span><span class="contact-val">Metin Can Akçil (Dosya360)</span></div>
+      <div class="contact-row"><span class="contact-label">Adres</span><span class="contact-val">Kocatepe Mah. Mithatpaşa Cad. No: 48/9, Birlik İş Hanı, Çankaya / Ankara</span></div>
+      <div class="contact-row"><span class="contact-label">Vergi Dairesi / No</span><span class="contact-val">Mithatpaşa V.D. — 0201122449</span></div>
+      <div class="contact-row"><span class="contact-label">E-posta</span><span class="contact-val">hello@dosya360.com</span></div>
+      <div class="contact-row"><span class="contact-label">Telefon</span><span class="contact-val">+90 547 762 17 10</span></div>
+      <div class="contact-row"><span class="contact-label">Web Sitesi</span><span class="contact-val">dosya360.com</span></div>
+    </div>
+    <p style="margin-top:16px">Ayrıca
+    <a href="/mesafeli.html">Mesafeli Satış Sözleşmesi</a>,
+    <a href="/iade.html">İptal ve İade Politikası</a>,
+    <a href="/gizlilik.html">Gizlilik Sözleşmesi</a> ve
+    <a href="/kvkk.html">KVKK Aydınlatma Metni</a> sayfalarımızı inceleyebilirsiniz.</p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-logo"><img src="/dosya360-logo.png" alt="" style="height:24px;width:auto;vertical-align:-6px"> Dosya360</div>
+  <div class="footer-sos">
+    <a href="https://www.instagram.com/dosya360com/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.linkedin.com/posts/dosya360-legaltech-hukukteknolojileri-share-7487523820686172161-B9KS/" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5v6M8 7.6v.1M12 16.5v-3.4a2.1 2.1 0 0 1 4.2 0v3.4M12 10.5v6"/></svg></a>
+  </div>
+    <div class="f-odeme">
+    <span class="f-odeme-et">Güvenli ödeme</span>
+    <div class="f-odeme-logo">
+      <img src="/odeme/visa.svg" alt="Visa" height="26" loading="lazy">
+      <img src="/odeme/mastercard.svg" alt="Mastercard" height="26" loading="lazy">
+      <img src="/odeme/troy.svg" alt="Troy" height="26" loading="lazy">
+      <a href="https://www.iyzico.com" target="_blank" rel="noopener" aria-label="iyzico ile Öde">
+        <img src="/odeme/iyzico-ile-ode.svg" alt="iyzico ile Öde" height="26" loading="lazy">
+      </a>
+    </div>
+    <span class="f-odeme-not">Kart bilgileriniz Dosya360 sunucularında saklanmaz;
+      ödeme iyzico altyapısı üzerinden alınır.</span>
+  </div>
+  <div class="f-hukuki-satir"><a href="/hakkimizda.html">Hakkımızda</a><a href="/mesafeli.html">Mesafeli satış sözleşmesi</a><a href="/iade.html">İptal ve iade politikası</a><a href="/gizlilik.html">Gizlilik sözleşmesi</a><a href="/kvkk.html">KVKK aydınlatma metni</a></div>
+  <div class="footer-text">© 2026 Dosya360 — Bir Ötüken Medya yazılımıdır · Bu metin en son Kasım 2026 tarihinde güncellenmiştir.</div>
+</footer>
+
+</body>
+</html>

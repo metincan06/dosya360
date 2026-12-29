@@ -830,7 +830,20 @@ footer a:hover{color:var(--altin)}
     </div>
     <div><h4>Ürün</h4><a href="#ozellikler">Özellikler</a><a href="#fiyatlar">Fiyatlar</a><a href="#nasil">Nasıl çalışır</a><a href="#sss">SSS</a></div>
     <div><h4>Destek</h4><a href="mailto:hello@dosya360.com">E-posta</a><a href="https://wa.me/905477621710" target="_blank" rel="noopener">WhatsApp</a><a href="https://otukenmedya.com" target="_blank" rel="noopener">Ötüken Medya</a></div>
-    <div><h4>Hukuki</h4><a href="kvkk.html">KVKK aydınlatma metni</a><a href="kvkk.html#s9">Çerez politikası</a><a href="kvkk.html#s7">Veri güvenliği</a></div>
+    <div><h4>Hukuki</h4><a href="/hakkimizda.html">Hakkımızda</a><a href="/mesafeli.html">Mesafeli satış sözleşmesi</a><a href="/iade.html">İptal ve iade politikası</a><a href="/gizlilik.html">Gizlilik sözleşmesi</a><a href="/kvkk.html">KVKK aydınlatma metni</a><a href="/kvkk.html#s9">Çerez politikası</a></div>
+  </div>
+    <div class="f-odeme">
+    <span class="f-odeme-et">Güvenli ödeme</span>
+    <div class="f-odeme-logo">
+      <img src="/odeme/visa.svg" alt="Visa" height="26" loading="lazy">
+      <img src="/odeme/mastercard.svg" alt="Mastercard" height="26" loading="lazy">
+      <img src="/odeme/troy.svg" alt="Troy" height="26" loading="lazy">
+      <a href="https://www.iyzico.com" target="_blank" rel="noopener" aria-label="iyzico ile Öde">
+        <img src="/odeme/iyzico-ile-ode.svg" alt="iyzico ile Öde" height="26" loading="lazy">
+      </a>
+    </div>
+    <span class="f-odeme-not">Kart bilgileriniz Dosya360 sunucularında saklanmaz;
+      ödeme iyzico altyapısı üzerinden alınır.</span>
   </div>
   <div class="f-kunye">
     <strong>Metin Can Akçil</strong> · Kocatepe Mah. Mithatpaşa Cad. No: 48/9, Birlik İş Hanı, Çankaya / Ankara<br>
@@ -1536,6 +1549,28 @@ document.querySelectorAll('a[href^="#"]').forEach(a => {
   #wa-yuzen span{display:none}
 }
 @media(prefers-reduced-motion:reduce){ #wa-yuzen{transition:none} }
+
+/* ── ödeme logoları ─────────────────────────────── */
+.f-odeme{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:18px 0 4px;margin-top:22px;border-top:1px solid var(--kenar)}
+.f-odeme-et{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--soluk);white-space:nowrap}
+.f-odeme-logo{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.f-odeme-logo img{height:26px;width:auto;display:block;opacity:.92}
+.f-odeme-logo a{display:block;margin:0;padding:0}
+.f-odeme-logo a:hover img{opacity:1}
+.f-odeme-not{font-size:11.5px;color:var(--soluk);line-height:1.6;flex:1;min-width:230px}
+@media(max-width:620px){.f-odeme{gap:10px}.f-odeme-not{min-width:100%}}
+/* sade altbilgi (iç sayfalar): ortalı yerleşim ve kendi renkleri */
+footer>.f-odeme{justify-content:center;text-align:center;border-top:1px solid rgba(255,255,255,.1);
+  max-width:900px;margin:18px auto 0;padding:16px 16px 0}
+footer>.f-odeme .f-odeme-et{color:rgba(255,255,255,.45)}
+footer>.f-odeme .f-odeme-not{flex:0 0 100%;min-width:0;text-align:center;
+  color:rgba(255,255,255,.38);margin-top:4px}
+.f-hukuki-satir{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;
+  margin:20px 0 14px;padding:0 16px}
+.f-hukuki-satir a{font-size:12.5px;color:rgba(255,255,255,.5);text-decoration:none}
+.f-hukuki-satir a:hover{color:#C9A84C;text-decoration:underline}
 </style>
 
 <a id="wa-yuzen" href="https://wa.me/905477621710?text=Merhaba%2C%20Dosya360%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener" aria-label="WhatsApp'tan yazın">
