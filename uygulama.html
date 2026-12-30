@@ -757,6 +757,133 @@ input,select,textarea,button{font-family:inherit;font-size:inherit;color:inherit
   .ba-okuma-ov{position:static;background:#fff}
   .ba-ok-kagit{box-shadow:none;padding:0;max-width:none}
 }
+
+/* ══════════════════════════════════════════════════════════════
+   ABONELİK SAYFASI
+   Tüm kurallar #panel-abonelik altında — uygulamanın geri kalanını
+   etkilemez.
+   ══════════════════════════════════════════════════════════════ */
+#panel-abonelik{--ab-r:14px;--ab-r-s:10px}
+#panel-abonelik h1{font-size:20px;font-weight:600;margin-bottom:4px}
+.ab-ustyazi{font-size:13px;color:var(--muted);margin-bottom:22px}
+
+/* ── mevcut durum kartı ─────────────────────────────────────── */
+.ab-durum{background:#fff;border:1px solid var(--border);border-radius:var(--ab-r);
+  padding:16px 18px;margin-bottom:22px;display:flex;align-items:center;gap:14px}
+.ab-durum-ikon{width:42px;height:42px;border-radius:12px;background:#FFFBEB;color:#B45309;
+  display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ab-durum-ad{font-size:14px;font-weight:600;color:var(--text)}
+.ab-durum-alt{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* ── aylık / yıllık seçici ──────────────────────────────────── */
+.ab-periyot{display:flex;justify-content:center;margin-bottom:20px}
+.ab-periyot-ic{display:inline-flex;background:#EFF3F8;border-radius:999px;padding:4px;gap:2px}
+.ab-periyot button{padding:8px 22px;border-radius:999px;font-size:13px;font-weight:500;
+  cursor:pointer;border:none;font-family:inherit;background:transparent;color:var(--muted);
+  transition:background .18s,color .18s}
+.ab-periyot button:hover{color:var(--text)}
+.ab-periyot button.secili{background:var(--derin);color:#fff}
+.ab-periyot button.secili:hover{color:#fff}
+.ab-periyot button:focus-visible{outline:2px solid var(--mavi-ac);outline-offset:2px}
+
+/* ── sözleşme onayı ─────────────────────────────────────────── */
+#ab-sozlesme-kutu{background:#fff;border:1px solid var(--border);border-radius:var(--ab-r);
+  padding:16px 18px;margin-bottom:22px;transition:border-color .2s,background .2s}
+#ab-sozlesme-kutu label{display:flex;align-items:flex-start;gap:10px;cursor:pointer;margin:0}
+#ab-sozlesme-kutu input[type=checkbox]{width:17px;height:17px;margin:1px 0 0;flex-shrink:0;
+  accent-color:var(--mavi);cursor:pointer}
+#ab-sozlesme-kutu .sz-metin{font-size:12.5px;line-height:1.65;color:var(--muted)}
+#ab-sozlesme-kutu .sz-metin a{color:var(--mavi);text-decoration:underline;
+  text-underline-offset:2px}
+#ab-sozlesme-kutu .sz-metin a:hover{color:var(--mavi-ac)}
+#ab-sozlesme-kutu .sz-not{font-size:11.5px;color:var(--hint);line-height:1.55;
+  margin:10px 0 0 27px;padding-top:10px;border-top:1px solid var(--border)}
+#ab-sozlesme-uyari{display:none;font-size:12px;font-weight:500;color:var(--red);
+  margin:9px 0 0 27px}
+#ab-sozlesme-kutu.eksik{border-color:var(--red);background:#FEF5F5}
+#ab-sozlesme-kutu.eksik #ab-sozlesme-uyari{display:block}
+
+/* ── paket kartları ─────────────────────────────────────────── */
+.ab-paketler{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+  margin-bottom:24px;padding-top:14px}
+.ab-kart{background:#fff;border:1px solid var(--border);border-radius:var(--ab-r);
+  padding:24px 22px;display:flex;flex-direction:column;position:relative;
+  transition:border-color .2s,box-shadow .2s,transform .2s}
+.ab-kart:hover{border-color:var(--mavi-ince);box-shadow:0 6px 20px rgba(12,27,51,.07);
+  transform:translateY(-2px)}
+.ab-kart.one-cikan{border-color:var(--mavi-ac);box-shadow:0 0 0 1px var(--mavi-ac)}
+.ab-kart.one-cikan:hover{box-shadow:0 0 0 1px var(--mavi-ac),0 8px 24px rgba(27,79,168,.14)}
+.ab-rozet{position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  background:var(--mavi);color:#fff;font-size:11px;font-weight:600;
+  padding:4px 13px;border-radius:999px;white-space:nowrap;
+  display:flex;align-items:center;gap:4px;letter-spacing:.01em}
+.ab-ad{font-size:12px;font-weight:500;color:var(--muted);margin-bottom:6px;
+  letter-spacing:.02em;text-transform:uppercase}
+.ab-fiyat{font-size:31px;font-weight:600;color:var(--text);line-height:1.1;
+  font-variant-numeric:tabular-nums}
+.ab-fiyat span{font-size:13px;font-weight:400;color:var(--muted)}
+.ab-donem{font-size:11px;color:var(--hint);margin-bottom:16px}
+.ab-kullanici{background:var(--mavi-zem);border-radius:var(--ab-r-s);padding:9px 12px;
+  font-size:12px;color:var(--text);margin-bottom:16px;
+  display:flex;align-items:center;gap:7px}
+.ab-kullanici i{color:var(--mavi)}
+.ab-ozellik{list-style:none;margin:0 0 20px;padding:0;font-size:12.5px;color:var(--muted);
+  flex:1 1 auto}
+.ab-ozellik li{padding:7px 0;display:flex;align-items:flex-start;gap:8px;line-height:1.45}
+.ab-ozellik li+li{border-top:1px solid #F1F5FA}
+.ab-ozellik i{color:var(--mavi);font-size:14px;margin-top:1px;flex-shrink:0}
+.ab-btn{width:100%;padding:12px;border:none;border-radius:var(--ab-r-s);font-size:13px;line-height:1.25;box-sizing:border-box;
+  font-weight:600;cursor:pointer;font-family:inherit;text-decoration:none;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  background:var(--derin);color:#fff;transition:background .18s,opacity .18s}
+.ab-btn:hover{background:#15294A}
+.ab-btn:focus-visible{outline:2px solid var(--mavi-ac);outline-offset:2px}
+.ab-btn.birincil{background:var(--mavi)}
+.ab-btn.birincil:hover{background:var(--mavi-ac)}
+.ab-btn[disabled]{opacity:.6;cursor:progress}
+
+/* ── havale kutusu ──────────────────────────────────────────── */
+.ab-havale{background:#fff;border:1px solid var(--border);border-radius:var(--ab-r);
+  padding:18px}
+.ab-havale-bas{font-size:13px;font-weight:600;margin-bottom:12px;
+  display:flex;align-items:center;gap:7px}
+.ab-havale-bas i{color:var(--muted)}
+.ab-banka{background:#FBFCFE;border:1px solid var(--border);border-radius:var(--ab-r-s);
+  padding:14px 16px}
+.ab-banka-ad{font-size:13px;font-weight:600;margin-bottom:10px}
+.ab-satir{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:5px 0}
+.ab-satir+.ab-satir{border-top:1px solid #F1F5FA}
+.ab-etiket{font-size:11px;color:var(--hint);flex-shrink:0}
+.ab-deger{font-size:13px;font-weight:500;text-align:right}
+.ab-iban-grup{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#ab-iban{font-size:12.5px;font-weight:500;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.02em}
+.ab-kopya{padding:4px 11px;background:#E3E9F2;border:none;border-radius:7px;font-size:11px;
+  font-weight:500;cursor:pointer;font-family:inherit;color:var(--text);transition:background .18s}
+.ab-kopya:hover{background:#D2DDEC}
+.ab-uyari{background:#FFFBEB;border:1px solid #FDE68A;border-radius:var(--ab-r-s);
+  padding:11px 13px;margin-top:12px;font-size:12px;line-height:1.55;color:#92400E}
+
+/* ── dar ekran ──────────────────────────────────────────────── */
+@media (max-width:1100px){
+  .ab-paketler{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:720px){
+  .ab-paketler{grid-template-columns:1fr;gap:22px;padding-top:16px}
+  .ab-kart{padding:22px 18px}
+  .ab-kart:hover{transform:none}
+  .ab-fiyat{font-size:28px}
+  .ab-periyot button{padding:8px 16px;font-size:12.5px}
+  .ab-satir{flex-direction:column;align-items:flex-start;gap:3px}
+  .ab-deger,.ab-iban-grup{text-align:left;justify-content:flex-start}
+  #ab-iban{font-size:11.5px;white-space:nowrap}
+  #ab-sozlesme-kutu .sz-not,#ab-sozlesme-uyari{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){
+  #panel-abonelik *{transition:none!important}
+  .ab-kart:hover{transform:none}
+}
 </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
@@ -1421,23 +1548,24 @@ var sb = window.sb
 
     <!-- ABONELİK PANELİ -->
     <div class="panel" id="panel-abonelik">
-      <h1 style="font-size:20px;font-weight:600;margin-bottom:20px">Abonelik</h1>
+      <h1>Abonelik</h1>
+      <div class="ab-ustyazi">Paketinizi seçin, kartla anında başlayın. İlk 14 gün ücretsiz.</div>
 
       <!-- Mevcut abonelik durumu -->
-      <div id="abone-durum-kart" style="background:#fff;border:0.5px solid var(--border);border-radius:11px;padding:18px;margin-bottom:20px;display:flex;align-items:center;gap:14px">
-        <div id="abone-ikon" style="width:44px;height:44px;border-radius:11px;background:#FFFBEB;color:#B45309;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0"><i class="ti ti-clock"></i></div>
-        <div style="flex:1">
-          <div id="abone-baslik" style="font-size:14px;font-weight:600;color:var(--text)">Aktif abonelik yok</div>
-          <div id="abone-alt" style="font-size:12px;color:var(--muted);margin-top:2px">Aşağıdan bir paket seçerek başlayın.</div>
+      <div class="ab-durum" id="abone-durum-kart">
+        <div class="ab-durum-ikon" id="abone-ikon"><i class="ti ti-clock"></i></div>
+        <div style="flex:1;min-width:0">
+          <div class="ab-durum-ad" id="abone-baslik">Aktif abonelik yok</div>
+          <div class="ab-durum-alt" id="abone-alt">Aşağıdan bir paket seçerek başlayın.</div>
         </div>
         <div id="abone-badge"></div>
       </div>
 
-      <!-- Periyot toggle -->
-      <div style="display:flex;justify-content:center;margin-bottom:24px">
-        <div style="display:inline-flex;background:#EFF3F8;border-radius:50px;padding:4px">
-          <button id="ab-btn-aylik" onclick="abPeriyot('aylik')" style="padding:8px 24px;border-radius:50px;font-size:13px;font-weight:500;cursor:pointer;border:none;font-family:inherit;background:#0C1B33;color:#FFFFFF;transition:all .2s">Aylık</button>
-          <button id="ab-btn-yillik" onclick="abPeriyot('yillik')" style="padding:8px 24px;border-radius:50px;font-size:13px;font-weight:500;cursor:pointer;border:none;font-family:inherit;background:transparent;color:var(--muted);transition:all .2s">Yıllık — 2 ay bedava!</button>
+      <!-- Periyot seçici -->
+      <div class="ab-periyot">
+        <div class="ab-periyot-ic">
+          <button id="ab-btn-aylik" class="secili" onclick="abPeriyot('aylik')">Aylık</button>
+          <button id="ab-btn-yillik" onclick="abPeriyot('yillik')">Yıllık — 2 ay bedava</button>
         </div>
       </div>
 
@@ -1454,81 +1582,78 @@ var sb = window.sb
           </span>
         </label>
         <div id="ab-sozlesme-uyari">Devam edebilmek için sözleşmeleri onaylamanız gerekir.</div>
-        <div class="sz-not">Aboneliğinizi dilediğiniz an sonlandırabilirsiniz; taahhüt veya
-          cayma cezası uygulanmaz. İlk 14 gün ücretsizdir.</div>
+        <div class="sz-not">Aboneliğinizi dilediğiniz an sonlandırabilirsiniz; taahhüt veya cayma cezası uygulanmaz. İlk 14 gün ücretsizdir.</div>
       </div>
 
       <!-- Paketler -->
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px">
+      <div class="ab-paketler">
 
         <!-- Başlangıç -->
-        <div style="background:#fff;border:1.5px solid var(--border);border-radius:9px;padding:24px">
-          <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Başlangıç</div>
-          <div id="ab-f-baslangic" style="font-size:32px;font-weight:600;color:var(--text)">₺1.500 <span style="font-size:13px;font-weight:400;color:var(--muted)">+ KDV /ay</span></div>
-          <div id="ab-p-baslangic" style="font-size:11px;color:var(--hint);margin-bottom:14px">Aylık ödeme</div>
-          <div style="background:#FBFCFE;border-radius:9px;padding:8px 12px;font-size:12px;margin-bottom:14px;display:flex;align-items:center;gap:6px"><i class="ti ti-users" style="color:#1B4FA8"></i> En fazla <strong>3 kullanıcı</strong></div>
-          <ul style="list-style:none;margin-bottom:20px;font-size:12px;color:var(--muted)">
-            <li style="padding:5px 0;border-bottom:1px solid #EFF3F8;display:flex;align-items:center;gap:6px"><i class="ti ti-check" style="color:#1B4FA8"></i>Tüm modüller</li>
-            <li style="padding:5px 0;border-bottom:1px solid #EFF3F8;display:flex;align-items:center;gap:6px"><i class="ti ti-check" style="color:#1B4FA8"></i>Sınırsız müvekkil & dava</li>
-            <li style="padding:5px 0;border-bottom:1px solid #EFF3F8;display:flex;align-items:center;gap:6px"><i class="ti ti-check" style="color:#1B4FA8"></i>WhatsApp bildirimleri</li>
-            <li style="padding:5px 0;display:flex;align-items:center;gap:6px"><i class="ti ti-check" style="color:#1B4FA8"></i>E-posta desteği</li>
+        <div class="ab-kart">
+          <div class="ab-ad">Başlangıç</div>
+          <div class="ab-fiyat" id="ab-f-baslangic">₺1.500 <span>+ KDV /ay</span></div>
+          <div class="ab-donem" id="ab-p-baslangic">Aylık ödeme</div>
+          <div class="ab-kullanici"><i class="ti ti-users"></i> En fazla <strong>3 kullanıcı</strong></div>
+          <ul class="ab-ozellik">
+            <li><i class="ti ti-check"></i>Tüm modüller</li>
+            <li><i class="ti ti-check"></i>Sınırsız müvekkil &amp; dava</li>
+            <li><i class="ti ti-check"></i>WhatsApp bildirimleri</li>
+            <li><i class="ti ti-check"></i>E-posta desteği</li>
           </ul>
-          <button onclick="abPaketSec('Başlangıç',3)" style="width:100%;padding:11px;background:#0C1B33;color:#FFFFFF;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Seç & Satın Al</button>
+          <button class="ab-btn" onclick="abPaketSec('Başlangıç',3)">Seç &amp; Satın Al</button>
         </div>
 
         <!-- Büyüme -->
-        <div style="background:#fff;border:1.5px solid #2E6FD4;border-radius:9px;padding:24px;position:relative;box-shadow:0 0 0 1px #2E6FD4">
-          <div style="position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#1B4FA8;color:#fff;font-size:11px;font-weight:600;padding:3px 14px;border-radius:9px;white-space:nowrap">⭐ En Popüler</div>
-          <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Büyüme</div>
-          <div id="ab-f-buyume" style="font-size:32px;font-weight:600;color:var(--text)">₺3.500 <span style="font-size:13px;font-weight:400;color:var(--muted)">+ KDV /ay</span></div>
-          <div id="ab-p-buyume" style="font-size:11px;color:var(--hint);margin-bottom:14px">Aylık ödeme</div>
-          <div style="background:#FBFCFE;border-radius:9px;padding:8px 12px;font-size:12px;margin-bottom:14px;display:flex;align-items:center;gap:6px"><i class="ti ti-users" style="color:#1B4FA8"></i> En fazla <strong>10 kullanıcı</strong></div>
-          <ul style="list-style:none;margin-bottom:20px;font-size:12px;color:var(--muted)">
-            <li style="padding:5px 0;border-bottom:1px solid #EFF3F8;display:flex;align-items:center;gap:6px"><i class="ti ti-check" style="color:#1B4FA8"></i>Başlangıç + her şey</li>
-            <li style="padding:5px 0;border-bottom:1px solid #EFF3F8;display:flex;align-items:center;gap:6px"><i class="ti ti-check" style="color:#1B4FA8"></i>YZ Asistan</li>
-            <li style="padding:5px 0;border-bottom:1px solid #EFF3F8;display:flex;align-items:center;gap:6px"><i class="ti ti-check" style="color:#1B4FA8"></i>Personel yönetimi</li>
-            <li style="padding:5px 0;display:flex;align-items:center;gap:6px"><i class="ti ti-check" style="color:#1B4FA8"></i>Öncelikli destek</li>
+        <div class="ab-kart one-cikan">
+          <div class="ab-rozet"><i class="ti ti-star-filled"></i> En popüler</div>
+          <div class="ab-ad">Büyüme</div>
+          <div class="ab-fiyat" id="ab-f-buyume">₺3.500 <span>+ KDV /ay</span></div>
+          <div class="ab-donem" id="ab-p-buyume">Aylık ödeme</div>
+          <div class="ab-kullanici"><i class="ti ti-users"></i> En fazla <strong>10 kullanıcı</strong></div>
+          <ul class="ab-ozellik">
+            <li><i class="ti ti-check"></i>Başlangıç paketindeki her şey</li>
+            <li><i class="ti ti-check"></i>YZ Asistan</li>
+            <li><i class="ti ti-check"></i>Personel yönetimi</li>
+            <li><i class="ti ti-check"></i>Öncelikli destek</li>
           </ul>
-          <button onclick="abPaketSec('Büyüme',10)" style="width:100%;padding:11px;background:#1B4FA8;color:#fff;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit">Seç & Satın Al</button>
+          <button class="ab-btn birincil" onclick="abPaketSec('Büyüme',10)">Seç &amp; Satın Al</button>
         </div>
 
         <!-- Kurumsal -->
-        <div style="background:#fff;border:1.5px solid var(--border);border-radius:9px;padding:24px">
-          <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Kurumsal</div>
-          <div style="font-size:32px;font-weight:600;color:var(--text)">Özel</div>
-          <div style="font-size:11px;color:var(--hint);margin-bottom:14px">Size özel teklif</div>
-          <div style="background:#FBFCFE;border-radius:9px;padding:8px 12px;font-size:12px;margin-bottom:14px;display:flex;align-items:center;gap:6px"><i class="ti ti-users" style="color:#1B4FA8"></i> <strong>Sınırsız</strong> kullanıcı</div>
-          <ul style="list-style:none;margin-bottom:20px;font-size:12px;color:var(--muted)">
-            <li style="padding:5px 0;border-bottom:1px solid #EFF3F8;display:flex;align-items:center;gap:6px"><i class="ti ti-check" style="color:#1B4FA8"></i>Büyüme + her şey</li>
-            <li style="padding:5px 0;border-bottom:1px solid #EFF3F8;display:flex;align-items:center;gap:6px"><i class="ti ti-check" style="color:#1B4FA8"></i>Özel entegrasyonlar</li>
-            <li style="padding:5px 0;border-bottom:1px solid #EFF3F8;display:flex;align-items:center;gap:6px"><i class="ti ti-check" style="color:#1B4FA8"></i>API erişimi</li>
-            <li style="padding:5px 0;display:flex;align-items:center;gap:6px"><i class="ti ti-check" style="color:#1B4FA8"></i>7/24 destek</li>
+        <div class="ab-kart">
+          <div class="ab-ad">Kurumsal</div>
+          <div class="ab-fiyat">Özel</div>
+          <div class="ab-donem">Size özel teklif</div>
+          <div class="ab-kullanici"><i class="ti ti-users"></i> <strong>Sınırsız</strong> kullanıcı</div>
+          <ul class="ab-ozellik">
+            <li><i class="ti ti-check"></i>Büyüme paketindeki her şey</li>
+            <li><i class="ti ti-check"></i>Özel entegrasyonlar</li>
+            <li><i class="ti ti-check"></i>API erişimi</li>
+            <li><i class="ti ti-check"></i>7/24 destek</li>
           </ul>
-          <a href="https://wa.me/905477621710?text=Kurumsal%20paket%20hakkında%20bilgi%20almak%20istiyorum" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:11px;background:#0C1B33;color:#FFFFFF;border:none;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none"><i class="ti ti-brand-whatsapp"></i>WhatsApp İletişim</a>
+          <a class="ab-btn" href="https://wa.me/905477621710?text=Kurumsal%20paket%20hakkında%20bilgi%20almak%20istiyorum" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp"></i>WhatsApp İletişim</a>
         </div>
 
       </div>
 
-      <!-- Banka bilgileri -->
-      <div style="background:#fff;border:0.5px solid var(--border);border-radius:11px;padding:18px">
-        <div style="font-size:13px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:6px"><i class="ti ti-building-bank" style="color:var(--muted)"></i> Havale / EFT Bilgileri</div>
-        <div style="background:#FBFCFE;border-radius:9px;padding:14px">
-          <div style="font-size:13px;font-weight:600;margin-bottom:8px">Enpara</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-            <span style="font-size:11px;color:var(--hint)">Hesap Sahibi</span>
-            <span style="font-size:13px;font-weight:500">Metin Can Akçil</span>
+      <!-- Havale / EFT -->
+      <div class="ab-havale">
+        <div class="ab-havale-bas"><i class="ti ti-building-bank"></i> Havale / EFT ile ödeme</div>
+        <div class="ab-banka">
+          <div class="ab-banka-ad">Enpara</div>
+          <div class="ab-satir">
+            <span class="ab-etiket">Hesap sahibi</span>
+            <span class="ab-deger">Metin Can Akçil</span>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center">
-            <span style="font-size:11px;color:var(--hint)">IBAN</span>
-            <div style="display:flex;align-items:center;gap:8px">
-              <span id="ab-iban" style="font-size:12px;font-weight:500;font-family:monospace">TR16 0015 7000 0000 0098 9101 48</span>
-              <button onclick="navigator.clipboard.writeText(document.getElementById('ab-iban').textContent);alert('IBAN kopyalandı!')" style="padding:3px 10px;background:#E3E9F2;border:none;border-radius:9px;font-size:11px;cursor:pointer">Kopyala</button>
-            </div>
+          <div class="ab-satir">
+            <span class="ab-etiket">IBAN</span>
+            <span class="ab-iban-grup">
+              <span id="ab-iban">TR16 0015 7000 0000 0098 9101 48</span>
+              <button class="ab-kopya" onclick="abIbanKopyala(this)">Kopyala</button>
+            </span>
           </div>
         </div>
-        <div style="background:#FFFBEB;border:1px solid #FDE68A;border-radius:9px;padding:10px;margin-top:10px;font-size:12px;color:#92400E">
-          Havale açıklamasına <strong>e-posta adresinizi</strong> yazınız. Ödeme onaylandıktan sonra 1 iş günü içinde aktif edilir.
-        </div>
+        <div class="ab-uyari">Havale açıklamasına <strong>e-posta adresinizi</strong> yazınız. Ödeme onaylandıktan sonra 1 iş günü içinde aktif edilir.</div>
       </div>
     </div>
 
@@ -4041,24 +4166,44 @@ function abPeriyot(p) {
   const btnAylik = document.getElementById('ab-btn-aylik')
   const btnYillik = document.getElementById('ab-btn-yillik')
   if (p === 'aylik') {
-    btnAylik.style.background = '#0C1B33'; btnAylik.style.color = '#2E6FD4'
-    btnYillik.style.background = 'transparent'; btnYillik.style.color = 'var(--muted)'
-    document.getElementById('ab-f-baslangic').innerHTML = '₺1.500 <span style="font-size:13px;font-weight:400;color:var(--muted)">+ KDV /ay</span>'
+    btnAylik.classList.add('secili'); btnYillik.classList.remove('secili')
+    document.getElementById('ab-f-baslangic').innerHTML = '₺1.500 <span>+ KDV /ay</span>'
     document.getElementById('ab-p-baslangic').textContent = 'Aylık ödeme'
-    document.getElementById('ab-f-buyume').innerHTML = '₺3.500 <span style="font-size:13px;font-weight:400;color:var(--muted)">+ KDV /ay</span>'
+    document.getElementById('ab-f-buyume').innerHTML = '₺3.500 <span>+ KDV /ay</span>'
     document.getElementById('ab-p-buyume').textContent = 'Aylık ödeme'
   } else {
-    btnYillik.style.background = '#0C1B33'; btnYillik.style.color = '#2E6FD4'
-    btnAylik.style.background = 'transparent'; btnAylik.style.color = 'var(--muted)'
-    document.getElementById('ab-f-baslangic').innerHTML = '₺13.500 <span style="font-size:13px;font-weight:400;color:var(--muted)">+ KDV /yıl</span>'
+    btnYillik.classList.add('secili'); btnAylik.classList.remove('secili')
+    document.getElementById('ab-f-baslangic').innerHTML = '₺13.500 <span>+ KDV /yıl</span>'
     document.getElementById('ab-p-baslangic').textContent = 'Yıllık ödeme (aylık ₺1.125)'
-    document.getElementById('ab-f-buyume').innerHTML = '₺28.000 <span style="font-size:13px;font-weight:400;color:var(--muted)">+ KDV /yıl</span>'
+    document.getElementById('ab-f-buyume').innerHTML = '₺28.000 <span>+ KDV /yıl</span>'
     document.getElementById('ab-p-buyume').textContent = 'Yıllık ödeme (aylık ₺2.333)'
   }
 }
 
 /* Sözleşme onayı — iyzico ve 6502 sayılı Kanun gereği ödeme adımında
    ön bilgilendirme ve kabul beyanı alınır. */
+/* IBAN kopyalama — alert yerine butonun kendisi geri bildirim verir */
+function abIbanKopyala(dugme){
+  var iban = document.getElementById('ab-iban');
+  if (!iban) return;
+  var metin = iban.textContent.trim();
+  var bitir = function(){
+    var eski = dugme.textContent;
+    dugme.textContent = 'Kopyalandı';
+    setTimeout(function(){ dugme.textContent = eski; }, 1600);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(metin).then(bitir, function(){
+      if (typeof duyur === 'function') duyur('Kopyalanamadı, elle seçin: ' + metin);
+    });
+  } else {
+    var a = document.createElement('textarea');
+    a.value = metin; document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); bitir(); } catch(e){}
+    document.body.removeChild(a);
+  }
+}
+
 function abOnayDegisti(){
   var k = document.getElementById('ab-sozlesme-kutu');
   if (document.getElementById('ab-sozlesme').checked) k.classList.remove('eksik');
