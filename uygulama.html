@@ -4077,9 +4077,60 @@ function abOnayVarMi(){
   return false;
 }
 
+/* Kart ile ödeme. Tutar sunucuda hesaplanır, anahtarlar Edge
+   Function'da durur; buradan iyzico'ya hiçbir gizli bilgi gitmez. */
+var IYZICO_ACIK = true;
+
+async function iyzicoOde(paket, dugme) {
+  var eskiYazi = dugme ? dugme.textContent : '';
+  if (dugme) { dugme.disabled = true; dugme.textContent = 'Ödeme sayfası açılıyor…' }
+  try {
+    var oturum = await window.sb.auth.getSession();
+    var jeton = oturum && oturum.data && oturum.data.session
+      ? oturum.data.session.access_token : null;
+    if (!jeton) throw new Error('Oturumunuz düşmüş, tekrar giriş yapın.');
+
+    var y = await fetch(SUPABASE_URL + '/functions/v1/iyzico-baslat', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + jeton, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ paket: paket, periyot: abPeriyotSec })
+    });
+    var s = await y.json().catch(function(){ return {} });
+    if (!y.ok || !s.odemeSayfasi) throw new Error(s.hata || 'Ödeme başlatılamadı.');
+
+    if (typeof logla === 'function') logla('odeme_baslat', paket + ' · ' + abPeriyotSec);
+    window.location.href = s.odemeSayfasi;
+    return true;
+  } catch (e) {
+    if (dugme) { dugme.disabled = false; dugme.textContent = eskiYazi }
+    alert('Kart ile ödeme şu an açılamadı: ' + (e.message || e)
+      + '\n\nHavale ile devam edebilirsiniz.');
+    return false;
+  }
+}
+
+/* Ödeme dönüşü — iyzico kullanıcıyı buraya geri gönderir */
+function odemeDonusu(){
+  var q = new URLSearchParams(location.search);
+  var d = q.get('odeme');
+  if (!d) return;
+  var not = q.get('not') || '';
+  if (d === 'ok') alert('Ödemeniz alındı, aboneliğiniz açıldı. Teşekkürler.');
+  else if (d === 'beklemede') alert(not || 'Ödemeniz alındı, aboneliğiniz kısa sürede açılacak.');
+  else alert('Ödeme tamamlanamadı.' + (not ? '\n\n' + not : ''));
+  history.replaceState(null, '', location.pathname);
+  if (typeof abonelikYukle === 'function') setTimeout(abonelikYukle, 400);
+}
+document.addEventListener('DOMContentLoaded', odemeDonusu);
+
 async function abPaketSec(paket, max) {
   if (!sbUser) { alert('Lütfen önce giriş yapın.'); return }
   if (!abOnayVarMi()) return
+  if (IYZICO_ACIK && paket !== 'Kurumsal') {
+    var dugme = (window.event && window.event.target) ? window.event.target : null;
+    var gitti = await iyzicoOde(paket, dugme);
+    if (gitti) return
+  }
   const FIYATLAR = { 'Başlangıç': { aylik:1500, yillik:13500 }, 'Büyüme': { aylik:3500, yillik:28000 } }
   const fiyat = FIYATLAR[paket][abPeriyotSec]
   const etiket = abPeriyotSec === 'aylik' ? '/ay' : '/yıl'
